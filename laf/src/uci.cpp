@@ -37,6 +37,7 @@
 #include "memory.h"
 #include "movegen.h"
 #include "position.h"
+#include "oracle/oracle.h"
 #include "score.h"
 #include "search.h"
 #include "types.h"
@@ -156,6 +157,15 @@ void UCIEngine::loop() {
             bench(is);
         else if (token == BenchmarkCommand)
             benchmark(is);
+        else if (token == "oracle")
+        {
+            std::string command, file;
+            is >> command >> file;
+            if (command == "test")
+                Oracle::self_test(file);
+            else
+                sync_cout << "usage: oracle test [file of FENs]" << sync_endl;
+        }
         else if (token == "d")
             sync_cout << engine.visualize() << sync_endl;
         else if (token == "eval")
