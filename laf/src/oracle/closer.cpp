@@ -708,7 +708,10 @@ bool Closer::close_from(const std::string& fen) {
         if (t % 5)
             continue;
         std::lock_guard<std::mutex> lock(mutex);
-        if (std::chrono::steady_clock::now() - begin >= std::chrono::seconds(set.seconds))
+        // A file <name>.stop asks for a clean stop, with a last save
+        std::error_code ignored;
+        if (std::filesystem::remove(set.name + ".stop", ignored)
+            || std::chrono::steady_clock::now() - begin >= std::chrono::seconds(set.seconds))
             stop = true, wake.notify_all();
         if (t % 50 == 0)
             report(false);
