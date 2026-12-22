@@ -60,6 +60,12 @@ struct Evaluation {
     int  score = -MateCp;  // centipawns, for the side to move
 };
 
+// In pawns, with the values measured on the 6x6 board
+int material(const Board& b, Side s) {
+    return popcount(b.bb[s][PAWN]) + 2 * popcount(b.bb[s][KNIGHT]) + 3 * popcount(b.bb[s][ROOK])
+         + 6 * popcount(b.bb[s][QUEEN]);
+}
+
 u64 material_key(const Board& b) {
     u64 key = 0;
     for (int side : {DEFENDER, ATTACKER})
@@ -137,6 +143,8 @@ struct Settings {
     int         seconds   = 60;
     int         compact   = 1;     // reuse the defender's placements already in the store
     int         pieceCost = 0, materialCost = 0;  // see expand()
+    int         hangCost  = 20;                   // attacker capture without recapture
+    int         downCost  = 5;                    // per pawn of material deficit
     int         level     = -30;   // evaluation needed by a move chosen to be compact
     u64         sample    = 50;  // one search in 'sample' is logged
 };
@@ -259,9 +267,10 @@ int Closer::new_work(const Position& pos, Move m) const {
     {
         const bool capture = p.capture(r);
         p.do_move(r, st3, nullptr);
-        bool found = false;
+        bool found = false, recapture = false;
         for (const auto& a : MoveList<LEGAL>(p))
         {
+            recapture = recapture || a.to_sq() == r.to_sq();
             Board        b = Board::after(p, a);
             const Status s = store.own.find(canonical_code(b));
             if (s == PROVED || s == WEAK || s == TODO || cannot_mate(b))
@@ -271,7 +280,7 @@ int Closer::new_work(const Position& pos, Move m) const {
             }
         }
         if (!found)
-            work += capture ? 4 : 1;
+            work += !capture ? 1 : recapture ? 4 : set.hangCost;
         p.undo_move(r);
     }
     return work;
@@ -355,6 +364,7 @@ void Closer::expand(Evaluator& eval, const Board& p) {
                     const int  used = it == placements.end() ? 0 : int(it->second);
                     const auto cost = std::make_tuple(
                       new_work(pos, a) + set.pieceCost * b.count()
+                        + set.downCost * std::max(0, material(b, ATTACKER) - material(b, DEFENDER))
                         + (materials.count(material_key(b)) ? 0 : set.materialCost),
                       -used);
                     if (best == Move::none() || cost < bestCost)
@@ -583,6 +593,10 @@ void close_oracle(std::istream& is) {
             is >> s.materialCost;
         else if (key == "chain")
             is >> s.chain;
+        else if (key == "hangcost")
+            is >> s.hangCost;
+        else if (key == "downcost")
+            is >> s.downCost;
         else if (key == "sample")
             is >> s.sample;
         else if (key == "fen")
