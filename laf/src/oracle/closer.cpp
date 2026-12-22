@@ -191,6 +191,8 @@ struct Settings {
     int         prune     = 0;  // reload only what the root needs
     int         level     = -30;   // evaluation needed by a move chosen to be compact
     u64         sample    = 50;  // one search in 'sample' is logged
+    u64         bigNodes  = 0;   // nodes with 6 pieces or more and a rook, 0: as elsewhere
+    int         bigMargin = 10;  // there, a compact move may be this much below the best one
 };
 
 struct Candidate {
@@ -386,6 +388,10 @@ bool Closer::choose(Evaluator& eval, const Position& pos, const Code& parent) {
     std::stable_sort(all.begin(), all.end(),
                      [](const auto& x, const auto& y) { return x.deficit < y.deficit; });
 
+    // A mistake here can open a whole endgame, and these positions are few
+    const bool big   = set.bigNodes && pos.count<ALL_PIECES>() >= 6 && pos.pieces(ROOK);
+    const u64  nodes = big ? set.bigNodes : set.nodes;
+
     const std::string fen = pos.fen();
     while (true)
     {
@@ -406,10 +412,10 @@ bool Closer::choose(Evaluator& eval, const Position& pos, const Code& parent) {
         for (const auto& c : all)
             moves.push_back(UCIEngine::move(c.move));
 
-        Evaluation e      = eval(fen, pos, set.nodes, moves);
+        Evaluation e      = eval(fen, pos, nodes, moves);
         const bool longer = e.score <= set.lost;
         if (longer)
-            e = eval(fen, pos, set.nodes * 20, moves);
+            e = eval(fen, pos, std::max(nodes, set.nodes * 20), moves);
         {
             std::lock_guard<std::mutex> lock(mutex);
             searches++;
@@ -451,8 +457,8 @@ bool Closer::choose(Evaluator& eval, const Position& pos, const Code& parent) {
             for (const auto& [work, used, c] : level)
                 if (c->move == e.move
                     || (here < 3 && tests < 6 && (++here, ++tests)
-                        && eval(fen, pos, set.nodes, {UCIEngine::move(c->move)}).score
-                             >= std::min(set.level, e.score)))
+                        && eval(fen, pos, nodes, {UCIEngine::move(c->move)}).score
+                             >= (big ? e.score - set.bigMargin : std::min(set.level, e.score))))
                 {
                     chosen = c;
                     break;
@@ -796,6 +802,10 @@ void close_oracle(std::istream& is) {
             is >> s.noDeficit;
         else if (key == "prune")
             is >> s.prune;
+        else if (key == "bignodes")
+            is >> s.bigNodes;
+        else if (key == "bigmargin")
+            is >> s.bigMargin;
         else if (key == "sample")
             is >> s.sample;
         else if (key == "fen")
