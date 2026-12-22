@@ -24,6 +24,7 @@
 #include <chrono>
 #include <condition_variable>
 #include <filesystem>
+#include <deque>
 #include <fstream>
 #include <iostream>
 #include <memory>
@@ -58,6 +59,7 @@ struct CodeHash {
 struct Evaluation {
     Move move  = Move::none();
     int  score = -MateCp;  // centipawns, for the side to move
+    std::string line{};    // main line
 };
 
 // In pawns, with the values measured on the 6x6 board
@@ -108,6 +110,24 @@ int deficit(const Position& pos, Move m) {
     return std::max(0, settled(p, -1000, 1000, 8));
 }
 
+// The same at the end of the main line of a search, which sees further
+int line_deficit(const Position& pos, const std::string& line) {
+    std::deque<StateInfo> states(1);
+    Position              p;
+    p.set(pos.fen(), false, &states.back());
+    std::istringstream is(line);
+    for (std::string token; is >> token;)
+    {
+        const Move m = UCIEngine::to_move(p, token);
+        if (m == Move::none())
+            break;
+        states.emplace_back();
+        p.do_move(m, states.back(), nullptr);
+    }
+    const int v = settled(p, -1000, 1000, 8);
+    return std::max(0, p.side_to_move() == WHITE ? -v : v);
+}
+
 u64 material_key(const Board& b) {
     u64 key = 0;
     for (int side : {DEFENDER, ATTACKER})
@@ -146,6 +166,7 @@ class Evaluator {
         engine.set_on_update_full([this](const Engine::InfoFull& info) {
             if (info.multiPV != 1 || !info.bound.empty())
                 return;
+            line = std::string(info.pv);
             if (info.score.is<Score::InternalUnits>())
                 score = info.score.get<Score::InternalUnits>().value;
             else if (info.score.is<Score::Mate>())
@@ -164,16 +185,17 @@ class Evaluator {
         limits.nodes       = nodes;
         limits.searchmoves = moves;
         score              = 0;
+        line.clear();
         engine.set_position(fen, {});
         engine.go(limits);
         engine.wait_for_search_finished();
-        return {UCIEngine::to_move(pos, bestmove), score};
+        return {UCIEngine::to_move(pos, bestmove), score, line};
     }
 
    private:
     Engine      engine;
     int         score = 0;
-    std::string bestmove;
+    std::string bestmove, line;
 };
 
 struct Settings {
@@ -192,6 +214,9 @@ struct Settings {
     int         level     = -30;   // evaluation needed by a move chosen to be compact
     u64         sample    = 50;  // one search in 'sample' is logged
     u64         bigNodes  = 0;   // nodes with 6 pieces or more and a rook, 0: as elsewhere
+    int         strategy  = 0;    // 1: a draw is enough, see choose_draw()
+    int         hold      = -50;  // there, evaluation of a move that holds
+    std::string lemma;            // file of a closed oracle without weak leaves
     int         bigMargin = 10;  // there, a compact move may be this much below the best one
 };
 
@@ -219,11 +244,15 @@ class Closer {
     int    cost(const Position& pos, Move m, const Board& b) const;
     bool   use_known(const std::vector<Candidate>& c, int deficit, const Code& parent);
     bool   choose(Evaluator& eval, const Position& pos, const Code& parent);
+    bool   choose_draw(Evaluator& eval, const Position& pos, const Code& parent);
+    void   load_lemma();
     Status known(const Code& c) const;
     bool   answered(const Position& q, const Code& parent);
     int    new_work(const Position& pos, Move m) const;
     void   add(const Board& b, const Code& code, Status s);
     void   refute(const Code& code);
+    void   reopen_users(const Code& code);
+    void   set_aside(const Code& code, int given);
     void   push(const Board& b, const Code& code);
     void   report(bool last);
     void   load();
@@ -234,6 +263,7 @@ class Closer {
     }
 
     Settings set;
+    Set      proven;  // the lemma
     Set      endgames, dormant;  // dormant: loaded positions that nothing uses yet
     Store    store;
 
@@ -243,13 +273,16 @@ class Closer {
     std::vector<Code>                                     open[MaxPieces + 1];
     std::unordered_map<Code, std::vector<Code>, CodeHash> users;  // positions relying on a key
     std::unordered_set<Code, CodeHash>                    queued;
+    std::unordered_map<Code, int, CodeHash>               future;  // deficit seen by a search only
+    std::unordered_map<Code, int, CodeHash>               aside;   // material has to be given there
+    std::unordered_set<Code, CodeHash>                    needed;  // taken from aside, no alternative
     std::unordered_set<u64>                               materials;
     std::unordered_map<u64, u32>                          placements;  // number of positions by defender_key
     Code                                                  root{};
     u64  openCount = 0, busy = 0, counts[8] = {}, searches = 0, longSearches = 0, compactMoves = 0, deficits = 0;
     bool stop = false;
 
-    std::ofstream                         log, samples;
+    std::ofstream                         log, samples, ceded;
     std::chrono::steady_clock::time_point begin;
 };
 
@@ -270,6 +303,8 @@ void Closer::add(const Board& b, const Code& code, Status s) {
         counts[old]--;
     else if (s == TODO)
         placements[defender_key(b)]++, materials.insert(material_key(b));
+    if (s == TODO && aside.count(code))
+        needed.insert(code);
     counts[s]++;
     store.own.put(code, s);
     if (s == TODO)
@@ -278,6 +313,20 @@ void Closer::add(const Board& b, const Code& code, Status s) {
 
 void Closer::refute(const Code& code) {
     add(decode(code), code, REFUTED);
+    reopen_users(code);
+}
+
+// The defender has to give material there: its earlier choices are made again, and
+// the position is only developed if they find nothing better
+void Closer::set_aside(const Code& code, int given) {
+    const Status old = store.own.find(code);
+    if (old != ABSENT)
+        counts[old]--, store.own.erase(code);
+    aside[code] = given;
+    reopen_users(code);
+}
+
+void Closer::reopen_users(const Code& code) {
     const auto it = users.find(code);
     if (it == users.end())
         return;
@@ -481,6 +530,177 @@ bool Closer::choose(Evaluator& eval, const Position& pos, const Code& parent) {
     }
 }
 
+// The defender only needs a draw. From a position where it lacks no material:
+// 1. a position of the oracle that keeps the material is an answer;
+// 2. else, among the moves that hold and keep the material until the end of the
+//    main line, the one that simplifies most, even if others are better evaluated;
+// 3. else, every move gets a long search, and material is given only if no move
+//    that holds keeps it. This is noted in <name>.ceded.
+bool Closer::choose_draw(Evaluator& eval, const Position& pos, const Code& parent) {
+    std::vector<Candidate> all;
+    for (const auto& a : MoveList<LEGAL>(pos))
+    {
+        Board      b    = Board::after(pos, a);
+        const Code code = canonical_code(b);
+        all.push_back({a, b, code, deficit(pos, a)});
+    }
+    const bool        rook  = pos.pieces(ROOK);
+    const bool        big   = pos.count<ALL_PIECES>() >= 6;
+    const u64         far   = std::max(set.bigNodes, set.nodes);
+    const u64         nodes = big && rook ? far : big ? std::min(far, set.nodes * 10) : set.nodes;
+    const std::string fen   = pos.fen();
+
+    const auto unseen = [this](const Candidate& c) {
+        const auto f = future.find(c.code), a = aside.find(c.code);
+        return std::max({c.deficit, f == future.end() ? 0 : f->second, a == aside.end() ? 0 : a->second});
+    };
+
+    struct Tried {
+        int  deficit, cost, score;
+        const Candidate* c;
+    };
+
+    while (true)
+    {
+        std::vector<std::string>          moves;
+        std::vector<std::pair<int, const Candidate*>> order;
+        std::unordered_map<const Candidate*, int>     gives;
+        {
+            std::lock_guard<std::mutex> lock(mutex);
+            all.erase(std::remove_if(all.begin(), all.end(),
+                                     [&](const auto& c) { return known(c.code) == REFUTED; }),
+                      all.end());
+            if (all.empty())
+            {
+                refute(parent);
+                return false;
+            }
+            const Candidate* best     = nullptr;
+            int              bestRank = 0;
+            for (const auto& c : all)
+            {
+                const Status s    = known(c.code);
+                const int    d    = unseen(c);
+                const int    rank = s == WEAK ? 2 : d ? 0 : s == PROVED ? 3 : s == TODO ? 1 : 0;
+                if (rank > bestRank)
+                    best = &c, bestRank = rank;
+            }
+            if (best)
+            {
+                if (store.own.find(best->code) == ABSENT)
+                    add(best->board, best->code, known(best->code) == WEAK ? WEAK : TODO);
+                users[best->code].push_back(parent);
+                return true;
+            }
+            for (const auto& c : all)
+                order.emplace_back(cost(pos, c.move, c.board), &c), gives[&c] = unseen(c);
+        }
+        std::stable_sort(order.begin(), order.end(),
+                         [](const auto& x, const auto& y) { return x.first < y.first; });
+        for (const auto& c : all)
+            moves.push_back(UCIEngine::move(c.move));
+
+        Evaluation e      = eval(fen, pos, nodes, moves);
+        const bool longer = e.score <= set.lost;
+        if (longer)
+            e = eval(fen, pos, std::max(nodes, set.nodes * 20), moves);
+        {
+            std::lock_guard<std::mutex> lock(mutex);
+            searches++;
+            longSearches += longer;
+            if (searches % set.sample == 0)
+                samples << fen << " | " << e.score << " " << UCIEngine::move(e.move) << std::endl;
+            if (e.score <= set.lost)
+            {
+                refute(parent);
+                return false;
+            }
+        }
+
+        const Candidate* chosen = nullptr;
+        int              given  = 0;
+        if (e.score >= set.weak)
+        {
+            for (const auto& c : all)
+                if (c.move == e.move)
+                    chosen = &c;
+        }
+        else
+        {
+            // Moves that keep the material, the simplest first
+            int tests = 0;
+            for (const auto& [work, c] : order)
+            {
+                if (gives[c])
+                    continue;
+                if (c->move != e.move && tests++ >= 4)
+                    continue;
+                const Evaluation f =
+                  c->move == e.move ? e : eval(fen, pos, nodes, {UCIEngine::move(c->move)});
+                if (f.score >= std::min(set.hold, e.score) && !line_deficit(pos, f.line))
+                {
+                    chosen = c;
+                    break;
+                }
+            }
+            // Before giving material: a long search of every move
+            if (!chosen)
+            {
+                std::vector<Tried> tried;
+                for (const auto& [work, c] : order)
+                {
+                    const Evaluation f = eval(fen, pos, far, {UCIEngine::move(c->move)});
+                    if (f.score > set.lost)
+                        tried.push_back({std::max(line_deficit(pos, f.line),
+                                                  gives[c] > c->deficit ? gives[c] : 0),
+                                         work, f.score, c});
+                }
+                // Moves that hold come first, then the least material given, then the cost
+                std::stable_sort(tried.begin(), tried.end(), [&](const auto& x, const auto& y) {
+                    return std::make_tuple(x.score < set.hold, x.deficit, x.cost)
+                         < std::make_tuple(y.score < set.hold, y.deficit, y.cost);
+                });
+                if (!tried.empty())
+                {
+                    chosen = tried[0].c, given = tried[0].deficit;
+                    if (given)
+                    {
+                        std::lock_guard<std::mutex> lock(mutex);
+                        const bool wait = set.strategy >= 2 && !needed.count(parent);
+                        ceded << (wait ? "aside " : "given ") << fen << " | " << UCIEngine::move(chosen->move) << " gives "
+                              << given << " |";
+                        for (const auto& t : tried)
+                            ceded << " " << UCIEngine::move(t.c->move) << ":" << t.score << "/"
+                                  << t.deficit;
+                        ceded << std::endl;
+                        if (wait)
+                        {
+                            set_aside(parent, given);
+                            return false;
+                        }
+                    }
+                }
+                else
+                    for (const auto& c : all)
+                        if (c.move == e.move)
+                            chosen = &c;
+            }
+        }
+
+        std::lock_guard<std::mutex> lock(mutex);
+        if (!chosen || known(chosen->code) == REFUTED)
+            continue;
+        compactMoves += chosen->move != e.move;
+        deficits += given > 0;
+        if (given)
+            future[chosen->code] = given;
+        if (store.own.find(chosen->code) == ABSENT)
+            add(chosen->board, chosen->code, e.score >= set.weak ? WEAK : TODO);
+        users[chosen->code].push_back(parent);
+        return true;
+    }
+}
+
 void Closer::expand(Evaluator& eval, const Board& p) {
     const Code parent = encode(p);
     StateInfo  st, st2;
@@ -509,7 +729,8 @@ void Closer::expand(Evaluator& eval, const Board& p) {
         bool done = false;
         {
             for (const auto& a : answers)
-                if (exact_leaf(pos, a))
+                if (Board b = Board::after(pos, a);
+                    exact_leaf(pos, a) || proven.find(canonical_code(b)) == PROVED)
                 {
                     done = true;
                     break;
@@ -520,7 +741,10 @@ void Closer::expand(Evaluator& eval, const Board& p) {
 
         if (!done && set.noDeficit)
         {
-            if (!choose(eval, pos, parent))
+            // The defender has the move here, and Board::from() takes it for the attacker
+            const Board now  = Board::from(pos);
+            const bool  even = material(now, ATTACKER) >= material(now, DEFENDER);
+            if (!(set.strategy && even ? choose_draw(eval, pos, parent) : choose(eval, pos, parent)))
                 return;
             done = true;
         }
@@ -644,7 +868,7 @@ void Closer::report(bool last) {
     std::ostringstream s;
     s << (last ? "END " : "") << "t " << t << " expanded " << counts[PROVED] << " weak "
       << counts[WEAK] << " open " << counts[TODO] << " refuted " << counts[REFUTED] << " searches "
-      << searches << " long " << longSearches << " compact " << compactMoves << " deficit " << deficits << " root "
+      << searches << " long " << longSearches << " compact " << compactMoves << " deficit " << deficits << " aside " << aside.size() << " needed " << needed.size() << " root "
       << (store.own.find(root) == REFUTED ? "REFUTED"
           : store.own.find(root) == TODO  ? "open"
                                           : "expanded")
@@ -665,6 +889,30 @@ void Closer::save() {
     std::filesystem::rename(set.name + ".tmp", set.name + ".set");
 }
 
+// Positions of a closed oracle without weak leaves answer at once
+void Closer::load_lemma() {
+    std::ifstream is(set.lemma);
+    std::string   line;
+    while (std::getline(is, line))
+    {
+        StateInfo st;
+        Position  pos;
+        pos.set(line.substr(2), false, &st);
+        Board        b    = Board::from(pos);
+        const Code   code = canonical_code(b);
+        const Status s    = line[0] == 'P' ? PROVED : line[0] == 'R' ? REFUTED : ABSENT;
+        if (s == ABSENT)
+        {
+            sync_cout << "not a lemma: " << line << sync_endl;
+            std::exit(1);
+        }
+        if (s == PROVED)
+            proven.put(code, s);
+        add(b, code, s);
+    }
+    log << "lemma " << set.lemma << " " << proven.size() << " positions" << std::endl;
+}
+
 // The links between positions are not saved: expanded positions are opened again,
 // which is quick because their answers are already in the store.
 void Closer::load() {
@@ -677,6 +925,8 @@ void Closer::load() {
         pos.set(line.substr(2), false, &st);
         Board      b    = Board::from(pos);
         const Code code = canonical_code(b);
+        if (proven.find(code) == PROVED)
+            continue;
         if (set.prune && line[0] != 'R')
             dormant.put(code, line[0] == 'W' ? WEAK : line[0] == 'P' ? PROVED : TODO);
         else
@@ -697,6 +947,7 @@ bool Closer::close_from(const std::string& fen) {
 
     const auto start  = std::chrono::steady_clock::now();
     const u64  before = store.own.size(), searchesBefore = searches;
+    needed.insert(root);
     if (store.own.find(root) == ABSENT || store.own.find(root) == WEAK)
         add(b, root, TODO);
 
@@ -741,6 +992,10 @@ bool Closer::close_from(const std::string& fen) {
 
 void Closer::run() {
     begin = std::chrono::steady_clock::now();
+    if (set.strategy)
+        ceded.open(set.name + ".ceded", std::ios::app);
+    if (!set.lemma.empty())
+        load_lemma();
     load();
 
     std::vector<std::string> fens;
@@ -802,6 +1057,12 @@ void close_oracle(std::istream& is) {
             is >> s.noDeficit;
         else if (key == "prune")
             is >> s.prune;
+        else if (key == "strategy")
+            is >> s.strategy;
+        else if (key == "hold")
+            is >> s.hold;
+        else if (key == "lemma")
+            is >> s.lemma;
         else if (key == "bignodes")
             is >> s.bigNodes;
         else if (key == "bigmargin")
