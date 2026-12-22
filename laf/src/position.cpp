@@ -35,7 +35,6 @@
 #include "history.h"
 #include "misc.h"
 #include "movegen.h"
-#include "syzygy/tbprobe.h"
 #include "tt.h"
 #include "uci.h"
 
@@ -58,46 +57,35 @@ namespace {
 
 constexpr std::string_view PieceToChar(" PNBRQK  pnbrqk");
 
-static constexpr Piece Pieces[] = {W_PAWN, W_KNIGHT, W_BISHOP, W_ROOK, W_QUEEN, W_KING,
-                                   B_PAWN, B_KNIGHT, B_BISHOP, B_ROOK, B_QUEEN, B_KING};
+// There are no bishops in Los Alamos chess. The BISHOP piece type itself is kept
+// because it numbers the diagonal attacks and the inputs of the network.
+static constexpr Piece Pieces[] = {W_PAWN, W_KNIGHT, W_ROOK, W_QUEEN, W_KING,
+                                   B_PAWN, B_KNIGHT, B_ROOK, B_QUEEN, B_KING};
 }  // namespace
 
 
 // Returns an ASCII representation of the position
 std::ostream& operator<<(std::ostream& os, const Position& pos) {
 
-    os << "\n +---+---+---+---+---+---+---+---+\n";
+    os << "\n +---+---+---+---+---+---+\n";
 
-    for (Rank r = RANK_8;; --r)
+    for (Rank r = MAX_RANK;; --r)
     {
-        for (File f = FILE_A; f <= FILE_H; ++f)
+        for (File f = FILE_A; f <= MAX_FILE; ++f)
             os << " | " << PieceToChar[pos.piece_on(make_square(f, r))];
 
-        os << " | " << (1 + r) << "\n +---+---+---+---+---+---+---+---+\n";
+        os << " | " << (1 + r) << "\n +---+---+---+---+---+---+\n";
 
         if (r == RANK_1)
             break;
     }
 
-    os << "   a   b   c   d   e   f   g   h\n"
+    os << "   a   b   c   d   e   f\n"
        << "\nFen: " << pos.fen() << "\nKey: " << std::hex << std::uppercase << std::setfill('0')
        << std::setw(16) << pos.key() << std::setfill(' ') << std::dec << "\nCheckers: ";
 
     for (Bitboard b = pos.checkers(); b;)
         os << UCIEngine::square(pop_lsb(b)) << " ";
-
-    if (Tablebases::MaxCardinality >= popcount(pos.pieces()) && !pos.can_castle(ANY_CASTLING))
-    {
-        StateInfo st;
-
-        Position p;
-        p.set(pos.fen(), pos.is_chess960(), &st);
-        Tablebases::ProbeState s1, s2;
-        Tablebases::WDLScore   wdl = Tablebases::probe_wdl(p, &s1);
-        int                    dtz = Tablebases::probe_dtz(p, &s2);
-        os << "\nTablebases WDL: " << std::setw(4) << wdl << " (" << s1 << ")"
-           << "\nTablebases DTZ: " << std::setw(4) << dtz << " (" << s2 << ")";
-    }
 
     return os;
 }
@@ -125,7 +113,7 @@ void Position::init() {
         for (Square s = SQ_A1; s <= SQ_H8; ++s)
             Zobrist::psq[pc][s] = rng.rand<Key>();
     // pawns on these squares will promote
-    std::fill_n(Zobrist::psq[W_PAWN] + SQ_A8, 8, 0);
+    std::fill_n(Zobrist::psq[W_PAWN] + SQ_A6, 8, 0);
     std::fill_n(Zobrist::psq[B_PAWN], 8, 0);
 
     for (File f = FILE_A; f <= FILE_H; ++f)
@@ -144,7 +132,8 @@ void Position::init() {
     for (Piece pc : Pieces)
         for (Square s1 = SQ_A1; s1 <= SQ_H8; ++s1)
             for (Square s2 = Square(s1 + 1); s2 <= SQ_H8; ++s2)
-                if ((type_of(pc) != PAWN) && (attacks_bb(type_of(pc), s1, 0) & s2))
+                if ((type_of(pc) != PAWN) && (BoardBB & s1) && (BoardBB & s2)
+                    && (attacks_bb(type_of(pc), s1, 0) & s2))
                 {
                     Move move = Move(s1, s2);
                     Key  key  = Zobrist::psq[pc][s1] ^ Zobrist::psq[pc][s2] ^ Zobrist::side;
@@ -159,7 +148,7 @@ void Position::init() {
                     }
                     count++;
                 }
-    assert(count == 3668);
+    assert(count == 1320);
 }
 
 
@@ -174,26 +163,19 @@ Position::set(const string& fenStr, bool isChess960, StateInfo* si) {
    A FEN string contains six fields separated by a space. The fields are:
 
    1) Piece placement (from white's perspective). Each rank is described, starting
-      with rank 8 and ending with rank 1. Within each rank, the contents of each
-      square are described from file A through file H. Following the Standard
+      with rank 6 and ending with rank 1. Within each rank, the contents of each
+      square are described from file A through file F. Following the Standard
       Algebraic Notation (SAN), each piece is identified by a single letter taken
       from the standard English names. White pieces are designated using upper-case
-      letters ("PNBRQK") whilst Black uses lowercase ("pnbrqk"). Blank squares are
-      noted using digits 1 through 8 (the number of blank squares), and "/"
+      letters ("PNRQK") whilst Black uses lowercase ("pnrqk"). Blank squares are
+      noted using digits 1 through 6 (the number of blank squares), and "/"
       separates ranks.
 
    2) Active color. "w" means white moves next, "b" means black.
 
-   3) Castling availability. If neither side can castle, this is "-". Otherwise,
-      this has one or more letters: "K" (White can castle kingside), "Q" (White
-      can castle queenside), "k" (Black can castle kingside), and/or "q" (Black
-      can castle queenside).
+   3) Castling availability. Always "-": there is no castling.
 
-   4) En passant target square (in algebraic notation). If there's no en passant
-      target square, this is "-". If a pawn has just made a 2-square move, this
-      is the position "behind" the pawn. Following X-FEN standard, this is recorded
-      only if there is a pawn in position to make an en passant capture, and if
-      there really is a pawn that might have advanced two squares.
+   4) En passant target square. Always "-": there is no en passant.
 
    5) Halfmove clock. This is the number of halfmoves since the last pawn advance
       or capture. This is used to determine if a draw can be claimed under the
@@ -214,7 +196,7 @@ Position::set(const string& fenStr, bool isChess960, StateInfo* si) {
 
     int numPieces = 0;
     int file      = FILE_A;
-    int rank      = RANK_8;
+    int rank      = MAX_RANK;
 
     // 1. Piece placement
     for (;;)
@@ -228,16 +210,16 @@ Position::set(const string& fenStr, bool isChess960, StateInfo* si) {
         if (isdigit(token))
         {
             const int diff = (token - '0');
-            if (diff < 1 || diff > 8)
+            if (diff < 1 || diff > BOARD_FILES)
                 return PositionSetError("Invalid FEN. Invalid number of squares to skip.");
 
             file += diff;
-            if (file > FILE_NB)
+            if (file > BOARD_FILES)
                 return PositionSetError("Invalid FEN. Invalid file reached.");
         }
         else if (token == '/')
         {
-            if (file != FILE_NB)
+            if (file != BOARD_FILES)
                 return PositionSetError(
                   "Invalid FEN. Trying to end rank when not at the end of it.");
 
@@ -249,7 +231,7 @@ Position::set(const string& fenStr, bool isChess960, StateInfo* si) {
         }
         else
         {
-            if (file >= FILE_NB)
+            if (file >= BOARD_FILES)
                 return PositionSetError("Invalid FEN. Invalid file reached.");
 
             const usize idx = PieceToChar.find(token);
@@ -257,8 +239,11 @@ Position::set(const string& fenStr, bool isChess960, StateInfo* si) {
                 return PositionSetError(std::string("Invalid FEN. Invalid piece: ")
                                         + std::string(1, token));
 
-            if (++numPieces > 32)
-                return PositionSetError("Invalid FEN. More than 32 pieces on the board.");
+            if (type_of(Piece(idx)) == BISHOP)
+                return PositionSetError("Unsupported position. No bishops in Los Alamos chess.");
+
+            if (++numPieces > 24)
+                return PositionSetError("Invalid FEN. More than 24 pieces on the board.");
 
             const Square sq = make_square(File(file), Rank(rank));
             put_piece(Piece(idx), sq);
@@ -267,24 +252,24 @@ Position::set(const string& fenStr, bool isChess960, StateInfo* si) {
         }
     }
 
-    if (rank != RANK_1 || file != FILE_NB)
+    if (rank != RANK_1 || file != BOARD_FILES)
         return PositionSetError("Invalid FEN. Board state encoding ended but cursor not at end.");
 
-    if (pieces(PAWN) & (Rank1BB | Rank8BB))
-        return PositionSetError("Unsupported position. Pawns on the first or eighth rank.");
+    if (pieces(PAWN) & PromotionBB)
+        return PositionSetError("Unsupported position. Pawns on the first or sixth rank.");
 
     if (count<KING>(WHITE) != 1 || count<KING>(BLACK) != 1)
         return PositionSetError("Unsupported position. Incorrect number of kings.");
 
     for (Color c : {WHITE, BLACK})
     {
-        if (count<PAWN>(c) > 8)
+        if (count<PAWN>(c) > 6)
             return PositionSetError(std::string("Unsupported position. ")
-                                    + (c == WHITE ? "WHITE" : "BLACK") + " has more than 8 pawns.");
+                                    + (c == WHITE ? "WHITE" : "BLACK") + " has more than 6 pawns.");
 
-        int additional = std::max(count<KNIGHT>(c) - 2, 0) + std::max(count<BISHOP>(c) - 2, 0)
-                       + std::max(count<ROOK>(c) - 2, 0) + std::max(count<QUEEN>(c) - 1, 0);
-        if (additional > 8 - count<PAWN>(c))
+        int additional = std::max(count<KNIGHT>(c) - 2, 0) + std::max(count<ROOK>(c) - 2, 0)
+                       + std::max(count<QUEEN>(c) - 1, 0);
+        if (additional > 6 - count<PAWN>(c))
             return PositionSetError(std::string("Unsupported position. Too many pieces for ")
                                     + (c == WHITE ? "WHITE." : "BLACK."));
     }
@@ -299,126 +284,16 @@ Position::set(const string& fenStr, bool isChess960, StateInfo* si) {
     if (!(ss >> token) || !isspace(token) || ss.eof())
         return PositionSetError("Invalid FEN. Expected whitespace after side to move.");
 
-    // 3. Castling availability. Compatible with 3 standards: Normal FEN standard,
-    // Shredder-FEN that uses the letters of the columns on which the rooks began
-    // the game instead of KQkq and also X-FEN standard that, in case of Chess960,
-    // if an inner rook is associated with the castling right, the castling tag is
-    // replaced by the file letter of the involved rook, as for the Shredder-FEN.
-    //
-    // NOTE: Due to the prevalence of incorrect (or missing) castling rights the
-    // validation is less strict. However, incorrect castling rights are still sanitized.
-    int num_castling_rights = 0;
-    for (;;)
-    {
-        if (!(ss >> token))
-            break;
+    // 3-4. Castling and en passant do not exist: only "-" is accepted
+    std::string castling, enpassant;
+    ss >> std::skipws >> castling >> enpassant;
+    if ((!castling.empty() && castling != "-") || (!enpassant.empty() && enpassant != "-"))
+        return PositionSetError("Unsupported position. No castling or en passant in Los Alamos chess.");
 
-        if (isspace(token))
-            break;
-
-        if (num_castling_rights == 0 && token == '-')
-        {
-            ss >> std::ws;
-            break;
-        }
-
-        if (++num_castling_rights > 4)
-            return PositionSetError("Invalid FEN. Maximum of 4 castling rights can be specified.");
-
-        Square rsq  = SQ_NONE;
-        Square ksq  = SQ_NONE;
-        Color  c    = islower(token) ? BLACK : WHITE;
-        Piece  rook = make_piece(c, ROOK);
-        Piece  king = make_piece(c, KING);
-
-        token = char(toupper(token));
-
-        if (token == 'K' || token == 'Q')
-        {
-            const int dir = token == 'K' ? -1 : 1;
-            Square    sq  = relative_square(c, token == 'K' ? SQ_H1 : SQ_A1);
-            // Look for a rook and a king for the castling. King must come later.
-            // Only the first rook is noted.
-            // If the castling rights are available the king must always be between files 2 and 7 inclusive
-            // so there is no need to check the last square.
-            for (int i = 0; i < 7; ++i, sq = Square(sq + dir))
-            {
-                const Piece pc = piece_on(sq);
-                if (pc == king)
-                {
-                    ksq = sq;
-                    break;
-                }
-                else if (pc == rook && rsq == SQ_NONE)
-                {
-                    rsq = sq;
-                }
-            }
-        }
-        else if (token >= 'A' && token <= 'H')
-        {
-            const Square rsqCandidate = make_square(File(token - 'A'), relative_rank(c, RANK_1));
-            if (piece_on(rsqCandidate) == rook)
-                rsq = rsqCandidate;
-
-            // If the castling rights are available the king must always be between files 2 and 7 inclusive.
-            Square sq = relative_square(c, SQ_B1);
-            for (int i = 0; i < 6; ++i, ++sq)
-            {
-                if (piece_on(sq) == king)
-                    ksq = sq;
-            }
-        }
-        else
-        {
-            return PositionSetError(std::string("Invalid FEN. Expected castling rights. Got: ")
-                                    + std::string(1, token));
-        }
-
-        // Only apply castling rights if they can be valid.
-        if (ksq != SQ_NONE && rsq != SQ_NONE)
-            set_castling_right(c, rsq);
-    }
-
-    // 4. En passant square.
-    // Ignore if square is invalid or not on side to move relative rank 6.
-    bool          enpassant = false, legalEP = false;
-    unsigned char col = '-', row;
-    ss >> col;
-    if (col != '-')
-    {
-        if (!(ss >> row))
-            return PositionSetError("Invalid FEN. Unexpected end of stream.");
-
-        if ((col >= 'a' && col <= 'h') && (row == (sideToMove == WHITE ? '6' : '3')))
-        {
-            st->epSquare = make_square(File(col - 'a'), Rank(row - '1'));
-
-            Bitboard pawns = attacks_bb<PAWN>(st->epSquare, ~sideToMove) & pieces(sideToMove, PAWN);
-            Bitboard target = (pieces(~sideToMove, PAWN) & (st->epSquare + pawn_push(~sideToMove)));
-            Bitboard occ    = pieces() ^ target ^ st->epSquare;
-
-            // En passant square will be considered only if
-            // a) side to move have a pawn threatening epSquare
-            // b) there is an enemy pawn in front of epSquare
-            // c) there is no piece on epSquare or behind epSquare
-            enpassant = pawns && target
-                     && !(pieces() & (st->epSquare | (st->epSquare + pawn_push(sideToMove))));
-
-            // If no pawn can execute the en passant capture without leaving the king in check, don't record the epSquare
-            while (pawns)
-                legalEP |= !(attackers_to(square<KING>(sideToMove), occ ^ pop_lsb(pawns))
-                             & pieces(~sideToMove) & ~target);
-        }
-        else
-            return PositionSetError("Invalid FEN. Invalid en-passant square.");
-    }
-
-    if (!enpassant || !legalEP)
-        st->epSquare = SQ_NONE;
+    st->epSquare = SQ_NONE;
 
     // 5-6. Halfmove clock and fullmove number
-    ss >> std::skipws >> st->rule50 >> gamePly;
+    ss >> st->rule50 >> gamePly;
 
     // Normally values larger than 99 would be pointless but we do support ignoring 50 move rule for TB purposes.
     // Limit at 2**15 as it's used multiplicatively with position evaluation during search.
@@ -537,27 +412,6 @@ Key Position::compute_material_key() const {
 }
 
 
-// Overload to initialize the position object with the given endgame code string
-// like "KBPKN". It's mainly a helper to get the material key out of an endgame code.
-std::optional<PositionSetError> Position::set(const string& code, Color c, StateInfo* si) {
-
-    assert(code[0] == 'K');
-
-    string sides[] = {code.substr(code.find('K', 1)),                                // Weak
-                      code.substr(0, std::min(code.find('v'), code.find('K', 1)))};  // Strong
-
-    assert(sides[0].length() > 0 && sides[0].length() < 8);
-    assert(sides[1].length() > 0 && sides[1].length() < 8);
-
-    std::transform(sides[c].begin(), sides[c].end(), sides[c].begin(), tolower);
-
-    string fenStr = "8/" + sides[0] + char(8 - sides[0].length() + '0') + "/8/8/8/8/" + sides[1]
-                  + char(8 - sides[1].length() + '0') + "/8 w - - 0 10";
-
-    return set(fenStr, false, si);
-}
-
-
 // Returns a FEN representation of the position. In case of
 // Chess960 the Shredder-FEN notation is used. This is mainly a debugging function.
 string Position::fen() const {
@@ -565,17 +419,17 @@ string Position::fen() const {
     int                emptyCnt;
     std::ostringstream ss;
 
-    for (Rank r = RANK_8;; --r)
+    for (Rank r = MAX_RANK;; --r)
     {
-        for (File f = FILE_A; f <= FILE_H; ++f)
+        for (File f = FILE_A; f <= MAX_FILE; ++f)
         {
-            for (emptyCnt = 0; f <= FILE_H && empty(make_square(f, r)); ++f)
+            for (emptyCnt = 0; f <= MAX_FILE && empty(make_square(f, r)); ++f)
                 ++emptyCnt;
 
             if (emptyCnt)
                 ss << emptyCnt;
 
-            if (f <= FILE_H)
+            if (f <= MAX_FILE)
                 ss << PieceToChar[piece_on(make_square(f, r))];
         }
 
@@ -619,7 +473,7 @@ void Position::update_slider_blockers(Color c) const {
 
     // Snipers are sliders that attack 's' when a piece and other snipers are removed
     Bitboard snipers = ((attacks_bb<ROOK>(ksq) & pieces(QUEEN, ROOK))
-                        | (attacks_bb<BISHOP>(ksq) & pieces(QUEEN, BISHOP)))
+                        | (attacks_bb<BISHOP>(ksq) & pieces(QUEEN)))
                      & pieces(~c);
     Bitboard occupancy = pieces() ^ snipers;
 
@@ -644,7 +498,7 @@ Bitboard Position::attackers_to(Square s, Bitboard occupied) const {
 
     const auto [bishopAttacks, rookAttacks] = both_attacks_bb(s, occupied);
 
-    return (rookAttacks & pieces(ROOK, QUEEN)) | (bishopAttacks & pieces(BISHOP, QUEEN))
+    return (rookAttacks & pieces(ROOK, QUEEN)) | (bishopAttacks & pieces(QUEEN))
          | (attacks_bb<PAWN>(s, BLACK) & pieces(WHITE, PAWN))
          | (attacks_bb<PAWN>(s, WHITE) & pieces(BLACK, PAWN))
          | (attacks_bb<KNIGHT>(s) & pieces(KNIGHT)) | (attacks_bb<KING>(s) & pieces(KING));
@@ -653,7 +507,7 @@ Bitboard Position::attackers_to(Square s, Bitboard occupied) const {
 bool Position::attackers_to_exist(Square s, Bitboard occupied, Color c) const {
 
     return (attacks_bb<ROOK>(s, occupied) & pieces(c, ROOK, QUEEN))
-        || (attacks_bb<BISHOP>(s, occupied) & pieces(c, BISHOP, QUEEN))
+        || (attacks_bb<BISHOP>(s, occupied) & pieces(c, QUEEN))
         || (attacks_bb<PAWN>(s, ~c) & pieces(c, PAWN))
         || (attacks_bb<KNIGHT>(s) & pieces(c, KNIGHT)) || (attacks_bb<KING>(s) & pieces(c, KING));
 }
@@ -723,25 +577,22 @@ bool Position::pseudo_legal(const Move m) const {
     if (pc == NO_PIECE || color_of(pc) != us)
         return false;
 
-    // The destination square cannot be occupied by a friendly piece
-    if (pieces(us) & to)
+    // The destination square must exist and cannot be occupied by a friendly piece
+    if (!(BoardBB & to) || (pieces(us) & to))
         return false;
 
     // Handle the special case of a pawn move
     if (type_of(pc) == PAWN)
     {
-        // We have already handled promotion moves, so destination cannot be on the 8th/1st rank
-        if ((Rank8BB | Rank1BB) & to)
+        // We have already handled promotion moves, so destination cannot be on the 6th/1st rank
+        if (PromotionBB & to)
             return false;
 
-        // Check if it's a valid capture, single push, or double push
+        // Check if it's a valid capture or single push
         const bool isCapture    = bool(attacks_bb<PAWN>(from, us) & pieces(~us) & to);
         const bool isSinglePush = (from + pawn_push(us) == to) && empty(to);
-        const bool isDoublePush = (from + 2 * pawn_push(us) == to)
-                               && (relative_rank(us, from) == RANK_2) && empty(to)
-                               && empty(to - pawn_push(us));
 
-        if (!(isCapture || isSinglePush || isDoublePush))
+        if (!(isCapture || isSinglePush))
             return false;
     }
     else if (!(attacks_bb(type_of(pc), from, pieces()) & to))
@@ -796,7 +647,7 @@ bool Position::gives_check(Move m) const {
         const auto [bishopAttacks, rookAttacks] = both_attacks_bb(square<KING>(~sideToMove), b);
 
         return (rookAttacks & pieces(sideToMove, QUEEN, ROOK))
-             | (bishopAttacks & pieces(sideToMove, QUEEN, BISHOP));
+             | (bishopAttacks & pieces(sideToMove, QUEEN));
     }
     default :  //CASTLING
     {
@@ -968,8 +819,8 @@ void Position::do_move(Move                      m,
             PieceType pt        = m.promotion_type();
             Piece     promotion = make_piece(us, pt);
 
-            assert(relative_rank(us, to) == RANK_8);
-            assert(pt >= KNIGHT && pt <= QUEEN);
+            assert(relative_rank(us, to) == MAX_RANK);
+            assert(pt == KNIGHT || pt == ROOK || pt == QUEEN);
 
             dp.add_pc = promotion;
             dp.add_sq = to;
@@ -1099,7 +950,7 @@ void Position::undo_move(Move m) {
 
     if (m.type_of() == PROMOTION)
     {
-        assert(relative_rank(us, to) == RANK_8);
+        assert(relative_rank(us, to) == MAX_RANK);
         assert(type_of(pc) == m.promotion_type());
         assert(type_of(pc) >= KNIGHT && type_of(pc) <= QUEEN);
 
@@ -1202,7 +1053,7 @@ void Position::update_piece_threats(Piece               pc,
     const Bitboard  sliderAttacks   = bAttacks | rAttacks;
     const Bitboard  occupiedNoK     = occupied ^ pieces(KING);
     const PieceType pt              = type_of(pc);
-    const Bitboard  sliders = (pieces(BISHOP, QUEEN) & bAttacks) | (pieces(ROOK, QUEEN) & rAttacks);
+    const Bitboard  sliders = (pieces(QUEEN) & bAttacks) | (pieces(ROOK, QUEEN) & rAttacks);
 
     auto process_sliders = [&](bool addDirectAttacks) {
         Bitboard b = sliders;
@@ -1236,11 +1087,10 @@ void Position::update_piece_threats(Piece               pc,
         return;
     }
 
-    const Bitboard threatTargets = pt == PAWN                 ? pieces(KNIGHT, ROOK)
-                                 : pt == BISHOP || pt == ROOK ? pieces(PAWN, KNIGHT, BISHOP, ROOK)
-                                                              : occupiedNoK;
-    Bitboard       threatened    = (pt == BISHOP  ? bAttacks
-                                    : pt == ROOK  ? rAttacks
+    const Bitboard threatTargets = pt == PAWN ? pieces(KNIGHT, ROOK)
+                                 : pt == ROOK ? pieces(PAWN, KNIGHT, ROOK)
+                                              : occupiedNoK;
+    Bitboard       threatened    = (pt == ROOK    ? rAttacks
                                     : pt == QUEEN ? sliderAttacks
                                     : pt == PAWN  ? PseudoAttacks[color_of(pc)][s]
                                                   : PseudoAttacks[pt][s])
@@ -1442,7 +1292,7 @@ bool Position::see_ge(Move m, int threshold) const {
                 break;
             occupied ^= least_significant_square_bb(bb);
 
-            attackers |= attacks_bb<BISHOP>(to, occupied) & pieces(BISHOP, QUEEN);
+            attackers |= attacks_bb<BISHOP>(to, occupied) & pieces(QUEEN);
         }
 
         else if ((bb = stmAttackers & pieces(KNIGHT)))
@@ -1450,15 +1300,6 @@ bool Position::see_ge(Move m, int threshold) const {
             if ((swap = KnightValue - swap) < res)
                 break;
             occupied ^= least_significant_square_bb(bb);
-        }
-
-        else if ((bb = stmAttackers & pieces(BISHOP)))
-        {
-            if ((swap = BishopValue - swap) < res)
-                break;
-            occupied ^= least_significant_square_bb(bb);
-
-            attackers |= attacks_bb<BISHOP>(to, occupied) & pieces(BISHOP, QUEEN);
         }
 
         else if ((bb = stmAttackers & pieces(ROOK)))
@@ -1479,7 +1320,7 @@ bool Position::see_ge(Move m, int threshold) const {
 
             const auto [bishopAttacks, rookAttacks] = both_attacks_bb(to, occupied);
             attackers |=
-              (bishopAttacks & pieces(BISHOP, QUEEN)) | (rookAttacks & pieces(ROOK, QUEEN));
+              (bishopAttacks & pieces(QUEEN)) | (rookAttacks & pieces(ROOK, QUEEN));
         }
 
         else  // KING
@@ -1575,7 +1416,7 @@ std::optional<PositionSetError> Position::flip() {
     string            f, token;
     std::stringstream ss(fen());
 
-    for (Rank r = RANK_8;; --r)  // Piece placement
+    for (Rank r = MAX_RANK;; --r)  // Piece placement
     {
         std::getline(ss, token, r > RANK_1 ? '/' : ' ');
         f.insert(0, token + (f.empty() ? " " : "/"));
@@ -1620,7 +1461,8 @@ bool Position::pos_is_ok() const {
         || attackers_to_exist(square<KING>(~sideToMove), pieces(), sideToMove))
         assert(0 && "pos_is_ok: Kings");
 
-    if ((pieces(PAWN) & (Rank1BB | Rank8BB)) || count<PAWN>(WHITE) > 8 || count<PAWN>(BLACK) > 8)
+    if ((pieces() & ~BoardBB) || pieces(BISHOP) || (pieces(PAWN) & PromotionBB)
+        || count<PAWN>(WHITE) > 6 || count<PAWN>(BLACK) > 6)
         assert(0 && "pos_is_ok: Pawns");
 
 
@@ -1641,7 +1483,7 @@ bool Position::pos_is_ok() const {
     }
 
     if ((pieces(WHITE) & pieces(BLACK)) || (pieces(WHITE) | pieces(BLACK)) != pieces()
-        || popcount(pieces(WHITE)) > 16 || popcount(pieces(BLACK)) > 16)
+        || popcount(pieces(WHITE)) > 12 || popcount(pieces(BLACK)) > 12)
         assert(0 && "pos_is_ok: Bitboards");
 
     for (PieceType p1 = PAWN; p1 <= KING; ++p1)

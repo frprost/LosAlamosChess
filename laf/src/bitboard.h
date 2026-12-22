@@ -63,6 +63,13 @@ constexpr Bitboard Rank6BB = Rank1BB << (8 * 5);
 constexpr Bitboard Rank7BB = Rank1BB << (8 * 6);
 constexpr Bitboard Rank8BB = Rank1BB << (8 * 7);
 
+// Squares a1-f6: the only ones that exist in Los Alamos chess
+constexpr Bitboard BoardBB = (FileABB | FileBBB | FileCBB | FileDBB | FileEBB | FileFBB)
+                           & (Rank1BB | Rank2BB | Rank3BB | Rank4BB | Rank5BB | Rank6BB);
+
+// Pawns promote on these ranks: rank 6 for White, rank 1 for Black
+constexpr Bitboard PromotionBB = Rank1BB | Rank6BB;
+
 constexpr Bitboard square_bb(Square s) {
     assert(is_ok(s));
     return 1ULL << s;

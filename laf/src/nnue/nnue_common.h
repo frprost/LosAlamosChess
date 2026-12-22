@@ -59,6 +59,16 @@ using BiasType         = i16;
 using ThreatWeightType = i8;
 using WeightType       = i16;
 using PSQTWeightType   = i32;
+// The network was trained on 8x8 chess. It sees the 6x6 board shifted up by one
+// rank (ranks 1-6 become 2-7), so that White and Black are at the same distance
+// from the edges and the evaluation is color symmetric.
+#ifndef NET_SHIFT
+    #define NET_SHIFT 8
+#endif
+constexpr int NetShift = NET_SHIFT;
+
+constexpr Square to_net(Square s) { return Square(int(s) + NetShift); }
+
 using IndexType        = u32;
 
 // Version of the evaluation file

@@ -48,6 +48,10 @@ static inline __m256i pp_idx_epi16(__m256i a, __m256i b) {
 
 sf_always_inline IndexType PP_3Wide::make_index(
   Color perspective, Color color, Square from, Square to, Color pairedColor, Square ksq) {
+    from = to_net(from);
+    to   = to_net(to);
+    ksq  = to_net(ksq);
+
     const i8 orientation   = FullThreats::OrientTBL[ksq] ^ (56 * perspective);
     unsigned from_oriented = u8(from) ^ orientation;
     unsigned to_oriented   = u8(to) ^ orientation;
@@ -109,8 +113,8 @@ void PP_3Wide::append_changed_indices(Color                                    p
         return;
 
 #ifdef USE_AVX512ICL
-    const u8      orientation = u8(FullThreats::OrientTBL[ksq]) ^ u8(56 * perspective);
-    const __m512i iota        = AllSquares;
+    const u8      orientation = u8(FullThreats::OrientTBL[to_net(ksq)]) ^ u8(56 * perspective);
+    const __m512i iota        = _mm512_add_epi8(AllSquares, _mm512_set1_epi8(NetShift));
     const __m512i adjusted =
       _mm512_sub_epi8(_mm512_xor_si512(iota, _mm512_set1_epi8(orientation)), _mm512_set1_epi8(8));
 
@@ -131,7 +135,7 @@ void PP_3Wide::append_changed_indices(Color                                    p
                 continue;
 
             const u16     colorOff = (enemy & a) ? 48 : 0;
-            const u16     aId      = u16(((u8(a) ^ orientation) - 8) + colorOff);
+            const u16     aId      = u16(((u8(to_net(a)) ^ orientation) - 8) + colorOff);
             const __m256i pids     = _mm256_cvtepu8_epi16(
               _mm512_castsi512_si128(_mm512_maskz_compress_epi8(partners, ids)));
             const __m256i feats = pp_idx_epi16(_mm256_set1_epi16(aId), pids);

@@ -408,9 +408,15 @@ constexpr File file_of(Square s) { return File(s & 7); }
 
 constexpr Rank rank_of(Square s) { return Rank(s >> 3); }
 
+// Los Alamos chess is played on the 6x6 corner a1-f6 of the usual 8x8 bitboard.
+constexpr int  BOARD_FILES = 6;
+constexpr int  BOARD_RANKS = 6;
+constexpr File MAX_FILE    = FILE_F;
+constexpr Rank MAX_RANK    = RANK_6;
+
 constexpr Square relative_square(Color c, Square s) { return Square(s ^ (c * 56)); }
 
-constexpr Rank relative_rank(Color c, Rank r) { return Rank(r ^ (c * 7)); }
+constexpr Rank relative_rank(Color c, Rank r) { return c == WHITE ? r : Rank(MAX_RANK - r); }
 
 constexpr Rank relative_rank(Color c, Square s) { return relative_rank(c, rank_of(s)); }
 

@@ -1,3 +1,5 @@
+> **LosAlamosFish_1** : version de Stockfish 19 modifiée pour Los Alamos chess (6x6, sans fous). Voir [LOSALAMOSFISH.md](LOSALAMOSFISH.md). Le texte ci-dessous est celui de Stockfish.
+
 <div align="center">
 
   [![Stockfish][stockfish128-logo]][website-link]

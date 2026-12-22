@@ -49,6 +49,8 @@ void HalfKAv2_hm::write_indices(const std::array<Piece, SQUARE_NB>& oldPieces,
     // use only the low six bits. Therefore no carry crosses bit 6, and
     // (s ^ orient) + psi[pc] + bucket == s ^ (psi[pc] + bucket + orient),
     // allowing the orientation to be folded into the per-piece lookup offset.
+    ksq = to_net(ksq);
+
     const u16     flip   = 56 * perspective;
     const u16     orient = u16(OrientTBL[ksq]) ^ flip;
     const __m512i psi =
@@ -61,8 +63,12 @@ void HalfKAv2_hm::write_indices(const std::array<Piece, SQUARE_NB>& oldPieces,
     __m512i removed_pieces  = _mm512_maskz_compress_epi8(removedBB, vecOldPieces);
     __m512i added_pieces    = _mm512_maskz_compress_epi8(addedBB, vecNewPieces);
 
-    removed_squares = _mm512_cvtepi8_epi16(_mm512_castsi512_si256(removed_squares));
-    added_squares   = _mm512_cvtepi8_epi16(_mm512_castsi512_si256(added_squares));
+    // Same shift as to_net()
+    const __m512i shift = _mm512_set1_epi16(NetShift);
+    removed_squares =
+      _mm512_add_epi16(_mm512_cvtepi8_epi16(_mm512_castsi512_si256(removed_squares)), shift);
+    added_squares =
+      _mm512_add_epi16(_mm512_cvtepi8_epi16(_mm512_castsi512_si256(added_squares)), shift);
     removed_pieces  = _mm512_cvtepi8_epi16(_mm512_castsi512_si256(removed_pieces));
     added_pieces    = _mm512_cvtepi8_epi16(_mm512_castsi512_si256(added_pieces));
 
@@ -79,6 +85,9 @@ void HalfKAv2_hm::write_indices(const std::array<Piece, SQUARE_NB>& oldPieces,
 // Index of a feature for a given king position and another piece on some square
 
 IndexType HalfKAv2_hm::make_index(Color perspective, Square s, Piece pc, Square ksq) {
+    s   = to_net(s);
+    ksq = to_net(ksq);
+
     const IndexType flip = 56 * perspective;
     return (IndexType(s) ^ OrientTBL[ksq] ^ flip) + PieceSquareIndex[perspective][pc]
          + KingBuckets[int(ksq) ^ flip];
