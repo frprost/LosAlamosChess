@@ -66,6 +66,48 @@ int material(const Board& b, Side s) {
          + 6 * popcount(b.bb[s][QUEEN]);
 }
 
+// Material balance once the captures and promotions are over, for the side to
+// move. Every move is searched when in check, else the side may stop at any time.
+int settled(Position& pos, int alpha, int beta, int depth) {
+    // The defender is White here. It lacks nothing if the attacker cannot mate.
+    Board b;
+    for (PieceType pt : {PAWN, KNIGHT, ROOK, QUEEN})
+        b.bb[DEFENDER][pt] = pos.pieces(WHITE, pt), b.bb[ATTACKER][pt] = pos.pieces(BLACK, pt);
+    int white = material(b, DEFENDER) - material(b, ATTACKER);
+    if (cannot_mate(b))
+        white = std::max(white, 0);
+    const int   stand = pos.side_to_move() == WHITE ? white : -white;
+    const bool  check = bool(pos.checkers());
+    const MoveList<LEGAL> moves(pos);
+    if (!moves.size())
+        return check ? -100 : 0;
+    if (!depth)
+        return stand;
+    int best = check ? -100 : stand;
+    for (const auto& m : moves)
+    {
+        if (best >= beta)
+            break;
+        if (!check && !pos.capture(m) && m.type_of() != PROMOTION)
+            continue;
+        StateInfo st;
+        alpha = std::max(alpha, best);
+        pos.do_move(m, st, nullptr);
+        best = std::max(best, -settled(pos, -beta, -alpha, depth - 1));
+        pos.undo_move(m);
+    }
+    return best;
+}
+
+// Material the defender is short of after this move, once the position is quiet
+int deficit(const Position& pos, Move m) {
+    StateInfo st, st2;
+    Position  p;
+    p.set(pos.fen(), false, &st);
+    p.do_move(m, st2, nullptr);
+    return std::max(0, settled(p, -1000, 1000, 8));
+}
+
 u64 material_key(const Board& b) {
     u64 key = 0;
     for (int side : {DEFENDER, ATTACKER})
@@ -145,8 +187,17 @@ struct Settings {
     int         pieceCost = 0, materialCost = 0;  // see expand()
     int         hangCost  = 20;                   // attacker capture without recapture
     int         downCost  = 5;                    // per pawn of material deficit
+    int         noDeficit = 0;  // enter positions with less material only without alternative
+    int         prune     = 0;  // reload only what the root needs
     int         level     = -30;   // evaluation needed by a move chosen to be compact
     u64         sample    = 50;  // one search in 'sample' is logged
+};
+
+struct Candidate {
+    Move  move;
+    Board board;
+    Code  code;
+    int   deficit;
 };
 
 class Closer {
@@ -163,6 +214,10 @@ class Closer {
     bool   close_from(const std::string& fen);
     void   work();
     void   expand(Evaluator& eval, const Board& p);
+    int    cost(const Position& pos, Move m, const Board& b) const;
+    bool   use_known(const std::vector<Candidate>& c, int deficit, const Code& parent);
+    bool   choose(Evaluator& eval, const Position& pos, const Code& parent);
+    Status known(const Code& c) const;
     bool   answered(const Position& q, const Code& parent);
     int    new_work(const Position& pos, Move m) const;
     void   add(const Board& b, const Code& code, Status s);
@@ -177,7 +232,7 @@ class Closer {
     }
 
     Settings set;
-    Set      endgames;
+    Set      endgames, dormant;  // dormant: loaded positions that nothing uses yet
     Store    store;
 
     // Everything below is protected by the mutex
@@ -189,7 +244,7 @@ class Closer {
     std::unordered_set<u64>                               materials;
     std::unordered_map<u64, u32>                          placements;  // number of positions by defender_key
     Code                                                  root{};
-    u64  openCount = 0, busy = 0, counts[8] = {}, searches = 0, longSearches = 0, compactMoves = 0;
+    u64  openCount = 0, busy = 0, counts[8] = {}, searches = 0, longSearches = 0, compactMoves = 0, deficits = 0;
     bool stop = false;
 
     std::ofstream                         log, samples;
@@ -286,6 +341,140 @@ int Closer::new_work(const Position& pos, Move m) const {
     return work;
 }
 
+int Closer::cost(const Position& pos, Move m, const Board& b) const {
+    return new_work(pos, m) + set.pieceCost * b.count()
+         + set.downCost * std::max(0, material(b, ATTACKER) - material(b, DEFENDER))
+         + (materials.count(material_key(b)) ? 0 : set.materialCost);
+}
+
+Status Closer::known(const Code& c) const {
+    const Status s = store.own.find(c);
+    return s == ABSENT ? dormant.find(c) : s;
+}
+
+// Answers with a position of the oracle, if there is one with this deficit. A
+// WEAK leaf is good for the defender whatever the material.
+bool Closer::use_known(const std::vector<Candidate>& list, int deficit, const Code& parent) {
+    const Candidate* best     = nullptr;
+    int              bestRank = 0;
+    for (const auto& c : list)
+    {
+        const Status s    = known(c.code);
+        const bool   used = store.own.find(c.code) != ABSENT;
+        const int    rank = s == PROVED ? 2 + 2 * used : s == WEAK ? 3 + 2 * used : s == TODO ? 1 : 0;
+        if ((c.deficit == deficit || s == WEAK) && rank > bestRank)
+            best = &c, bestRank = rank;
+    }
+    if (!best)
+        return false;
+    if (store.own.find(best->code) == ABSENT)
+        add(best->board, best->code, dormant.find(best->code) == WEAK ? WEAK : TODO);
+    users[best->code].push_back(parent);
+    return true;
+}
+
+// Chooses the defender's move with the smallest material deficit that holds.
+// Returns false if there is none: the parent is then refuted.
+bool Closer::choose(Evaluator& eval, const Position& pos, const Code& parent) {
+    std::vector<Candidate> all;
+    for (const auto& a : MoveList<LEGAL>(pos))
+    {
+        Board      b    = Board::after(pos, a);
+        const Code code = canonical_code(b);
+        all.push_back({a, b, code, deficit(pos, a)});
+    }
+    std::stable_sort(all.begin(), all.end(),
+                     [](const auto& x, const auto& y) { return x.deficit < y.deficit; });
+
+    const std::string fen = pos.fen();
+    while (true)
+    {
+        std::vector<std::string> moves;
+        {
+            std::lock_guard<std::mutex> lock(mutex);
+            all.erase(std::remove_if(all.begin(), all.end(),
+                                     [&](const auto& c) { return known(c.code) == REFUTED; }),
+                      all.end());
+            if (all.empty())
+            {
+                refute(parent);
+                return false;
+            }
+            if (use_known(all, all.front().deficit, parent))
+                return true;
+        }
+        for (const auto& c : all)
+            moves.push_back(UCIEngine::move(c.move));
+
+        Evaluation e      = eval(fen, pos, set.nodes, moves);
+        const bool longer = e.score <= set.lost;
+        if (longer)
+            e = eval(fen, pos, set.nodes * 20, moves);
+        {
+            std::lock_guard<std::mutex> lock(mutex);
+            searches++;
+            longSearches += longer;
+            if (searches % set.sample == 0)
+                samples << fen << " | " << e.score << " " << UCIEngine::move(e.move) << std::endl;
+            if (e.score <= set.lost)
+            {
+                refute(parent);
+                return false;
+            }
+        }
+
+        // From the smallest deficit on: a known position, else the cheapest move
+        // that holds. The engine's own move is known to hold.
+        const Candidate* chosen = nullptr;
+        int              tests  = 0;
+        for (usize i = 0; i < all.size() && !chosen && e.score < set.weak;)
+        {
+            const int d = all[i].deficit;
+            std::vector<std::tuple<int, int, const Candidate*>> level;
+            {
+                std::lock_guard<std::mutex> lock(mutex);
+                if (use_known(all, d, parent))
+                    return true;
+                for (; i < all.size() && all[i].deficit == d; ++i)
+                {
+                    const auto it = placements.find(defender_key(all[i].board));
+                    level.emplace_back(cost(pos, all[i].move, all[i].board),
+                                       it == placements.end() ? 0 : -int(it->second), &all[i]);
+                }
+            }
+            std::stable_sort(level.begin(), level.end(),
+                             [](const auto& x, const auto& y) {
+                                 return std::tie(std::get<0>(x), std::get<1>(x))
+                                      < std::tie(std::get<0>(y), std::get<1>(y));
+                             });
+            int                here = 0;
+            for (const auto& [work, used, c] : level)
+                if (c->move == e.move
+                    || (here < 3 && tests < 6 && (++here, ++tests)
+                        && eval(fen, pos, set.nodes, {UCIEngine::move(c->move)}).score
+                             >= std::min(set.level, e.score)))
+                {
+                    chosen = c;
+                    break;
+                }
+        }
+        if (!chosen)
+            for (const auto& c : all)
+                if (c.move == e.move)
+                    chosen = &c;
+
+        std::lock_guard<std::mutex> lock(mutex);
+        if (!chosen || known(chosen->code) == REFUTED)
+            continue;
+        compactMoves += chosen->move != e.move;
+        deficits += chosen->deficit > 0;
+        if (store.own.find(chosen->code) == ABSENT)
+            add(chosen->board, chosen->code, e.score >= set.weak ? WEAK : TODO);
+        users[chosen->code].push_back(parent);
+        return true;
+    }
+}
+
 void Closer::expand(Evaluator& eval, const Board& p) {
     const Code parent = encode(p);
     StateInfo  st, st2;
@@ -320,7 +509,14 @@ void Closer::expand(Evaluator& eval, const Board& p) {
                     break;
                 }
             std::lock_guard<std::mutex> lock(mutex);
-            done = done || answered(pos, parent);
+            done = done || (!set.noDeficit && answered(pos, parent));
+        }
+
+        if (!done && set.noDeficit)
+        {
+            if (!choose(eval, pos, parent))
+                return;
+            done = true;
         }
 
         while (!done)
@@ -362,13 +558,9 @@ void Closer::expand(Evaluator& eval, const Board& p) {
                         continue;
                     const auto it   = placements.find(defender_key(b));
                     const int  used = it == placements.end() ? 0 : int(it->second);
-                    const auto cost = std::make_tuple(
-                      new_work(pos, a) + set.pieceCost * b.count()
-                        + set.downCost * std::max(0, material(b, ATTACKER) - material(b, DEFENDER))
-                        + (materials.count(material_key(b)) ? 0 : set.materialCost),
-                      -used);
-                    if (best == Move::none() || cost < bestCost)
-                        best = a, bestCost = cost;
+                    const auto c    = std::make_tuple(cost(pos, a, b), -used);
+                    if (best == Move::none() || c < bestCost)
+                        best = a, bestCost = c;
                 }
                 familiar = best;
             }
@@ -446,7 +638,7 @@ void Closer::report(bool last) {
     std::ostringstream s;
     s << (last ? "END " : "") << "t " << t << " expanded " << counts[PROVED] << " weak "
       << counts[WEAK] << " open " << counts[TODO] << " refuted " << counts[REFUTED] << " searches "
-      << searches << " long " << longSearches << " compact " << compactMoves << " root "
+      << searches << " long " << longSearches << " compact " << compactMoves << " deficit " << deficits << " root "
       << (store.own.find(root) == REFUTED ? "REFUTED"
           : store.own.find(root) == TODO  ? "open"
                                           : "expanded")
@@ -479,10 +671,10 @@ void Closer::load() {
         pos.set(line.substr(2), false, &st);
         Board      b    = Board::from(pos);
         const Code code = canonical_code(b);
-        add(b, code,
-            line[0] == 'W'                ? WEAK
-            : line[0] == 'R'              ? REFUTED
-                                          : TODO);
+        if (set.prune && line[0] != 'R')
+            dormant.put(code, line[0] == 'W' ? WEAK : line[0] == 'P' ? PROVED : TODO);
+        else
+            add(b, code, line[0] == 'W' ? WEAK : line[0] == 'R' ? REFUTED : TODO);
     }
 }
 
@@ -597,6 +789,10 @@ void close_oracle(std::istream& is) {
             is >> s.hangCost;
         else if (key == "downcost")
             is >> s.downCost;
+        else if (key == "nodeficit")
+            is >> s.noDeficit;
+        else if (key == "prune")
+            is >> s.prune;
         else if (key == "sample")
             is >> s.sample;
         else if (key == "fen")
