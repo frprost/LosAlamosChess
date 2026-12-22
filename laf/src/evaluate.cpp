@@ -37,6 +37,30 @@
 
 namespace Stockfish {
 
+namespace {
+
+// The network learned the value of the pieces on the 8x8 board. This corrects it
+// for the 6x6 board, in network units, from the side to move's point of view. The
+// weights come from a logistic regression on the results of 9000 games of
+// self-play, for 24 pieces on the board and for 2, applied at half strength.
+int material_correction(const Position& pos) {
+
+    const Color us = pos.side_to_move(), them = ~us;
+
+    const int pawns   = pos.count<PAWN>(us) - pos.count<PAWN>(them);
+    const int knights = pos.count<KNIGHT>(us) - pos.count<KNIGHT>(them);
+    const int rooks   = pos.count<ROOK>(us) - pos.count<ROOK>(them);
+    const int queens  = pos.count<QUEEN>(us) - pos.count<QUEEN>(them);
+    const int pieces  = pos.count<ALL_PIECES>();
+
+    const int full  = 129 * pawns - 163 * knights - 572 * rooks - 753 * queens;
+    const int empty = 158 * pawns + 125 * knights + 179 * rooks + 181 * queens;
+
+    return (full * (pieces - 2) + empty * (24 - pieces)) / (2 * 22);
+}
+
+}  // namespace
+
 // Evaluate is the evaluator for the outer world. It returns a static evaluation
 // of the position from the point of view of the side to move.
 Value Eval::evaluate(const Eval::NNUE::Network&     network,
@@ -50,6 +74,8 @@ Value Eval::evaluate(const Eval::NNUE::Network&     network,
     auto [psqt, positional] = network.evaluate(pos, accumulators, caches);
 
     Value nnue = psqt + positional;
+
+    nnue += material_correction(pos);
 
     // Blend optimism and eval with nnue complexity
     int nnueComplexity = std::abs(psqt - positional);

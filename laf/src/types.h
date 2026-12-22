@@ -196,11 +196,12 @@ constexpr Value mated_in(int ply) { return -VALUE_MATE + ply; }
 // In the code, we make the assumption that these values
 // are such that non_pawn_material() can be used to uniquely
 // identify the material on the board.
-constexpr Value PawnValue   = 208;
-constexpr Value KnightValue = 781;
+// Adjusted to Los Alamos chess from the results of 9000 games of self-play.
+constexpr Value PawnValue   = 250;
+constexpr Value KnightValue = 770;
 constexpr Value BishopValue = 825;
-constexpr Value RookValue   = 1276;
-constexpr Value QueenValue  = 2538;
+constexpr Value RookValue   = 1150;
+constexpr Value QueenValue  = 2100;
 
 
 // clang-format off

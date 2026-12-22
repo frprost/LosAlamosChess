@@ -1,4 +1,4 @@
-# LosAlamosFish_1
+# LosAlamosFish_2
 
 Moteur UCI pour Los Alamos chess, dérivé de Stockfish 19 (`sf_19`, commit `edb0d9db`),
 modifié en décembre 2026. Licence GPL v3, comme Stockfish (voir `Copying.txt`).
@@ -41,3 +41,51 @@ probabilités de gain restent calibrés pour le 8x8 : ne pas les prendre au pied
 `cd src && make -j4 build ARCH=x86-64-avx2`
 
 Il faut `nn-1a298aa575a0.nnue` dans `src/`. Il est téléchargé s'il manque.
+
+## Version 2 : valeur des pièces
+
+Valeurs estimées par régression logistique sur 9 000 parties de la version 1 contre elle-même
+(1500 nœuds par coup), en pions :
+
+| | Cavalier | Tour | Dame |
+|---|---|---|---|
+| Stockfish 19 (8x8) | 3,75 | 6,13 | 12,20 |
+| Mesure 6x6, toutes positions | 2,35 ± 0,05 | 3,24 ± 0,07 | 5,79 ± 0,14 |
+| Mesure 6x6, 17 à 24 pièces | 3,02 ± 0,11 | 3,34 ± 0,16 | 6,60 ± 0,34 |
+| Mesure 6x6, 3 à 10 pièces | 1,55 ± 0,05 | 2,95 ± 0,07 | 4,99 ± 0,15 |
+| Valeurs retenues (`types.h`) | 3,08 | 4,60 | 8,40 |
+
+Les valeurs mesurées, appliquées telles quelles, n'ont donné aucun gain net. Le meilleur réglage est
+intermédiaire : valeurs à mi-chemin pour les échanges et l'élagage, et correction à moitié force
+du réseau selon le nombre de pièces (`material_correction` dans `evaluate.cpp`).
+
+Contre la version 1 : +1115 =863 -1022 (3 000 parties, 3000 nœuds par coup), puis confirmation
+sur de nouvelles ouvertures : +1111 =908 -981 (3 000 parties, 5000 nœuds), soit +15 Elo,
+intervalle à 95 % de +5 à +25.
+
+`bench` : 1184114 nœuds.
+
+## Structure de l'oracle (`src/oracle/`)
+
+Un oracle est un ensemble de positions où l'attaquant a le trait et où le défenseur tient au moins
+la nulle. Il est fermé si, après chaque coup légal de l'attaquant, un coup du défenseur ramène dans
+l'ensemble, ou si la partie est finie sans que le défenseur soit mat. Les cycles sont permis : ils
+donnent la nulle par répétition. Le coup du défenseur n'est pas stocké.
+
+- **Défenseur toujours vu comme Blanc.** Pour un oracle noir, on retourne l'échiquier.
+- **Symétries.** Un représentant par classe : 2 images avec pions, 8 sans pions.
+- **Code exact.** Chaque position a un numéro unique : 82 bits, ou 100 s'il y a plus de cavaliers,
+  tours ou dames qu'au départ. Ce numéro est mélangé par une bijection. Ses bits de tête donnent la
+  ligne de la table et on ne stocke que les autres. Aucune collision n'est donc possible, et une
+  clé de Zobrist séparée n'est pas nécessaire.
+- **États.** `PROVED`, `WEAK` (acceptée sur évaluation seulement), `TODO`, `REFUTED`.
+- **Finales communes.** `Store` range dans un ensemble partagé les positions ayant au plus un nombre
+  donné de pièces. Rien n'est calculé à l'avance.
+- **`verify`** contrôle qu'un ensemble est fermé, avec le seul générateur de coups.
+
+Mesures sur un cœur : environ 230 ns par coup testé, 3,3 µs pour tous les coups d'une position.
+Une entrée occupe 12 octets, puis 8 dans une grande table. Avec les cases libres, compter 9 à
+19 octets par position selon le remplissage, car la table double quand elle est pleine à 85 %.
+La table n'est pas encore prévue pour plusieurs fils d'exécution.
+
+Tests : `oracle test [fichier de FEN]` dans le moteur.
