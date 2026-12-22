@@ -695,13 +695,37 @@ std::vector<Store::Successor> Store::successors(const Position& pos) const {
     return r;
 }
 
-u64 verify(const Set& set, const Store& store, std::string* firstError) {
+bool cannot_mate(const Board& b) {
+    const auto& a = b.bb[ATTACKER];
+    const auto& d = b.bb[DEFENDER];
+    if (a[PAWN] | a[ROOK] | a[QUEEN])
+        return false;
+    return !a[KNIGHT]
+        || (!more_than_one(a[KNIGHT]) && !(d[PAWN] | d[KNIGHT] | d[ROOK] | d[QUEEN]));
+}
+
+bool exact_leaf(const Position& pos, Move m) {
+    if (cannot_mate(Board::after(pos, m)))
+        return true;
+    // Only the moves of the other side matter, not the history
+    StateInfo st, st2;
+    Position  next;
+    next.set(pos.fen(), false, &st);
+    next.do_move(m, st2, nullptr);
+    return !MoveList<LEGAL>(next).size();
+}
+
+u64 verify(const Set& set, const Store& store, std::string* firstError, bool allowWeak) {
     u64 errors = 0;
     set.for_each([&](Code c, Status s) {
         if (s != PROVED)
             return;
 
-        const std::string fen = decode(c).fen();
+        const Board board = decode(c);
+        if (cannot_mate(board))
+            return;
+
+        const std::string fen = board.fen();
         StateInfo         st, st2;
         Position          pos;
         bool              ok = !pos.set(fen, false, &st).has_value();
@@ -712,9 +736,13 @@ u64 verify(const Set& set, const Store& store, std::string* firstError) {
                 const auto next = store.successors(pos);
                 // No legal move: stalemate is a draw, mate is a loss for the defender
                 ok = next.empty() ? !pos.checkers()
-                                  : std::any_of(next.begin(), next.end(), [](const auto& x) {
-                                        return x.status == PROVED;
+                                  : std::any_of(next.begin(), next.end(), [&](const auto& x) {
+                                        return x.status == PROVED
+                                            || (allowWeak && x.status == WEAK);
                                     });
+                if (!ok)
+                    for (const auto& a : MoveList<LEGAL>(pos))
+                        ok = ok || exact_leaf(pos, a);
                 pos.undo_move(m);
                 if (!ok)
                     break;

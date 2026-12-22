@@ -171,9 +171,25 @@ class Store {
     int  limit;
 };
 
+// No sequence of moves can mate the defender: the attacker has a bare king, or
+// only one knight against a bare king.
+bool cannot_mate(const Board& b);
+
+// After this legal defender move the game is over or the attacker cannot mate.
+// Such positions need no entry in an oracle.
+bool exact_leaf(const Position& pos, Move m);
+
 // Checks that every PROVED position of 'set' is closed in 'store'. Uses only the
 // move generator and lookups. Returns the number of positions that are not.
-u64 verify(const Set& set, const Store& store, std::string* firstError = nullptr);
+// Positions where the attacker cannot mate are accepted as leaves.
+// With 'allowWeak', WEAK positions are accepted as leaves: this is then no proof.
+u64 verify(const Set&   set,
+           const Store& store,
+           std::string* firstError = nullptr,
+           bool         allowWeak  = false);
+
+// "oracle close <name> [threads n] [nodes n] [weak cp] [lost cp] [seconds n] fen <fen>"
+void close_oracle(std::istream& is);
 
 // Tests and measures, run by the "oracle test" command
 bool self_test(const std::string& fenFile);

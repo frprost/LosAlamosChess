@@ -160,11 +160,13 @@ void UCIEngine::loop() {
         else if (token == "oracle")
         {
             std::string command, file;
-            is >> command >> file;
-            if (command == "test")
+            is >> command;
+            if (command == "test" && is >> file)
                 Oracle::self_test(file);
+            else if (command == "close")
+                Oracle::close_oracle(is);
             else
-                sync_cout << "usage: oracle test [file of FENs]" << sync_endl;
+                sync_cout << "usage: oracle test <file> | oracle close <name> ... fen <fen>" << sync_endl;
         }
         else if (token == "d")
             sync_cout << engine.visualize() << sync_endl;
