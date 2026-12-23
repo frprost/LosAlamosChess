@@ -215,6 +215,8 @@ struct Settings {
     u64         sample    = 50;  // one search in 'sample' is logged
     u64         bigNodes  = 0;   // nodes with 6 pieces or more and a rook, 0: as elsewhere
     int         strategy  = 0;    // 1: a draw is enough, see choose_draw()
+    int         carefulPieces = 6;  // there, fewest pieces for choose_draw()
+    bool        knightLast    = false;  // promote to a knight only if nothing else holds
     int         hold      = -50;  // there, evaluation of a move that holds
     std::string lemma;            // file of a closed oracle without weak leaves
     int         bigMargin = 10;  // there, a compact move may be this much below the best one
@@ -424,6 +426,21 @@ bool Closer::use_known(const std::vector<Candidate>& list, int deficit, const Co
     return true;
 }
 
+// A promotion to a knight levels the material but can open a huge endgame: these
+// moves are taken out of the list, unless there is nothing else.
+std::vector<Candidate> hold_back_knights(std::vector<Candidate>& all) {
+    std::vector<Candidate> late;
+    const auto knight = [](const Candidate& c) {
+        return c.move.type_of() == PROMOTION && c.move.promotion_type() == KNIGHT;
+    };
+    std::copy_if(all.begin(), all.end(), std::back_inserter(late), knight);
+    if (late.size() == all.size())
+        late.clear();
+    else
+        all.erase(std::remove_if(all.begin(), all.end(), knight), all.end());
+    return late;
+}
+
 // Chooses the defender's move with the smallest material deficit that holds.
 // Returns false if there is none: the parent is then refuted.
 bool Closer::choose(Evaluator& eval, const Position& pos, const Code& parent) {
@@ -434,8 +451,16 @@ bool Closer::choose(Evaluator& eval, const Position& pos, const Code& parent) {
         const Code code = canonical_code(b);
         all.push_back({a, b, code, deficit(pos, a)});
     }
-    std::stable_sort(all.begin(), all.end(),
-                     [](const auto& x, const auto& y) { return x.deficit < y.deficit; });
+    std::vector<Candidate> late;
+    if (set.knightLast)
+        late = hold_back_knights(all);
+    const auto by_deficit = [](const auto& x, const auto& y) { return x.deficit < y.deficit; };
+    std::stable_sort(all.begin(), all.end(), by_deficit);
+    const auto bring_back = [&] {
+        all.insert(all.end(), late.begin(), late.end());
+        late.clear();
+        std::stable_sort(all.begin(), all.end(), by_deficit);
+    };
 
     // A mistake here can open a whole endgame, and these positions are few
     const bool big   = set.bigNodes && pos.count<ALL_PIECES>() >= 6 && pos.pieces(ROOK);
@@ -450,6 +475,11 @@ bool Closer::choose(Evaluator& eval, const Position& pos, const Code& parent) {
             all.erase(std::remove_if(all.begin(), all.end(),
                                      [&](const auto& c) { return known(c.code) == REFUTED; }),
                       all.end());
+            if (all.empty() && !late.empty())
+            {
+                bring_back();
+                continue;
+            }
             if (all.empty())
             {
                 refute(parent);
@@ -465,6 +495,11 @@ bool Closer::choose(Evaluator& eval, const Position& pos, const Code& parent) {
         const bool longer = e.score <= set.lost;
         if (longer)
             e = eval(fen, pos, std::max(nodes, set.nodes * 20), moves);
+        if (!late.empty() && e.score < set.hold)
+        {
+            bring_back();
+            continue;
+        }
         {
             std::lock_guard<std::mutex> lock(mutex);
             searches++;
@@ -544,6 +579,13 @@ bool Closer::choose_draw(Evaluator& eval, const Position& pos, const Code& paren
         const Code code = canonical_code(b);
         all.push_back({a, b, code, deficit(pos, a)});
     }
+    std::vector<Candidate> late;
+    if (set.knightLast)
+        late = hold_back_knights(all);
+    const auto bring_back = [&] {
+        all.insert(all.end(), late.begin(), late.end());
+        late.clear();
+    };
     const bool        rook  = pos.pieces(ROOK);
     const bool        big   = pos.count<ALL_PIECES>() >= 6;
     const u64         far   = std::max(set.bigNodes, set.nodes);
@@ -570,6 +612,11 @@ bool Closer::choose_draw(Evaluator& eval, const Position& pos, const Code& paren
             all.erase(std::remove_if(all.begin(), all.end(),
                                      [&](const auto& c) { return known(c.code) == REFUTED; }),
                       all.end());
+            if (all.empty() && !late.empty())
+            {
+                bring_back();
+                continue;
+            }
             if (all.empty())
             {
                 refute(parent);
@@ -604,6 +651,11 @@ bool Closer::choose_draw(Evaluator& eval, const Position& pos, const Code& paren
         const bool longer = e.score <= set.lost;
         if (longer)
             e = eval(fen, pos, std::max(nodes, set.nodes * 20), moves);
+        if (!late.empty() && e.score < set.hold)
+        {
+            bring_back();
+            continue;
+        }
         {
             std::lock_guard<std::mutex> lock(mutex);
             searches++;
@@ -744,7 +796,10 @@ void Closer::expand(Evaluator& eval, const Board& p) {
             // The defender has the move here, and Board::from() takes it for the attacker
             const Board now  = Board::from(pos);
             const bool  even = material(now, ATTACKER) >= material(now, DEFENDER);
-            if (!(set.strategy && even ? choose_draw(eval, pos, parent) : choose(eval, pos, parent)))
+            // Small endgames have thousands of positions where material is given, and
+            // close well without this
+            const bool careful = set.strategy && even && now.count() >= set.carefulPieces;
+            if (!(careful ? choose_draw(eval, pos, parent) : choose(eval, pos, parent)))
                 return;
             done = true;
         }
@@ -1059,6 +1114,10 @@ void close_oracle(std::istream& is) {
             is >> s.prune;
         else if (key == "strategy")
             is >> s.strategy;
+        else if (key == "carefulpieces")
+            is >> s.carefulPieces;
+        else if (key == "knightlast")
+            is >> s.knightLast;
         else if (key == "hold")
             is >> s.hold;
         else if (key == "lemma")
