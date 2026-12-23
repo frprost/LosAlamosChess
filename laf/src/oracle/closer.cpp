@@ -136,6 +136,22 @@ u64 material_key(const Board& b) {
     return key;
 }
 
+// The same key for an endgame given as "KRNKRN", defender first
+u64 material_key(const std::string& name) {
+    Board       b;
+    int         side = ATTACKER;
+    int         square = 0;
+    for (char c : name)
+    {
+        const auto pt = std::string(" PNBRQK").find(c);
+        if (c == 'K')
+            side = square ? ATTACKER : DEFENDER;
+        if (pt != std::string::npos && pt)
+            b.bb[side][pt] |= Bitboard(1) << square++;
+    }
+    return material_key(b);
+}
+
 // Identifies the defender's placement, up to symmetry, and the attacker's material
 u64 defender_key(const Board& b) {
     const bool pawns = b.bb[DEFENDER][PAWN] | b.bb[ATTACKER][PAWN];
@@ -217,6 +233,7 @@ struct Settings {
     int         strategy  = 0;    // 1: a draw is enough, see choose_draw()
     int         carefulPieces = 6;  // there, fewest pieces for choose_draw()
     bool        knightLast    = false;  // promote to a knight only if nothing else holds
+    std::string avoid;           // costly endgame, as "KRNKRN" (defender first), see avoided()
     int         hold      = -50;  // there, evaluation of a move that holds
     std::string lemma;            // file of a closed oracle without weak leaves
     int         bigMargin = 10;  // there, a compact move may be this much below the best one
@@ -235,7 +252,8 @@ class Closer {
         set(s),
         store(endgames, 0),
         log(s.name + ".log", std::ios::app),
-        samples(s.name + ".samples", std::ios::app) {}
+        samples(s.name + ".samples", std::ios::app),
+        avoidKey(s.avoid.empty() ? 0 : material_key(s.avoid)) {}
 
     void run();
 
@@ -285,6 +303,7 @@ class Closer {
     bool stop = false;
 
     std::ofstream                         log, samples, ceded;
+    u64                                   avoidKey;  // see choose_draw()
     std::chrono::steady_clock::time_point begin;
 };
 
@@ -592,9 +611,12 @@ bool Closer::choose_draw(Evaluator& eval, const Position& pos, const Code& paren
     const u64         nodes = big && rook ? far : big ? std::min(far, set.nodes * 10) : set.nodes;
     const std::string fen   = pos.fen();
 
-    const auto unseen = [this](const Candidate& c) {
+    // Entering the endgame to avoid counts as giving a pawn. The parent, before the
+    // attacker's move, may already be in it: then there is nothing left to avoid.
+    const bool entry = avoidKey && material_key(decode(parent)) != avoidKey;
+    const auto unseen = [&, this](const Candidate& c) {
         const auto f = future.find(c.code), a = aside.find(c.code);
-        return std::max({c.deficit, f == future.end() ? 0 : f->second, a == aside.end() ? 0 : a->second});
+        return std::max({c.deficit, int(entry && material_key(c.board) == avoidKey), f == future.end() ? 0 : f->second, a == aside.end() ? 0 : a->second});
     };
 
     struct Tried {
@@ -1116,6 +1138,8 @@ void close_oracle(std::istream& is) {
             is >> s.strategy;
         else if (key == "carefulpieces")
             is >> s.carefulPieces;
+        else if (key == "avoid")
+            is >> s.avoid;
         else if (key == "knightlast")
             is >> s.knightLast;
         else if (key == "hold")
