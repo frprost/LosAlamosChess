@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Accueil · Los Alamos chess</title><link rel="stylesheet" href="style.css"></head><body>
+<header><nav><span class="titre">Résoudre Los Alamos chess</span><a href="index.html" aria-current=page>Accueil</a><a href="methode.html">Méthode</a><a href="tailles.html">Tailles</a><a href="essais.html">Essais et erreurs</a></nav></header>
+<main>
+<h1>Peut-on prouver que Los Alamos chess est nul ?</h1>
+<p class="chapeau">Los Alamos chess se joue sur un échiquier de 6 cases sur 6, sans fous. Ce projet cherche à prouver que la partie est nulle si les deux camps jouent bien, avec la méthode qui a résolu les échecs 5x5 de Gardner.</p>
+<div class="etat"><p><strong>La nulle n’est pas prouvée.</strong></p>
+<p>Fermés et vérifiés : deux lemmes sur des finales, le plus grand de 716 058 positions.</p>
+<p>En cours : la première des 48 positions d’une partie modèle. Elle n’est pas encore fermée.</p></div>
+<div class="plateaux"><figure><div class="plateau" data-fen="rnqknr/pppppp/6/6/PPPPPP/RNQKNR"></div><figcaption>Position de départ. Pas de roque, pas de double pas, pas de prise en passant.</figcaption></figure><figure><div class="plateau" data-fen="n5/r5/4p1/k3P1/2RKN1/6"></div><figcaption>Position finale de la partie modèle, trait aux Noirs. La preuve part d’ici et remonte vers le début.</figcaption></figure></div>
+<h2>L’idée en bref</h2>
+<p>Pour prouver que les Blancs font au moins nulle, il suffit de leur donner <em>une</em> bonne réponse à <em>chaque</em> coup noir. L’ensemble de ces réponses s’appelle un oracle. S’il ne laisse aucun coup noir sans réponse, il est fermé, et la nulle est prouvée pour les Blancs. Il faut ensuite faire de même pour les Noirs.</p>
+<h2>À lire</h2>
+<ul><li><a href="methode.html">Méthode</a> : la philosophie de la résolution et l’ordre des règles.</li>
+<li><a href="tailles.html">Tailles</a> : combien de positions, et ce qu’on peut espérer atteindre en 6x6.</li>
+<li><a href="essais.html">Essais et erreurs</a> : ce qui a échoué, pourquoi, et ce que chaque échec a appris.</li></ul>
+</main>
+<footer>État au 24 décembre 2026. Moteur dérivé de Stockfish, licence GPL v3. Sources et données : <a href="https://github.com/frprost/LosAlamosChess">dépôt du projet</a>.</footer>
+<script src="plateau.js"></script></body></html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Méthode · Los Alamos chess</title><link rel="stylesheet" href="style.css"></head><body>
+<header><nav><span class="titre">Résoudre Los Alamos chess</span><a href="index.html">Accueil</a><a href="methode.html" aria-current=page>Méthode</a><a href="tailles.html">Tailles</a><a href="essais.html">Essais et erreurs</a></nav></header>
+<main>
+<h1>Méthode</h1>
+<p class="chapeau">On ne cherche pas le meilleur coup. On cherche celui qui termine la preuve le plus vite.</p>
+<h2>Résoudre sans tout parcourir</h2>
+<p>Une résolution <em>forte</em> donnerait la valeur de toutes les positions. Une résolution <em>faible</em> ne donne que celle de la position de départ, avec une stratégie pour chaque camp. C’est ce second but qui est visé, comme dans l’article de Mehdi Mhalla et Frédéric Prost, <a href="https://arxiv.org/abs/1307.7118">Gardner’s Minichess Variant is solved</a> (2013).</p>
+<p>La recherche est très asymétrique :</p>
+<ul><li><strong>Coups noirs :</strong> tous les coups légaux sont examinés, sans jugement ni tri.</li>
+<li><strong>Coups blancs :</strong> un seul suffit. Le moteur propose, mais il ne prouve rien.</li></ul>
+<h2>Quand un oracle est-il fermé ?</h2>
+<p>On ne garde que les positions où les Noirs ont le trait. L’oracle est fermé si, après chaque coup noir légal, un coup blanc ramène dans l’oracle ou termine la partie sans que les Blancs soient mat. Les cycles sont permis : tourner indéfiniment dans l’ensemble est une nulle.</p>
+<div class="defile"><table><thead><tr><th>État</th><th>Sens</th><th>Preuve ?</th></tr></thead><tbody><tr><td>Développée</td><td>Chaque coup noir a une réponse dans l’oracle</td><td>Oui, si l’oracle est fermé et sans feuille acceptée</td></tr><tr><td>Feuille acceptée (<code>W</code>)</td><td>Le moteur juge que les Blancs ne perdent plus (+0,60 ou mieux)</td><td><strong>Non.</strong> Elle devra être remplacée par une vraie preuve</td></tr><tr><td>Ouverte</td><td>Reste à traiter</td><td>Non</td></tr><tr><td>Rejetée</td><td>Aucune réponse blanche acceptable : on revient au choix précédent</td><td>Non, simple aide à la recherche</td></tr></tbody></table></div>
+<h2>Partir de la fin</h2>
+<p>Le moteur joue d’abord une partie de bon niveau contre lui-même : 56 coups, évalués à 0,00 à partir du 8<sup>e</sup> coup noir. On ferme l’oracle de sa position finale, puis on remonte coup noir par coup noir. Chaque étape réutilise tout ce qui est déjà fermé. Il y a 48 positions à remonter. Viendront ensuite les oracles noirs, un pour chacun des 10 premiers coups blancs.</p>
+<h2>L’ordre des règles pour les Blancs</h2>
+<p>Après chaque coup noir, la première règle qui s’applique l’emporte.</p>
+<ol><li><strong>Fin de partie ou lemme.</strong> La partie est finie, les Noirs ne peuvent plus mater, ou la position est déjà dans un lemme.</li>
+<li><strong>Nulle forcée.</strong> Les Blancs peuvent forcer un matériel insuffisant, même en sacrifiant : prendre le dernier pion avec un cavalier, donner la dame pour la tour.</li>
+<li><strong>Gain.</strong> Le moteur voit +0,60 ou mieux : la branche est coupée en feuille acceptée.</li>
+<li><strong>Chemin vers la nulle.</strong> La variante principale du moteur finit par un matériel insuffisant.</li>
+<li><strong>Position connue.</strong> Revenir dans l’oracle ne coûte rien.</li>
+<li><strong>Coup économe.</strong> Parmi ceux qui tiennent, ne pas donner de matériel, rester sur place si les pions sont bloqués, simplifier, et ajouter le moins de positions possible.</li></ol>
+<p>Une dernière règle surveille l’ensemble : si une entrée ouvre trop de positions, le programme <strong>remonte au nœud d’avant</strong> et essaie un autre coup. S’il n’y en a pas, il recommence avec un budget plus grand.</p>
+<h2>L’exemple qui a changé la méthode</h2>
+<div class="plateaux"><figure><div class="plateau" data-fen="6/2n3/4p1/k3P1/3KN1/6"></div><figcaption>Trait aux Blancs. Cc3 menace de prendre le dernier pion noir. Si les Noirs reprennent, il ne leur reste qu’un cavalier.</figcaption></figure></div>
+<p>Les anciennes règles interdisaient de donner un cavalier pour un pion. Le programme développait donc une finale d’environ 78 000 positions. Avec le sacrifice, la même branche se ferme en 9 positions.</p>
+<h2>Les lemmes</h2>
+<p>Un lemme est un petit oracle fermé à part, sans aucune feuille acceptée, puis réutilisé partout.</p>
+<div class="defile"><table><thead><tr><th>Lemme</th><th>Finales de départ</th><th class="n">Positions</th><th class="n">Feuilles acceptées</th><th class="n">Erreurs au vérificateur</th></tr></thead><tbody><tr><td>Cavaliers</td><td>cavalier contre un ou deux cavaliers</td><td class="n">279 526</td><td class="n">0</td><td class="n">0</td></tr><tr><td>Tour seule</td><td>les Noirs n’ont qu’une tour, contre une tour, un ou deux cavaliers, ou tour et cavalier (contient le premier lemme)</td><td class="n">716 058</td><td class="n">0</td><td class="n">0</td></tr></tbody></table></div>
+<p>Un lemme ne contient que des positions rencontrées et vérifiées. Ce n’est pas une table de toutes les positions d’une finale.</p>
+<h2>Ce qui reste une hypothèse</h2>
+<ul><li>Les feuilles acceptées à +0,60 reposent sur l’avis du moteur.</li>
+<li>Un cavalier noir seul est traité comme une nulle dès qu’il ne mate pas au coup suivant. Le mat ne peut pas être forcé en général, mais il reste possible si les Blancs enferment leur roi. Ces positions sont enregistrées comme feuilles acceptées, et devront être prouvées dans un lemme.</li>
+<li>Le vérificateur utilise le même générateur de coups que le programme. Une vérification par un programme indépendant reste à faire.</li></ul>
+</main>
+<footer>État au 24 décembre 2026. Moteur dérivé de Stockfish, licence GPL v3. Sources et données : <a href="https://github.com/frprost/LosAlamosChess">dépôt du projet</a>.</footer>
+<script src="plateau.js"></script></body></html>

@@ -1,0 +1,1 @@
+threads 6 nodes 5000 weak 1000000 piececost 3 nodeficit 1 strategy 2 lemma lemmes/cavaliers.set sample 5000 simple 3 drawfirst 20000 queenfirst 1 hot 1000000000 smalllines 0

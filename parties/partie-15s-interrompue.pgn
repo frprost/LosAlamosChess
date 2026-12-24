@@ -1,0 +1,12 @@
+[Event "LosAlamosFish_2 self-play"]
+[Date "2026.12.22"]
+[White "LosAlamosFish_2"]
+[Black "LosAlamosFish_2"]
+[Result "*"]
+[Variant "Los Alamos"]
+[SetUp "1"]
+[FEN "rnqknr/pppppp/6/6/PPPPPP/RNQKNR w - - 0 1"]
+[Annotator "Stopped after 39 plies, engine announces mate in 18 for White"]
+[FinalFEN "1rk2r/3R1p/1pPPpP/1n2P1/2NP2/4KR b - - 4 20"]
+
+1. c3 {+0.01/34} c4 {+0.06/36} 2. f3 {+0.09/35} b4 {+0.83/24} 3. f4 {+1.26/20} e4 {+1.33/17} 4. Nc2 {+2.64/22} d4 {+3.80/19} 5. cxd4 {+4.60/21} Qa4 {+4.87/19} 6. e3 {+5.07/19} Nd5 {+5.58/21} 7. Ke1 {+6.10/20} Qc6 {+6.17/19} 8. Nc3 {+6.49/21} Nb6 {+6.51/23} 9. Rb1 {+6.96/33} Nd5 {+7.46/30} 10. Nxd5 {+7.77/29} Qxd5 {+7.65/29} 11. Qd1 {+7.92/31} Kc6 {+8.03/31} 12. Qe2 {+8.37/32} Rb6 {+8.49/33} 13. b3 {+8.91/34} cxb3 {+9.26/35} 14. axb3 {+9.76/35} Rb5 {+9.59/35} 15. Qc4+ {+9.97/35} Qxc4 {+10.39/35} 16. bxc4 {+11.12/36} Rb6 {+11.62/36} 17. Ra1 {+16.21/37} a4 {+91.12/37} 18. Rxa4 {mate 22/45} Nc5 {mate 20/52} 19. Ra5 {mate 20/54} Nb3 {mate 18/57} 20. Rd5 {mate 18/60} *

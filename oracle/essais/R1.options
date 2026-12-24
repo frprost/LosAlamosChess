@@ -1,0 +1,1 @@
+threads 6 nodes 5000 weak 60 piececost 3 nodeficit 1 strategy 2 bignodes 200000 lemma ../lemmes/tours.set sample 500 lines 8 linenodes 500000 staynodes 20000 guardnodes 20000 deepnodes 2000000 queenfirst 1 winnodes 200000 simple 3 stayrooks 100000 trade 7 traderooks 6 clean 36000 smalllines 0 prune 1 drawfirst 20000 hot 1000000000 budget 20000
