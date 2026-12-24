@@ -32,14 +32,17 @@ Stockfish, un programme qui construit des oracles, et l'état actuel de la preuv
 ## Reprendre la remontée
 
 ```
-./remonter.sh 28 connues-27e       # étape 28, 6 fils ; Ctrl-C pour arrêter
+./remonter.sh 31 chaine-30+connues-27e       # étape 31, 6 fils ; Ctrl-C pour arrêter
 ```
 
 Les étapes fermées sont écrites dans `oracle/fermes/chaine-NN.set`. Vérifier le dernier oracle :
 
 ```
-cd oracle/fermes && xz -dk chaine-27.set.xz && ../../prouveur/prouveur verifie chaine-27.set
+cd oracle/fermes && xz -dk chaine-30.set.xz && ../../prouveur/prouveur verifie chaine-30.set
 ```
+
+`connues-27e` date de l'étape 27 : une partie des positions trouvées depuis pour l'étape 31 n'est pas dans le dépôt et sera à refaire.
+`prouveur/prouveur_par.cpp` est une version parallèle expérimentale (option `groupes G`) pour une machine à beaucoup de cœurs. Une version antérieure a été vérifiée sans erreur ; les derniers changements ont seulement été compilés.
 
 Il faut environ 2 Go de mémoire. Si on arrête pendant une étape, le travail de cette étape est perdu depuis la dernière copie (`chaine.prouve`).
 

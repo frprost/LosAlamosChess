@@ -20,7 +20,7 @@ assert len(where)==48,len(where)
 rows={}
 T=R+'oracle/fermes/chaine-01a10.log'
 D=R+'oracle/fermes/'
-for f in (T,D+'chaine-11a21.log',D+'chaine-22a27.log'):
+for f in (T,D+'chaine-11a21.log',D+'chaine-22a27.log',D+'chaine-28a30.log'):
     n=0
     for l in open(f,errors='replace').read().replace('\r','\n').split('\n'):
         l=re.sub(r'profondeur \d+','',l); m=re.match(r'^\s*(\d+) (\S+) b .*PROUVE noeuds (\d+) secondes ([\d.e-]+) prouvees N (\d+)',l)
@@ -33,8 +33,8 @@ taille=lambda n:os.path.getsize(D+f'chaine-{n:02d}.set') if os.path.exists(D+f'c
 out=open(T0,'w')
 print('etape\tcoup\tcoup_blanc\tpieces\tsecondes\tnoeuds\tprouvees_total\toracle_reduit\toctets_fichier\tfen',file=out)
 prev=0
-for n in range(1,28):
+for n in range(1,31):
     a,b,c,d=rows[n]; f=chain[n-1]; g=D+f'chaine-{n:02d}.set'; assert not os.path.exists(g) or sum(1 for _ in open(g))==d,n
     print(n,where[n][0],where[n][1],sum(x.isalpha() for x in f),f'{b:.2f}',a,c,d,taille(n),f+' b',sep='\t',file=out)
 out.close(); S=sum(rows[n][1] for n in rows); N=sum(rows[n][0] for n in rows)
-print(len(rows),'secondes',S,'noeuds',N,'fil-h',S*6/3600,'noeuds/s/fil',N/S/6); print((1056466/196867)**(1/26))
+print(len(rows),'secondes',S,'noeuds',N,'fil-h',S*6/3600,'noeuds/s/fil',N/S/6); print((rows[30][3]/rows[1][3])**(1/29))

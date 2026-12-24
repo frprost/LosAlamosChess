@@ -1,0 +1,200 @@
+=== cible Ta6 15:17:52 r5/3n1N/pPk3/P1p1PK/6/2R3 b - - 0 1
+lemme connues-27h.set : 11143862
+etage 0 r5/3n1N/pPk3/P1p1PK/6/2R3 b - - 0 1
+      a6a5 prouve en 0.00102898 s, reste 14 sur 15
+      a6d6 prouve en 5.359e-05 s, reste 13 sur 15
+      a6c6 prouve en 7.4131e-05 s, reste 12 sur 15
+      a6b6 prouve en 0.00019132 s, reste 11 sur 15
+      a6e6 prouve en 9.5526e-05 s, reste 10 sur 15
+      a6f6 prouve en 3.6368e-05 s, reste 9 sur 15
+      c4b5 prouve en 0.00386821 s, reste 8 sur 15
+      d5f4 prouve en 0.0150551 s, reste 7 sur 15
+      d5f6 prouve en 0.0189003 s, reste 6 sur 15
+      d5e3 prouve en 0.0936213 s, reste 5 sur 15
+      d5b6 prouve en 0.124161 s, reste 4 sur 15
+      c3c2 prouve en 0.0806907 s, reste 3 sur 15
+      c4b3 prouve en 0.251303 s, reste 2 sur 15
+      reste : c4d3 d5b4
+  conseil c1d1 (804, cout -34)
+    etage 1 r5/3n1N/pP4/P1pkPK/6/3R2 b - - 0 1
+      d3c4 prouve en 2.2253e-05 s, reste 1 sur 2
+      d3c2 prouve en 8.32665 s, reste 0 sur 2
+    etage 1 ferme sous reserve de l'etage 0
+  conseil a3b4 (473, cout 1)
+    etage 1 r5/5N/pPk3/2p1PK/6/2R3 b - - 0 1
+      c4b5 prouve en 1.8742e-05 s, reste 12 sur 13
+      c4d5 prouve en 2.0911e-05 s, reste 11 sur 13
+      a6a5 prouve en 1.9527e-05 s, reste 10 sur 13
+      c4b3 prouve en 0.00386954 s, reste 9 sur 13
+      a6c6 prouve en 0.00770116 s, reste 8 sur 13
+      a6d6 prouve en 1.6747e-05 s, reste 7 sur 13
+      a6f6 prouve en 1.6904e-05 s, reste 6 sur 13
+      a6e6 prouve en 0.000959294 s, reste 5 sur 13
+      c4d3 prouve en 0.226476 s, reste 4 sur 13
+      c3c2 prouve en 0.258103 s, reste 3 sur 13
+      a6b6 prouve en 0.408586 s, reste 2 sur 13
+      a4a3 prouve en 0.361074 s, reste 1 sur 13
+      reste : c4b4
+      conseil f5d4 (468, cout -11)
+        etage 2 r5/6/pk1N2/2p1PK/6/2R3 b - - 0 1
+      b4a3 prouve en 2.6164e-05 s, reste 11 sur 12
+      a6c6 prouve en 1.8333e-05 s, reste 10 sur 12
+      a6a5 prouve en 1.9809e-05 s, reste 9 sur 12
+      b4c5 prouve en 2.2495e-05 s, reste 8 sur 12
+      b4a5 prouve en 2.8377e-05 s, reste 7 sur 12
+      a6b6 prouve en 3.6633e-05 s, reste 6 sur 12
+      a6e6 prouve en 1.7368e-05 s, reste 5 sur 12
+      c3c2 prouve en 1.6943e-05 s, reste 4 sur 12
+      a6d6 prouve en 0.357344 s, reste 3 sur 12
+      a6f6 prouve en 0.427678 s, reste 2 sur 12
+      b4c4 prouve en 4.22078 s, reste 1 sur 12
+      reste : a4a3
+          conseil f3e2 (207, cout 2)
+            etage 3 r5/6/1k1N2/p1p1P1/4K1/2R3 b - - 0 1
+      b4a5 prouve en 2.4621e-05 s, reste 12 sur 13
+      b4a4 prouve en 2.3042e-05 s, reste 11 sur 13
+      b4c5 prouve en 3.2276e-05 s, reste 10 sur 13
+      a6c6 prouve en 2.2998e-05 s, reste 9 sur 13
+      a6a5 prouve en 2.5088e-05 s, reste 8 sur 13
+      a6b6 prouve en 2.439e-05 s, reste 7 sur 13
+      a6d6 prouve en 1.9552e-05 s, reste 6 sur 13
+      a6e6 prouve en 1.8072e-05 s, reste 5 sur 13
+      a6f6 prouve en 2.7098e-05 s, reste 4 sur 13
+      a6a4 prouve en 0.0346519 s, reste 3 sur 13
+      c3c2 prouve en 0.0309089 s, reste 2 sur 13
+      a3a2 prouve en 0.0583718 s, reste 1 sur 13
+      reste : b4c4
+              conseil c1b1 (0, cout 21)
+                etage 4 r5/6/2kN2/p1p1P1/4K1/1R4 b - - 0 1
+      c4d5 prouve en 1.9752e-05 s, reste 10 sur 11
+      c4c5 prouve en 0.00026074 s, reste 9 sur 11
+      a6c6 prouve en 2.028e-05 s, reste 8 sur 11
+      a6b6 prouve en 2.5074e-05 s, reste 7 sur 11
+      a6e6 prouve en 2.6538e-05 s, reste 6 sur 11
+      a6a5 prouve en 0.381496 s, reste 5 sur 11
+      c3c2 prouve en 0.424191 s, reste 4 sur 11
+      a6d6 prouve en 0.533665 s, reste 3 sur 11
+      a6f6 prouve en 0.518662 s, reste 2 sur 11
+      a3a2 prouve en 4.40551 s, reste 1 sur 11
+      a6a4 prouve en 4.44498 s, reste 0 sur 11
+                etage 4 PROUVE
+            etage 3 PROUVE
+        etage 2 PROUVE
+    etage 1 PROUVE
+etage 0 PROUVE
+PROUVE noeuds 67600550 secondes 103.738 prouvees 11205371
+=== resultat Ta6 : FERME 15:19:41
+=== cible Cb6 15:19:41 1n3r/5p/pPkN1K/P1p1P1/6/2R3 b - - 0 1
+lemme cible-base.set : 11205367
+etage 0 1n3r/5p/pPkN1K/P1p1P1/6/2R3 b - - 0 1
+      c4d3 prouve en 0.000116464 s, reste 6 sur 7
+      c4d5 prouve en 0.0098746 s, reste 5 sur 7
+      f6e6 prouve en 0.122 s, reste 4 sur 7
+      f6c6 prouve en 0.110334 s, reste 3 sur 7
+      c3c2 prouve en 0.625268 s, reste 2 sur 7
+      reste : f6d6 b6d5
+  conseil f4f5 (520, cout -2)
+    etage 1 1n1r2/5K/pPkN2/P1p1P1/6/2R3 b - - 0 1
+      c4d5 prouve en 1.3268e-05 s, reste 8 sur 9
+      d6f6 prouve en 0.00251627 s, reste 7 sur 9
+      d6e6 prouve en 0.00107793 s, reste 6 sur 9
+      d6c6 prouve en 0.00124093 s, reste 5 sur 9
+      d6d4 prouve en 0.0042369 s, reste 4 sur 9
+      d6d5 prouve en 0.00577266 s, reste 3 sur 9
+      c4d3 prouve en 0.0100563 s, reste 2 sur 9
+      c3c2 prouve en 0.0010711 s, reste 1 sur 9
+      reste : b6d5
+      conseil f5e5 (497, cout -21)
+        etage 2 3r2/3nK1/pPkN2/P1p1P1/6/2R3 b - - 0 1
+      c4d3 prouve en 2.5106e-05 s, reste 11 sur 12
+      d6c6 prouve en 2.473e-05 s, reste 10 sur 12
+      d6e6 prouve en 2.334e-05 s, reste 9 sur 12
+      d6f6 prouve en 2.6725e-05 s, reste 8 sur 12
+      d5e3 prouve en 2.1664e-05 s, reste 7 sur 12
+      d6a6 prouve en 2.6987e-05 s, reste 6 sur 12
+      d5b4 prouve en 3.1875e-05 s, reste 5 sur 12
+      d5f4 prouve en 2.1261e-05 s, reste 4 sur 12
+      d5f6 prouve en 2.4773e-05 s, reste 3 sur 12
+      d5b6 prouve en 2.9825e-05 s, reste 2 sur 12
+      c3c2 prouve en 2.424e-05 s, reste 1 sur 12
+      d6b6 prouve en 14.7497 s, reste 0 sur 12
+        etage 2 PROUVE
+    etage 1 PROUVE
+  conseil f4f3 (16, cout 12)
+    etage 1 5r/3n1p/pPkN2/P1p1PK/6/2R3 b - - 0 1
+      c4d3 prouve en 0.000163693 s, reste 11 sur 12
+      d5e3 prouve en 2.1789e-05 s, reste 10 sur 12
+      f6a6 prouve en 3.5379e-05 s, reste 9 sur 12
+      f6c6 prouve en 2.6918e-05 s, reste 8 sur 12
+      f6d6 prouve en 3.2004e-05 s, reste 7 sur 12
+      f6e6 prouve en 2.7225e-05 s, reste 6 sur 12
+      d5b4 prouve en 4.0932e-05 s, reste 5 sur 12
+      d5f4 prouve en 2.3379e-05 s, reste 4 sur 12
+      d5b6 prouve en 3.3494e-05 s, reste 3 sur 12
+      c3c2 prouve en 1.8841e-05 s, reste 2 sur 12
+      reste : f6b6 f5f4
+      conseil d4f5 (533, cout -14)
+        etage 2 1r4/3n1N/pPk3/P1p1PK/6/2R3 b - - 0 1
+      b6a6 prouve en 1.8926e-05 s, reste 14 sur 15
+      b6b4 prouve en 1.9003e-05 s, reste 13 sur 15
+      c4d3 prouve en 2.671e-05 s, reste 12 sur 15
+      b6d6 prouve en 2.5975e-05 s, reste 11 sur 15
+      b6c6 prouve en 2.9381e-05 s, reste 10 sur 15
+      c4b5 prouve en 0.000125034 s, reste 9 sur 15
+      b6b5 prouve en 3.3555e-05 s, reste 8 sur 15
+      b6e6 prouve en 2.364e-05 s, reste 7 sur 15
+      b6f6 prouve en 2.25e-05 s, reste 6 sur 15
+      d5f6 prouve en 0.000207571 s, reste 5 sur 15
+      d5e3 prouve en 2.4321e-05 s, reste 4 sur 15
+      d5f4 prouve en 2.6156e-05 s, reste 3 sur 15
+      c3c2 prouve en 2.3695e-05 s, reste 2 sur 15
+      d5b4 prouve en 5.55646 s, reste 1 sur 15
+      reste : c4b3
+          conseil e3e4 (656, cout -2)
+            etage 3 1r4/3n1N/pP2P1/Pkp2K/6/2R3 b - - 0 1
+      b6b4 prouve en 1.9271e-05 s, reste 15 sur 16
+      b3c4 prouve en 2.399e-05 s, reste 14 sur 16
+      b6b5 prouve en 0.00276683 s, reste 13 sur 16
+      b3a2 prouve en 0.00937041 s, reste 12 sur 16
+      b6a6 prouve en 0.00256192 s, reste 11 sur 16
+      b3b2 prouve en 0.00208734 s, reste 10 sur 16
+      b6d6 prouve en 2.9003e-05 s, reste 9 sur 16
+      b6e6 prouve en 2.0414e-05 s, reste 8 sur 16
+      b6f6 prouve en 2.0658e-05 s, reste 7 sur 16
+      c3c2 prouve en 1.0326e-05 s, reste 6 sur 16
+      b6c6 prouve en 0.0317606 s, reste 5 sur 16
+      b3a3 prouve en 0.0147586 s, reste 4 sur 16
+      d5e3 prouve en 0.0778098 s, reste 3 sur 16
+      d5f4 prouve en 0.80649 s, reste 2 sur 16
+      d5f6 prouve en 6.85784 s, reste 1 sur 16
+      d5b4 prouve en 9.08962 s, reste 0 sur 16
+            etage 3 PROUVE
+        etage 2 PROUVE
+      conseil e3e4 (92, cout 21)
+        etage 2 5r/3n2/pPkNPp/P1p2K/6/2R3 b - - 0 1
+      f6f5 prouve en 2.3081e-05 s, reste 11 sur 12
+      c4d3 prouve en 0.000141003 s, reste 10 sur 12
+      f6c6 prouve en 2.1131e-05 s, reste 9 sur 12
+      f6a6 prouve en 0.00386396 s, reste 8 sur 12
+      f6e6 prouve en 2.9825e-05 s, reste 7 sur 12
+      f6d6 prouve en 0.00285984 s, reste 6 sur 12
+      d5e3 prouve en 0.00289978 s, reste 5 sur 12
+      c3c2 prouve en 2.3679e-05 s, reste 4 sur 12
+      d5b6 prouve en 1.6799e-05 s, reste 3 sur 12
+      f6b6 prouve en 0.0913781 s, reste 2 sur 12
+      d5b4 prouve en 0.277896 s, reste 1 sur 12
+      c4d4 prouve en 7.53499 s, reste 0 sur 12
+        etage 2 PROUVE
+    etage 1 ferme sous reserve de l'etage 0
+etage 0 PROUVE
+PROUVE noeuds 88692317 secondes 135.173 prouvees 11311533
+=== resultat Cb6 : FERME 15:22:02
+=== cible f4 15:22:02 5r/3n2/pPkNPp/P1p2K/6/2R3 b - - 0 1
+lemme cible-base.set : 11311533
+PROUVE noeuds 0 secondes 8.10903e-06 prouvees 11311533
+=== resultat f4 : FERME 15:22:08
+=== cible Tb6 15:22:08 1r4/3n1N/pPk3/P1p1PK/6/2R3 b - - 0 1
+lemme cible-base.set : 11311533
+PROUVE noeuds 0 secondes 7.60797e-06 prouvees 11311533
+=== resultat Tb6 : FERME 15:22:13
+=== fin cible-base.set

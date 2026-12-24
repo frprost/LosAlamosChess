@@ -5,8 +5,8 @@
 ## But
 
 Prouver la nulle à Los Alamos chess (6x6) par des oracles, comme pour les échecs de Gardner 5x5.
-**27 des 48 étapes de la partie modèle sont fermées pour les Blancs, sans aucune feuille `W`, avec un nouveau prouveur** (24 décembre, 13 h).
-Le dernier oracle réduit a 1 056 466 positions. L'étape 28 est en cours. Détails : `docs/calcul.html`, `docs/data/etapes.tsv`.
+**30 des 48 étapes de la partie modèle sont fermées pour les Blancs, sans aucune feuille `W`, avec un nouveau prouveur** (24 décembre, 19 h 30).
+Le dernier oracle réduit a 1 986 700 positions. L'étape 31 est en cours : 11 coups noirs fermés sur 16. Détails : `docs/calcul.html`, `docs/data/etapes.tsv`.
 La suite de ce fichier décrit la première méthode, dont aucun essai ne s'est fermé.
 
 ## Acquis

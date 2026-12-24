@@ -5,8 +5,8 @@
 ## Goal
 
 Prove that Los Alamos chess (6x6) is a draw with oracles, as was done for Gardner's 5x5 chess.
-**27 of the 48 steps of the model game are closed for White, without any `W` leaf, using a new prover** (24 December, 1 pm).
-The latest reduced oracle has 1,056,466 positions. Step 28 is in progress. Details: `docs/en/compute.html`, `docs/data/etapes.tsv`.
+**30 of the 48 steps of the model game are closed for White, without any `W` leaf, using a new prover** (24 December, 7:30 pm).
+The latest reduced oracle has 1,986,700 positions. Step 31 is in progress: 11 of 16 Black moves closed. Details: `docs/en/compute.html`, `docs/data/etapes.tsv`.
 The rest of this file describes the first method, none of whose trials closed.
 
 ## Done

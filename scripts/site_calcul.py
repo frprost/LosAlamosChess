@@ -1,7 +1,7 @@
 # Page « Calcul » (français) et « Compute » (anglais), à partir de docs/data/etapes.tsv. Appelée par site.py et site_en.py.
 import csv,math
 E=[{k:(v if k in('coup_blanc','fen') else float(v) if k=='secondes' else int(v)) for k,v in r.items()} for r in csv.DictReader(open('docs/data/etapes.tsv'),delimiter='\t')]
-TEMPS=sum(e['secondes'] for e in E); NOEUDS=sum(e['noeuds'] for e in E); DER=E[-1]; COUPS_NOIRS=6875626
+TEMPS=sum(e['secondes'] for e in E); NOEUDS=sum(e['noeuds'] for e in E); DER=E[-1]; COUPS_NOIRS=10439594
 def san_fr(s): return ''.join({'R':'T','Q':'D','K':'R','N':'C'}.get(c,c) for c in s)
 def graphe(vals,fmt,unite,titre,etape,ticks,lab):
     """Colonnes : une par étape, échelle linéaire partant de zéro."""
@@ -25,7 +25,7 @@ def corps(fr,nb,tab):
     for e in E:
         lignes.append([str(e['etape']),f"{e['coup']}.\u00a0{san_fr(e['coup_blanc']) if fr else e['coup_blanc']}",str(e['pieces']),duree(e['secondes'],fr),nb(e['noeuds']),nb(e['prouvees_total']),f"<strong>{nb(e['oracle_reduit'])}</strong>",V(f"{e['octets_fichier']/1e6:.1f}")])
     fil=TEMPS*6/3600; vit=NOEUDS/TEMPS/6; crois=(DER['oracle_reduit']/E[0]['oracle_reduit'])**(1/(len(E)-1))-1; e21=E[20]
-    g1=graphe([e['oracle_reduit'] for e in E],nb,'positions',q('Taille de l’oracle réduit à chaque étape, en positions','Size of the reduced oracle at each step, in positions'),q('Étape','Step'),[0,500000,1000000,1500000],lambda t:V(f'{t/1e6:.1f} M') if t else '0')
+    g1=graphe([e['oracle_reduit'] for e in E],nb,'positions',q('Taille de l’oracle réduit à chaque étape, en positions','Size of the reduced oracle at each step, in positions'),q('Étape','Step'),[0,500000,1000000,1500000,2000000],lambda t:V(f'{t/1e6:.1f} M') if t else '0')
     g2=graphe([e['secondes']/60 for e in E],lambda v:V(f'{v:.2f}'),'min',q('Temps de recherche à chaque étape, en minutes, sur 6 fils','Search time at each step, in minutes, on 6 threads'),q('Étape','Step'),[0,10,20,30],lambda t:str(t))
     part=100*e21['secondes']/TEMPS
     if fr: return CSS+f'''
@@ -33,7 +33,7 @@ def corps(fr,nb,tab):
 <p class="chapeau">Ce qu’a coûté chaque coup blanc de la partie modèle: temps, positions étudiées et taille de l’oracle.</p>
 <div class="etat"><p><strong>{len(E)} étapes fermées sur 48, pour un seul camp.</strong> La nulle de Los Alamos chess n’est pas prouvée.</p>
 <p>Oracle de l’étape {DER['etape']} : {nb(DER['oracle_reduit'])} positions, sans aucune évaluation admise comme preuve.</p>
-<p>Recherche des étapes fermées : {V(f'{TEMPS/60:.0f}')} minutes sur un ordinateur portable, soit {V(f'{fil:.1f}')} heures de fil. Les essais antérieurs, qui ont échoué, en ont demandé environ 290.</p></div>
+<p>Recherche des étapes fermées : {V(f'{TEMPS/60:.0f}')} minutes sur un ordinateur portable, soit {V(f'{fil:.1f}')} heures de fil. Ce chiffre ne compte pas les essais guidés de l’étape 28, environ 4 heures d’ordinateur. Les essais de la première méthode, qui ont échoué, ont demandé environ 290 heures de fil.</p></div>
 <h2>Une étape par coup blanc</h2>
 <p>La partie modèle est remontée de la fin vers le début. L’étape 1 est la position après 56. Txc2, l’étape 48 celle après 1. c3. Fermer une étape, c’est donner aux Blancs une réponse sûre à <em>tous</em> les coups noirs légaux, jusqu’au bout. Chaque étape profite de tout ce qui est déjà prouvé.</p>
 {g1}{g2}
@@ -43,22 +43,23 @@ def corps(fr,nb,tab):
 <ul class="note"><li>Le temps est celui de la recherche seule. La réduction, qui suit chaque étape, n’est pas comptée.</li>
 <li>L’étape 1 paraît gratuite parce que ses coups noirs avaient été fermés juste avant, en quelques minutes d’essais.</li>
 <li>L’étape 11 est repartie d’une sauvegarde plus ancienne : le total prouvé y baisse, et son temps comprend du travail refait.</li>
+<li><strong>L’étape 28 paraît gratuite, mais elle a été la plus longue :</strong> son dernier coup noir, c3, a cédé après environ 4 heures d’essais séparés. Le tableau ne montre que le passage final.</li>
 <li>Le prouveur a changé entre les étapes 21 et 22. Les temps d’avant et d’après ne se comparent pas directement.</li>
 <li>Quand une position revient dans la partie, le numéro est celui de sa première apparition.</li></ul>
 <h2>Ce que nous avons vraiment dépensé</h2>
 <p>Compter seulement les recherches qui ont réussi serait flatteur. Voici tout, sur le même processeur : un Intel Core i7-11850H, 8 cœurs et 16 fils, 30 Go de mémoire.</p>
-{tab(['Travail','Heures de fil','Précision'],[['Première méthode, 22 essais non fermés','≈ 290','estimation : durées des journaux × nombre de fils ; hors calculs faits avant sur une machine en ligne'],['Prouveur, étapes 1 à 27',V(f'{fil:.1f}'),'mesuré, recherche seule'],['Prouveur, étape 28, pas encore fermée','≈ 14','estimation, le 24 décembre à 13 h'],['<strong>Total</strong>','<strong>≈ 310</strong>','']],(1,))}
+{tab(['Travail','Heures de fil','Précision'],[['Première méthode, 22 essais non fermés','≈ 290','estimation : durées des journaux × nombre de fils ; hors calculs faits avant sur une machine en ligne'],['Prouveur, étapes 1 à 30',V(f'{fil:.1f}'),'mesuré, recherche seule, sans les essais de l’étape 28'],['Prouveur, essais de l’étape 28','≈ 33','estimation'],['Prouveur, étape 31, pas encore fermée','≈ 30','estimation, le 24 décembre à 19 h 30'],['<strong>Total</strong>','<strong>≈ 360</strong>','']],(1,))}
 <p>Le changement de méthode compte plus que la machine. La première laissait le moteur couper des branches et gardait une longue file de positions ouvertes : elle n’a jamais fermé la première étape. Le nouveau prouveur, écrit après avoir étudié celui de Cunningham, l’a fermée en quelques minutes.</p>
 <h2>Et la suite ?</h2>
-<p>Entre l’étape 1 et l’étape {DER['etape']}, l’oracle a été multiplié par {V(f"{DER['oracle_reduit']/E[0]['oracle_reduit']:.1f}")}, soit {V(f'{crois*100:.1f}')} % par étape en moyenne. Cette moyenne cache des sauts, et rien ne dit qu’elle tiendra quand les pièces reviendront. L’étape 28 le montre : elle a déjà demandé plus de calcul que toutes les précédentes réunies.</p>
+<p>Entre l’étape 1 et l’étape {DER['etape']}, l’oracle a été multiplié par {V(f"{DER['oracle_reduit']/E[0]['oracle_reduit']:.1f}")}, soit {V(f'{crois*100:.1f}')} % par étape en moyenne. Cette moyenne cache des sauts, et rien ne dit qu’elle tiendra quand les pièces reviendront. L’étape 28 l’a montré : elle a demandé plus de calcul que toutes les précédentes réunies. L’étape 31, avec 16 pièces, est en cours depuis 15 h 29 : 11 des 16 coups noirs sont fermés à 19 h 30.</p>
 <h2>Vérification</h2>
-<p>Les 27 oracles ont été relus par le vérificateur du prouveur : aucun coup noir sans réponse. Un programme séparé, avec son propre générateur de coups, a confirmé la position finale (183 411 positions, 1 469 502 coups noirs, 0 erreur). Ce contrôle indépendant reste à faire pour les étapes 2 à 27.</p>'''
+<p>Les 30 oracles ont été relus par le vérificateur du prouveur : aucun coup noir sans réponse. Un programme séparé, avec son propre générateur de coups, a confirmé la position finale (183 411 positions, 1 469 502 coups noirs, 0 erreur). Ce contrôle indépendant reste à faire pour les étapes 2 à 30.</p>'''
     return CSS+f'''
 <h1>Computing power</h1>
 <p class="chapeau">What each White move of the model game cost: time, positions studied and oracle size.</p>
 <div class="etat"><p><strong>{len(E)} steps closed out of 48, for one side only.</strong> Los Alamos chess is not proved to be a draw.</p>
 <p>Oracle at step {DER['etape']}: {nb(DER['oracle_reduit'])} positions, with no engine evaluation accepted as proof.</p>
-<p>Search for the closed steps: {TEMPS/60:.0f} minutes on a laptop, or {fil:.1f} thread-hours. The earlier trials, which failed, took about 290.</p></div>
+<p>Search for the closed steps: {TEMPS/60:.0f} minutes on a laptop, or {fil:.1f} thread-hours. This leaves out the guided trials of step 28, about 4 hours of computer time. The trials of the first method, which failed, took about 290 thread-hours.</p></div>
 <h2>One step per White move</h2>
 <p>The model game is climbed from the end to the beginning. Step 1 is the position after 56. Rxc2, step 48 the one after 1. c3. Closing a step means giving White a safe answer to <em>every</em> legal Black move, all the way down. Each step builds on everything already proved.</p>
 {g1}{g2}
@@ -68,13 +69,14 @@ def corps(fr,nb,tab):
 <ul class="note"><li>Times cover the search only. The reduction that follows each step is not counted.</li>
 <li>Step 1 looks free because its Black moves had been closed just before, in a few minutes of tests.</li>
 <li>Step 11 restarted from an older save: the proved total goes down there, and its time includes work done twice.</li>
+<li><strong>Step 28 looks free, but it took the longest:</strong> its last Black move, c3, gave way after about 4 hours of separate trials. The table only shows the final pass.</li>
 <li>The prover changed between steps 21 and 22. Times before and after are not directly comparable.</li>
 <li>When a position occurs more than once in the game, the number is that of its first appearance.</li></ul>
 <h2>What we really spent</h2>
 <p>Counting only the searches that succeeded would be flattering. Here is everything, on the same processor: an Intel Core i7-11850H, 8 cores and 16 threads, 30 GB of memory.</p>
-{tab(['Work','Thread-hours','Detail'],[['First method, 22 trials, none closed','≈ 290','estimate: durations in the logs × number of threads; earlier runs on an online machine not included'],['Prover, steps 1 to 27',f'{fil:.1f}','measured, search only'],['Prover, step 28, not closed yet','≈ 14','estimate, 24 December, 1 pm'],['<strong>Total</strong>','<strong>≈ 310</strong>','']],(1,))}
+{tab(['Work','Thread-hours','Detail'],[['First method, 22 trials, none closed','≈ 290','estimate: durations in the logs × number of threads; earlier runs on an online machine not included'],['Prover, steps 1 to 30',f'{fil:.1f}','measured, search only, without the step 28 trials'],['Prover, step 28 trials','≈ 33','estimate'],['Prover, step 31, not closed yet','≈ 30','estimate, 24 December, 7:30 pm'],['<strong>Total</strong>','<strong>≈ 360</strong>','']],(1,))}
 <p>The change of method matters more than the machine. The first one let the engine cut branches and kept a long queue of open positions: it never closed the first step. The new prover, written after studying Cunningham’s, closed it in a few minutes.</p>
 <h2>What comes next?</h2>
-<p>Between step 1 and step {DER['etape']}, the oracle was multiplied by {DER['oracle_reduit']/E[0]['oracle_reduit']:.1f}, or {crois*100:.1f}% per step on average. This average hides jumps, and nothing says it will hold when more pieces come back. Step 28 shows it: it has already taken more computing than all the earlier ones together.</p>
+<p>Between step 1 and step {DER['etape']}, the oracle was multiplied by {DER['oracle_reduit']/E[0]['oracle_reduit']:.1f}, or {crois*100:.1f}% per step on average. This average hides jumps, and nothing says it will hold when more pieces come back. Step 28 showed it: it took more computing than all the earlier ones together. Step 31, with 16 pieces, has been running since 3:29 pm: 11 of its 16 Black moves are closed at 7:30 pm.</p>
 <h2>Verification</h2>
-<p>The 27 oracles were read back by the prover’s own verifier: no Black move is left without an answer. A separate program, with its own move generator, confirmed the final position (183,411 positions, 1,469,502 Black moves, 0 errors). This independent check is still to be done for steps 2 to 27.</p>'''
+<p>The 30 oracles were read back by the prover’s own verifier: no Black move is left without an answer. A separate program, with its own move generator, confirmed the final position (183,411 positions, 1,469,502 Black moves, 0 errors). This independent check is still to be done for steps 2 to 30.</p>'''

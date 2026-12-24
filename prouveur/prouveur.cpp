@@ -131,7 +131,7 @@ static size_t load(Store& s, const string& file) {
 static const int val[6] = {1, 3, 5, 9, 0, 0};
 static int material(const Board& b, int u) { int v = 0; for (int p = 0; p < 4; p++) v += val[p] * cnt(b.of(u, p)); return v; }
 
-struct Opt { int threads = 4, seconds = 300, bits = 28, tt = 26, depth = 1500, loss = 3, heavy = 1, passes = 20; u64 nodes = ~0ULL; vector<string> lemma, in; string fen, chain; int wide = 3; string out; int leaf = 20, guide = 7200, branch = 3, levels = 4, think = 2000; string engine; int from = 1, keep = 5, clean = 50, slice = 0, vary = 0, noise = 3, seed = 1; };
+struct Opt { int threads = 4, seconds = 300, bits = 28, tt = 26, depth = 1500, loss = 3, heavy = 1, passes = 20; u64 nodes = ~0ULL; vector<string> lemma, in; string fen, chain; int wide = 3; double slot = 60; int tries = 2; string out; int hash = 1024, prelude = 30000; int leaf = 20, guide = 7200, branch = 3, levels = 4, think = 2000; string engine; int from = 1, keep = 5, clean = 50, slice = 0, vary = 0, noise = 3, seed = 1; };
 
 // Positions admises provisoirement par le mode guidé : celles en cours d'étude (étage i, valeur i) et celles
 // qui en dépendent (valeur : le plus haut étage dont elles dépendent). Lecture seule pendant une recherche.
@@ -412,8 +412,9 @@ static void save(const Index& x, const string& file) { ofstream f(file); for (au
 // Ménage : on garde l'oracle des racines et toutes les petites finales prouvées. Les deux ensembles sont
 // fermés (une réponse n'augmente jamais le nombre de pièces), donc rien de gardé ne perd sa preuve.
 // Les positions trait aux Blancs se retrouvent en un coup : elles ne sont pas gardées.
+static u64 epoch = 0;                                  // change à chaque ménage : les reprises gardées avant ne valent plus
 static void clean(Store& db, const Roots& roots, const Opt& o) {
-    double t = now(); u64 before = db.size();
+    double t = now(); u64 before = db.size(); epoch++;
     vector<Key> keep = reduce(db, roots, 0, false).key; size_t need = keep.size();
     db.each([&](const Key& k) { if (k.side() == B && k.men() <= o.keep) keep.push_back(k); });
     int b = 20; while (b < o.bits && (1ULL << b) < 4 * keep.size()) b++;
@@ -516,11 +517,11 @@ static int split(Store& db, Work& tt, const Opt& o, const Board& b, u64& nodes, 
 // AlamosFish en conseiller : il propose des coups blancs, il ne prouve jamais rien.
 struct Engine {
     FILE *in, *out; pid_t pid;
-    explicit Engine(const string& path) {
+    explicit Engine(const string& path, int hash) {
         int a[2], b[2]; if (pipe(a) || pipe(b)) throw runtime_error("pipe");
         pid = fork();
         if (!pid) { dup2(a[0], 0); dup2(b[1], 1); for (int f : {a[0], a[1], b[0], b[1]}) close(f); execl(path.c_str(), path.c_str(), nullptr); _exit(1); }
-        close(a[0]); close(b[1]); in = fdopen(a[1], "w"); out = fdopen(b[0], "r");
+        close(a[0]); close(b[1]); in = fdopen(a[1], "w"); out = fdopen(b[0], "r"); fprintf(in, "setoption name Hash value %d\n", hash); fflush(in);
     }
     ~Engine() { fputs("quit\n", in); fclose(in); fclose(out); waitpid(pid, nullptr, 0); }
     vector<pair<int, string>> ask(const Board& b, int lines, int ms, int threads) {
@@ -553,6 +554,39 @@ static int uncovered(const Store& db, const Board& b) {
     return open;
 }
 static double lastDump = 0;
+// Ce qu'un étage interrompu avait déjà fermé sous sa seule réserve : repris si on revient par le même chemin.
+// Ces positions ne s'appuient que sur la table et sur cet étage, qui est de nouveau en cours : rien n'est supposé de plus.
+struct Memo {
+    mutex m; unordered_map<u64, vector<Key>> at; size_t total = 0;
+    static u64 id(const vector<Key>& path) { u64 h = 1469598103934665603ULL ^ epoch; for (auto& k : path) for (u64 x : {k.a, k.b}) { h ^= x; h *= 1099511628211ULL; h ^= h >> 29; } return h; }
+    // Contrôle coup par coup : on ne garde que ce qui a une réponse à tout dans la table, dans l'ensemble gardé ou sur l'étage.
+    void keep(const Store& db, const Loan& l, size_t mark) {
+        // Trait aux Noirs seulement : une position trait aux Blancs se retrouve en un coup à partir de celles-ci.
+        unordered_set<Key, KeyHash> in; for (size_t i = mark; i < l.stack.size(); i++) if (l.stack[i].side() == B) in.insert(l.stack[i]);
+        if (in.empty()) return;
+        in.insert(l.path.back()); Move a[256], w[256];
+        for (bool again = true; again;) {
+            again = false; vector<Key> bad;
+            for (auto& k : in) {
+                if (k == l.path.back()) continue;
+                Board b = Board::from(k); int n = b.gen(B, a); bool ok = true;
+                for (int i = 0; i < n && ok; i++) {
+                    Board y = b.play(B, a[i]); if (harmless(y)) continue;
+                    int c = y.gen(W, w); ok = !c && !y.check(W);
+                    for (int j = 0; j < c && !ok; j++) { Board z = y.play(W, w[j]); Key kz = z.key(B); ok = harmless(z) || db.has(kz) || in.count(kz); }
+                }
+                if (!ok) bad.push_back(k);
+            }
+            for (auto& k : bad) { in.erase(k); again = true; }
+        }
+        in.erase(l.path.back()); vector<Key> v(in.begin(), in.end());
+        if (v.empty()) return;
+        lock_guard g(m); auto& old = at[id(l.path)]; if (old.size() >= v.size()) return;
+        total += v.size() - old.size(); old.swap(v); if (total > 40000000) { at.clear(); total = 0; }
+    }
+    vector<Key> back(const Loan& l) { lock_guard g(m); auto it = at.find(id(l.path)); return it == at.end() ? vector<Key>{} : it->second; }
+};
+static Memo memo;
 // Rend -1 si rien n'est prouvé, INT_MAX si la preuve est complète, sinon l'étage dont elle dépend encore.
 static int guided(Store& db, Work& tt, const Opt& o, Engine& e, const Board& b, Loan& loan, u64& nodes, double end) {
     Key k = b.key(B); if (harmless(b) || db.has(k)) return INT_MAX;
@@ -562,34 +596,46 @@ static int guided(Store& db, Work& tt, const Opt& o, Engine& e, const Board& b, 
     vector<Board> open; u64 n = 0; Opt q = o; q.seed = int(now() * 1000) & 0xffffff;
     cout << pad << "etage " << level << " " << b.fen(B) << endl;
     loan.path.push_back(k); loan.low[k] = level;
-    auto fail = [&] { loan.drop(mark); loan.low.erase(k); loan.path.pop_back(); return -1; };
+    { auto b = memo.back(loan); for (auto& x : b) loan.add(x, level); if (!b.empty()) cout << pad << "  repris : " << b.size() << " positions" << endl; }
+    auto fail = [&] { { memo.keep(db, loan, mark); } loan.drop(mark); loan.low.erase(k); loan.path.pop_back(); return -1; };
     int r = split(db, tt, q, b, n, {}, &open, &loan); nodes += n;
     if (now() - lastDump > 600) { dump(db, o.out); lastDump = now(); }
     if (!r || (r < 0 && level >= o.levels)) return fail();
     if (r < 0 && level && (int)open.size() > o.wide) { cout << pad << "  trop large : " << open.size() << " reponses" << endl; return fail(); }
-    int need = loan.need;
+    int need = loan.need, left = 0;
+    if (!level) {                                       // à la racine : d'abord les réponses où les Blancs gagnent nettement
+        vector<pair<int, Board>> v; for (auto& y : open) { auto a = e.ask(y, 1, o.think, o.threads); v.push_back({a.empty() ? -9999 : a[0].first, y}); }
+        stable_sort(v.begin(), v.end(), [](auto& a, auto& b) { return a.first > b.first; });
+        for (size_t i = 0; i < v.size(); i++) { open[i] = v[i].second; cout << "=> a faire (" << v[i].first << ") " << open[i].fen(W) << endl; }
+    }
     for (auto& y : open) {
         int got = -1;
-        // Les coups conseillés sont classés par travail restant, pas par évaluation.
-        struct Cand { int cost, score; string m; Board z; }; vector<Cand> cs;
+        // Classement par travail restant ; un gain net (+1,5 ou plus) passe devant, car il ferme vite.
+        struct Cand { int cost, score, open; string m; Board z; }; vector<Cand> cs;
         Move l[256]; int c = y.gen(W, l);
         for (int i = 0; i < c; i++) {                   // un retour sur une position en cours ferme tout de suite
             Board z = y.play(W, l[i]);
             if (auto it = loan.low.find(z.key(B)); harmless(z) || db.has(z.key(B))) got = INT_MAX; else if (it != loan.low.end()) got = max(got, it->second);
         }
-        if (got < 0) for (auto& [score, m] : e.ask(y, o.branch, o.think, o.threads))
+        if (got < 0) for (auto& [score, m] : e.ask(y, o.branch, level ? o.think : max(o.think, o.prelude), o.threads))
             for (int i = 0; i < c; i++) if (score >= -150 && name(l[i]) == m) {
-                Board z = y.play(W, l[i]); cs.push_back({3 * uncovered(db, z) - min(score, 900) / 100, score, m, z});
+                Board z = y.play(W, l[i]); int u = uncovered(db, z); cs.push_back({3 * u - min(score, 900) / (score >= 150 ? 20 : 100), score, u, m, z});
             }
         stable_sort(cs.begin(), cs.end(), [](const Cand& a, const Cand& b) { return a.cost < b.cost; });
+        if (!level && (int)cs.size() > o.tries) cs.erase(cs.begin() + o.tries, cs.end());
         for (auto& x : cs) {
             cout << pad << "  conseil " << x.m << " (" << x.score << ", cout " << x.cost << ")" << endl;
-            got = guided(db, tt, o, e, x.z, loan, nodes, end);
+            // Temps partagé : à la racine une part fixe par coup, plus bas la moitié du temps restant, sauf pour le dernier coup.
+            double t = now(), stop = !level ? min(end, t + o.slot * (x.open <= 1 ? 4 : x.open <= 3 ? 2 : 1)) : &x == &cs.back() ? end : t + (end - t) * (x.open <= 1 ? 0.9 : x.open <= 3 ? 0.75 : 0.5);
+            got = guided(db, tt, o, e, x.z, loan, nodes, stop);
             if (got >= 0 || now() > end) break;
         }
-        if (got < 0) return fail();
+        if (got < 0 && level) return fail();
+        if (got < 0) { left++; cout << "=> reste ouvert : " << y.fen(W) << endl; if (now() > end) break; continue; }   // à la racine, on passe à la réponse suivante
+        if (!level) cout << "=> reponse fermee : " << y.fen(W) << endl;
         need = min(need, got);
     }
+    if (left) { cout << "=> " << left << " reponses ouvertes sur " << open.size() << endl; return fail(); }
     loan.path.pop_back(); loan.low.erase(k);
     if (need >= level) {                                // plus aucune dépendance au-dessus : tout est prouvé
         for (size_t i = mark; i < loan.stack.size(); i++) db.add(loan.stack[i]);
@@ -622,7 +668,7 @@ int main(int c, char** v) {
             else if (k == "bits") o.bits = stoi(x); else if (k == "tt") o.tt = stoi(x); else if (k == "prof") o.depth = stoi(x);
             else if (k == "perte") o.loss = stoi(x); else if (k == "poids") o.heavy = stoi(x);
             else if (k == "passes") o.passes = stoi(x); else if (k == "noeuds") o.nodes = stoull(x);
-            else if (k == "positions") o.chain = x; else if (k == "tranche") o.slice = stoi(x); else if (k == "varie") o.vary = stoi(x); else if (k == "graine") o.seed = stoi(x); else if (k == "garde") o.keep = stoi(x); else if (k == "menage") o.clean = stoi(x); else if (k == "moteur") o.engine = x; else if (k == "feuille") o.leaf = stoi(x); else if (k == "guide") o.guide = stoi(x); else if (k == "largeur") o.branch = stoi(x); else if (k == "etages") o.levels = stoi(x); else if (k == "reflexion") o.think = stoi(x); else if (k == "debut") o.from = stoi(x); else if (k == "lemme") o.lemma.push_back(x); else if (k == "entree") o.in.push_back(x);
+            else if (k == "positions") o.chain = x; else if (k == "tranche") o.slice = stoi(x); else if (k == "varie") o.vary = stoi(x); else if (k == "graine") o.seed = stoi(x); else if (k == "garde") o.keep = stoi(x); else if (k == "menage") o.clean = stoi(x); else if (k == "moteur") o.engine = x; else if (k == "feuille") o.leaf = stoi(x); else if (k == "guide") o.guide = stoi(x); else if (k == "largeur") o.branch = stoi(x); else if (k == "hash") o.hash = stoi(x); else if (k == "prelude") o.prelude = stoi(x); else if (k == "ouvertes") o.wide = stoi(x); else if (k == "part") o.slot = stod(x); else if (k == "etages") o.levels = stoi(x); else if (k == "reflexion") o.think = stoi(x); else if (k == "debut") o.from = stoi(x); else if (k == "lemme") o.lemma.push_back(x); else if (k == "entree") o.in.push_back(x);
             else throw runtime_error("option " + k);
         }
         int side = 1; Board root{}; if (!o.fen.empty()) root = Board::parse(o.fen, side);
@@ -651,7 +697,7 @@ int main(int c, char** v) {
             return finish(reduce(db, {root.key(side)}, o.passes, false));
         }
         if (op == "guide") {                           // guide SORTIE moteur CHEMIN secondes (par essai) noeuds (duree totale, s) fen FEN
-            Engine e(o.engine); Loan loan; u64 n = 0; double t = now(), total = o.nodes == ~0ULL ? 1800 : double(o.nodes);
+            Engine e(o.engine, o.hash); Loan loan; u64 n = 0; double t = now(), total = o.nodes == ~0ULL ? 1800 : double(o.nodes);
             Opt q = o; q.nodes = ~0ULL; q.wide = 99; q.out = out; lastDump = now(); bool ok = guided(db, tt, q, e, root, loan, n, t + total) == INT_MAX;
             cout << (ok ? "PROUVE" : "non resolu") << " noeuds " << n << " secondes " << now() - t << " prouvees " << db.n[B] << endl;
             dump(db, out); return !ok;
@@ -664,7 +710,7 @@ int main(int c, char** v) {
             return good != n;
         }
         if (op == "chaine") {                          // chaine PREFIXE ... positions FICHIER
-            unique_ptr<Engine> adviser; if (!o.engine.empty()) adviser.reset(new Engine(o.engine));
+            unique_ptr<Engine> adviser; if (!o.engine.empty()) adviser.reset(new Engine(o.engine, o.hash));
             ifstream f(o.chain); string l; int i = 0;
             while (getline(f, l)) {
                 if (l.empty()) continue;
@@ -674,7 +720,7 @@ int main(int c, char** v) {
                     dump(db, out); Opt q = o; q.seconds = o.leaf; q.slice = max(1, o.leaf / 4); u64 n = 0; double t = now(), end = t + o.guide;
                     // Chaque passage repart de tout ce qui vient d'être prouvé.
                     q.wide = o.wide; q.out = out; lastDump = now();
-                    do { cout << i << " passage guide, largeur " << q.wide << endl; Loan loan; got = guided(db, tt, q, *adviser, b, loan, n, end) == INT_MAX ? 1 : -1; dump(db, out); q.wide += 2; q.seconds += 10; } while (got < 0 && now() < end);
+                    do { cout << i << " passage guide, largeur " << q.wide << endl; Loan loan; got = guided(db, tt, q, *adviser, b, loan, n, end) == INT_MAX ? 1 : -1; dump(db, out); q.wide += 4; q.slot *= 1.5; q.tries++; q.seconds += 5; } while (got < 0 && now() < end);
                     cout << i << (got == 1 ? " PROUVE avec conseils" : " non resolu") << " noeuds " << n << " secondes " << now() - t << " prouvees N " << db.n[B] << endl;
                 }
                 if (got != 1) { dump(db, out); break; }

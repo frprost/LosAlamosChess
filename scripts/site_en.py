@@ -21,7 +21,7 @@ page('index.html','Home',f'''
 <h1>Can we prove that Los Alamos chess is a draw?</h1>
 <p class="chapeau">Los Alamos chess is played on a 6 by 6 board, without bishops. This project tries to prove that the game is a draw when both sides play well, using the method that solved Gardner’s 5x5 chess.</p>
 <div class="etat"><p><strong>The draw is not proved.</strong></p>
-<p>Closed: 27 of the 48 positions of a model game, for White. The latest oracle has {nb(1056466)} positions.</p>
+<p>Closed: 30 of the 48 positions of a model game, for White. The latest oracle has {nb(1986700)} positions.</p>
 <p>In progress: the 28th. The Black oracles will come after that.</p></div>
 <div class="plateaux">{fig('rnqknr/pppppp/6/6/PPPPPP/RNQKNR','Starting position. No castling, no double step, no en passant.')}{fig('n5/r5/4p1/k3P1/2RKN1/6','Final position of the model game, Black to move. The proof starts here and climbs back to the beginning.')}</div>
 <h2>The idea in brief</h2>
@@ -90,7 +90,7 @@ page('sizes.html','Sizes',f'''
 {tab(['Growth per step','Final White oracle','On disk, compressed','Memory, current program'],rows,(0,1,2,3))}
 <p class="note">Formula: 200,000 × (1 + growth)<sup>47</sup>. Disk: about 3.3 bytes per position, measured on our files. Memory: about 25 bytes per proved position, with 6 proved positions for each one kept in the oracle.</p>
 <p><strong>What can be reached:</strong> the project’s computer has 30 GB of memory, or about 100 million oracle positions with the new prover. That is enough if the growth stays below about 14% per step. At 50%, it is out of reach. The Black oracles come on top of this.</p>
-<p><strong>First measure:</strong> 6.7% per step on average over the first 27, with jumps. Nothing guarantees that this pace will hold when pieces come back on the board: the table shows scenarios, not a forecast.</p>
+<p><strong>First measure:</strong> 8.3% per step on average over the first 30, with jumps. Nothing guarantees that this pace will hold when pieces come back on the board: the table shows scenarios, not a forecast.</p>
 <h2>Where does the space go?</h2>
 <p>In trial O, stopped at {nb(1340342)} positions, 93% have 5 pieces or fewer. Only 112 positions have 7 or 8 pieces. This is why lemmas matter so much: these small endgames will serve at every step.</p>
 {tab(['Pieces','Useful positions in O'],[['Knight lemma',nb(279526)],['3 or 4',nb(212815)],['5',nb(753966)],['6',nb(93923)],['7 and 8','112']],(1,))}

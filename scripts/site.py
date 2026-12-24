@@ -22,7 +22,7 @@ page('index.html','Accueil',f'''
 <h1>Peut-on prouver que Los Alamos chess est nul ?</h1>
 <p class="chapeau">Los Alamos chess se joue sur un échiquier de 6 cases sur 6, sans fous. Ce projet cherche à prouver que la partie est nulle si les deux camps jouent bien, avec la méthode qui a résolu les échecs 5x5 de Gardner.</p>
 <div class="etat"><p><strong>La nulle n’est pas prouvée.</strong></p>
-<p>Fermées : 27 des 48 positions d’une partie modèle, pour les Blancs. Le dernier oracle a {nb(1056466)} positions.</p>
+<p>Fermées : 30 des 48 positions d’une partie modèle, pour les Blancs. Le dernier oracle a {nb(1986700)} positions.</p>
 <p>En cours : la 28<sup>e</sup>. Il restera ensuite les oracles des Noirs.</p></div>
 <div class="plateaux">{fig('rnqknr/pppppp/6/6/PPPPPP/RNQKNR','Position de départ. Pas de roque, pas de double pas, pas de prise en passant.')}{fig('n5/r5/4p1/k3P1/2RKN1/6','Position finale de la partie modèle, trait aux Noirs. La preuve part d’ici et remonte vers le début.')}</div>
 <h2>L’idée en bref</h2>
@@ -95,7 +95,7 @@ page('tailles.html','Tailles',f'''
 {tab(['Croissance par étape','Oracle blanc final','Sur disque, compressé','Mémoire, programme actuel'],rows,(0,1,2,3))}
 <p class="note">Calcul : 200 000 × (1 + croissance)<sup>47</sup>. Disque : environ 3,3 octets par position, mesurés sur nos fichiers. Mémoire : environ 25 octets par position prouvée, et 6 positions prouvées pour une gardée dans l’oracle.</p>
 <p><strong>Ce qu’on peut atteindre :</strong> l’ordinateur du projet a 30 Go de mémoire, soit environ 100 millions de positions d’oracle avec le nouveau prouveur. Il suffit si la croissance reste sous 14 % par étape environ. À 50 %, c’est hors de portée. Les oracles noirs s’ajoutent à ce total.</p>
-<p><strong>Première mesure :</strong> 6,7 % par étape en moyenne sur les 27 premières, avec des sauts. Rien ne garantit que ce rythme tienne quand les pièces reviennent sur l’échiquier : ce tableau montre des scénarios, pas une prévision.</p>
+<p><strong>Première mesure :</strong> 8,3 % par étape en moyenne sur les 30 premières, avec des sauts. Rien ne garantit que ce rythme tienne quand les pièces reviennent sur l’échiquier : ce tableau montre des scénarios, pas une prévision.</p>
 <h2>Où va la place ?</h2>
 <p>Dans l’essai O, arrêté à {nb(1340342)} positions, 93 % ont 5 pièces ou moins. Les positions à 7 et 8 pièces ne sont que 112. C’est pourquoi les lemmes comptent autant : ces petites finales serviront à toutes les étapes.</p>
 {tab(['Pièces','Positions utiles dans O'],[['Lemme des cavaliers',nb(279526)],['3 ou 4',nb(212815)],['5',nb(753966)],['6',nb(93923)],['7 et 8','112']],(1,))}

@@ -1,0 +1,81 @@
+lemme connues-27i.set : 11311533
+      c5b6 prouve en 8.098e-05 s, reste 14 sur 15
+      d5c3 prouve en 4.8508e-05 s, reste 13 sur 15
+      f6c6 prouve en 6.1172e-05 s, reste 12 sur 15
+      f6d6 prouve en 7.0583e-05 s, reste 11 sur 15
+      f6a6 prouve en 6.4493e-05 s, reste 10 sur 15
+      f6e6 prouve en 6.7937e-05 s, reste 9 sur 15
+      c5d6 prouve en 8.4238e-05 s, reste 8 sur 15
+      d5e3 prouve en 3.9827e-05 s, reste 7 sur 15
+      d5f4 prouve en 3.4504e-05 s, reste 6 sur 15
+      d5b4 prouve en 5.0632e-05 s, reste 5 sur 15
+      d5b6 prouve en 5.5421e-05 s, reste 4 sur 15
+      a4b3 prouve en 3.6109e-05 s, reste 3 sur 15
+      c4c3 prouve en 0.00315224 s, reste 2 sur 15
+      f6b6 prouve en 0.00011713 s, reste 1 sur 15
+      f5f4 prouve en 4.641e-05 s, reste 0 sur 15
+28 5r/2kn1p/p1pNp1/PP2P1/4KP/2R3 b - - 0 1 PROUVE noeuds 94 secondes 0.12637 prouvees N 11311536 B 42 table 2^25 memoire 0.542872 Go
+    reduit a 1924906 en 97.8614 s, memoire 0.542847 Go
+      b6c5 prouve en 2.3604e-05 s, reste 11 sur 12
+      d5b4 prouve en 0.163657 s, reste 10 sur 12
+      d5c3 prouve en 0.262332 s, reste 9 sur 12
+      d5e3 prouve en 0.307814 s, reste 8 sur 12
+      f6e6 prouve en 0.310859 s, reste 7 sur 12
+      d5f4 prouve en 0.139716 s, reste 6 sur 12
+      f6c6 prouve en 1.84879 s, reste 5 sur 12
+      b6a5 prouve en 4.87799 s, reste 4 sur 12
+      f5f4 prouve en 1.50893 s, reste 3 sur 12
+      b6a6 prouve en 0.107086 s, reste 2 sur 12
+      f6d6 prouve en 1.34037 s, reste 1 sur 12
+      c4c3 prouve en 15.9906 s, reste 0 sur 12
+29 1k3r/3n1p/p1pNp1/P3P1/1P2KP/2R3 b - - 0 1 PROUVE noeuds 19844826 secondes 23.1366 prouvees N 11371985 B 347556 table 2^25 memoire 0.544182 Go
+    reduit a 1981332 en 98.1276 s, memoire 0.544154 Go
+      b5c4 prouve en 3.7818e-05 s, reste 2 sur 3
+      b6c5 prouve en 14.0025 s, reste 1 sur 3
+      b6a6 prouve en 17.5699 s, reste 0 sur 3
+30 1k3r/1p1n1p/p1NNp1/P3P1/1P2KP/1R4 b - - 0 1 PROUVE noeuds 11104509 secondes 17.6973 prouvees N 11386744 B 419963 table 2^25 memoire 0.54419 Go
+    reduit a 1986700 en 97.7168 s, memoire 0.544154 Go
+      d5c3 prouve en 0.575887 s, reste 15 sur 16
+      e5c4 prouve en 1.5877e-05 s, reste 14 sur 16
+      reste : b6a5 b6c5 b6a6 f6c6 f6d6 f6e6 d5e3 d5b4 d5f4 e5d3 e5f3 e5c6 b5b4 f5f4
+31 1k3r/1p1nnp/p2Np1/P3P1/1P1NKP/1R4 b - - 0 1 non resolu noeuds 14263540 secondes 30.7823 prouvees N 11388984 B 444976 table 2^25 memoire 0.54419 Go
+31 passage guide, largeur 3
+etage 0 1k3r/1p1nnp/p2Np1/P3P1/1P1NKP/1R4 b - - 0 1
+      d5c3 prouve en 1.2252e-05 s, reste 15 sur 16
+      e5c4 prouve en 1.2738e-05 s, reste 14 sur 16
+      reste : b6a5 b6c5 b6a6 f6c6 f6d6 f6e6 d5e3 d5b4 d5f4 e5d3 e5f3 e5c6 b5b4 f5f4
+  conseil b1e1 (0, cout 48)
+    etage 1 5r/kp1nnp/p2Np1/P3P1/1P1NKP/4R1 b - - 0 1
+      f6b6 prouve en 2.1499e-05 s, reste 17 sur 18
+      a5b6 prouve en 3.0047e-05 s, reste 16 sur 18
+      d5b6 prouve en 1.2658e-05 s, reste 15 sur 18
+      reste : a5a6 f6a6 f6c6 f6d6 f6e6 d5c3 d5e3 d5b4 d5f4 e5d3 e5f3 e5c4 e5c6 b5b4 f5f4
+      trop large : 15 reponses
+  conseil b1c1 (2, cout 51)
+    etage 1 5r/kp1nnp/p2Np1/P3P1/1P1NKP/2R3 b - - 0 1
+      f6b6 prouve en 1.5428e-05 s, reste 17 sur 18
+      a5b6 prouve en 2.6412e-05 s, reste 16 sur 18
+      f6c6 prouve en 0.226514 s, reste 15 sur 18
+      d5b6 prouve en 0.002153 s, reste 14 sur 18
+      b5b4 prouve en 0.482187 s, reste 13 sur 18
+      e5c6 prouve en 2.97497 s, reste 12 sur 18
+      reste : a5a6 f6a6 f6d6 f6e6 d5c3 d5e3 d5b4 d5f4 e5d3 e5f3 e5c4 f5f4
+      trop large : 12 reponses
+  conseil b1f1 (4, cout 54)
+    etage 1 5r/kp1nnp/p2Np1/P3P1/1P1NKP/5R b - - 0 1
+      a5b6 prouve en 2.3589e-05 s, reste 17 sur 18
+      f6b6 prouve en 1.5947e-05 s, reste 16 sur 18
+      d5b6 prouve en 0.000631702 s, reste 15 sur 18
+      reste : a5a6 f6a6 f6c6 f6d6 f6e6 d5c3 d5e3 d5b4 d5f4 e5d3 e5f3 e5c4 e5c6 b5b4 f5f4
+      trop large : 15 reponses
+  conseil b1d1 (2, cout 54)
+    etage 1 5r/kp1nnp/p2Np1/P3P1/1P1NKP/3R2 b - - 0 1
+      f6b6 prouve en 2.0402e-05 s, reste 17 sur 18
+      a5b6 prouve en 2.5184e-05 s, reste 16 sur 18
+      f6c6 prouve en 0.344929 s, reste 15 sur 18
+      d5b6 prouve en 0.00093829 s, reste 14 sur 18
+      reste : a5a6 f6a6 f6d6 f6e6 d5c3 d5e3 d5b4 d5f4 e5d3 e5f3 e5c4 e5c6 b5b4 f5f4
+      trop large : 14 reponses
+  conseil d2f1 (0, cout 54)
+    etage 1 5r/kp1nnp/p2Np1/P3P1/1P2KP/1R3N b - - 0 1
+      a5b6 prouve en 2.8047e-05 s, reste 17 sur 18
