@@ -1,0 +1,147 @@
+# English version of the site: python3 scripts/site.py && python3 scripts/site_en.py
+D='docs/en/'
+nav=[('index.html','Home'),('method.html','Method'),('sizes.html','Sizes'),('trials.html','Trials and errors')]
+FR={'index.html':'index.html','method.html':'methode.html','sizes.html':'tailles.html','trials.html':'essais.html'}
+def page(f,title,body):
+    n="".join(f'<a href="{a}"{" aria-current=page" if a==f else ""}>{b}</a>' for a,b in nav)
+    open(D+f,'w').write(f'''<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title} · Los Alamos chess</title><link rel="stylesheet" href="../style.css"><link rel="alternate" hreflang="fr" href="../{FR[f]}"></head><body>
+<header><nav><span class="titre">Solving Los Alamos chess</span>{n}<a href="../{FR[f]}" lang="fr">Français</a></nav></header>
+<main>{body}</main>
+<footer>Status on 24 December 2026. Engine derived from Stockfish, GPL v3 licence. Sources and data: <a href="https://github.com/frprost/LosAlamosChess">project repository</a>.</footer>
+<script src="../plateau.js"></script></body></html>''')
+def tab(h,rows,num=()):
+    c=lambda i:' class="n"' if i in num else ''
+    return '<div class="defile"><table><thead><tr>'+''.join(f'<th{c(i)}>{x}</th>' for i,x in enumerate(h))+'</tr></thead><tbody>'+''.join('<tr>'+''.join(f'<td{c(i)}>{x}</td>' for i,x in enumerate(r))+'</tr>' for r in rows)+'</tbody></table></div>'
+def fig(fen,t): return f'<figure><div class="plateau" data-fen="{fen}"></div><figcaption>{t}</figcaption></figure>'
+nb=lambda x:f'{x:,}'
+
+page('index.html','Home',f'''
+<h1>Can we prove that Los Alamos chess is a draw?</h1>
+<p class="chapeau">Los Alamos chess is played on a 6 by 6 board, without bishops. This project tries to prove that the game is a draw when both sides play well, using the method that solved Gardner’s 5x5 chess.</p>
+<div class="etat"><p><strong>The draw is not proved.</strong></p>
+<p>Closed and checked: two endgame lemmas, the larger with {nb(716058)} positions.</p>
+<p>In progress: the first of the 48 positions of a model game. It is not closed yet.</p></div>
+<div class="plateaux">{fig('rnqknr/pppppp/6/6/PPPPPP/RNQKNR','Starting position. No castling, no double step, no en passant.')}{fig('n5/r5/4p1/k3P1/2RKN1/6','Final position of the model game, Black to move. The proof starts here and climbs back to the beginning.')}</div>
+<h2>The idea in brief</h2>
+<p>To prove that White at least draws, it is enough to give White <em>one</em> good answer to <em>every</em> Black move. This set of answers is called an oracle. If it leaves no Black move unanswered, it is closed, and the draw is proved for White. The same must then be done for Black.</p>
+<h2>Read on</h2>
+<ul><li><a href="method.html">Method</a>: the philosophy of the solution, and the order of the rules.</li>
+<li><a href="sizes.html">Sizes</a>: how many positions there are, and what can be hoped for on 6x6.</li>
+<li><a href="trials.html">Trials and errors</a>: what failed, why, and what each failure taught.</li></ul>
+''')
+
+page('method.html','Method',f'''
+<h1>Method</h1>
+<p class="chapeau">We do not look for the best move. We look for the one that finishes the proof soonest.</p>
+<h2>Solving without searching everything</h2>
+<p>A <em>strong</em> solution would give the value of every position. A <em>weak</em> solution gives only that of the starting position, with a strategy for each side. The second is the goal here, as in the paper by Mehdi Mhalla and Frédéric Prost, <a href="https://arxiv.org/abs/1307.7118">Gardner’s Minichess Variant is solved</a> (2013).</p>
+<p>The search is very asymmetric:</p>
+<ul><li><strong>Black moves:</strong> every legal move is examined, without judging or sorting.</li>
+<li><strong>White moves:</strong> one is enough. The engine suggests it, but proves nothing.</li></ul>
+<h2>When is an oracle closed?</h2>
+<p>Only positions with Black to move are kept. The oracle is closed if, after every legal Black move, some White move leads back into the oracle or ends the game without White being mated. Cycles are allowed: going round for ever inside the set is a draw.</p>
+{tab(['State','Meaning','Proof?'],[['Expanded','Every Black move has an answer in the oracle','Yes, if the oracle is closed and has no accepted leaf'],['Accepted leaf (<code>W</code>)','The engine judges that White can no longer lose (+0.60 or better)','<strong>No.</strong> It must be replaced by a real proof'],['Open','Still to be processed','No'],['Rejected','No acceptable White answer: the previous choice is made again','No, only a help for the search']])}
+<h2>Starting from the end</h2>
+<p>The engine first plays a good game against itself: 56 moves, evaluated at 0.00 from Black’s 8th move on. The oracle of its final position is closed first, then we climb back one Black move at a time. Each step reuses everything already closed. There are 48 positions to climb. The Black oracles come next, one for each of White’s 10 first moves.</p>
+<h2>The order of the rules for White</h2>
+<p>After each Black move, the first rule that applies wins.</p>
+<ol><li><strong>End of the game, or lemma.</strong> The game is over, Black can no longer mate, or the position is already in a lemma.</li>
+<li><strong>Forced draw.</strong> White can force insufficient material, even by a sacrifice: taking the last pawn with a knight, giving the queen for the rook.</li>
+<li><strong>Win.</strong> The engine sees +0.60 or better: the branch is cut as an accepted leaf.</li>
+<li><strong>Path to a draw.</strong> The engine’s main line ends with insufficient material.</li>
+<li><strong>Known position.</strong> Going back into the oracle costs nothing.</li>
+<li><strong>Economical move.</strong> Among the moves that hold: give no material, stay in place if the pawns are blocked, simplify, and add as few positions as possible.</li></ol>
+<p>One last rule watches the whole: if an entry opens too many positions, the program <strong>goes back to the node before</strong> and tries another move. If there is none, it starts again with a larger budget.</p>
+<h2>The example that changed the method</h2>
+<div class="plateaux">{fig('6/2n3/4p1/k3P1/3KN1/6','White to move. Nc3 threatens to take the last Black pawn. If Black recaptures, only a knight is left.')}</div>
+<p>The old rules forbade giving a knight for a pawn. So the program expanded an endgame of about 78,000 positions. With the sacrifice, the same branch closes in 9 positions.</p>
+<h2>Lemmas</h2>
+<p>A lemma is a small oracle closed on its own, without any accepted leaf, then reused everywhere.</p>
+{tab(['Lemma','Starting endgames','Positions','Accepted leaves','Verifier errors'],[['Knights','knight against one or two knights',nb(279526),'0','0'],['Lone rook','Black has only a rook, against a rook, one or two knights, or rook and knight (contains the first lemma)',nb(716058),'0','0']],(2,3,4))}
+<p>A lemma contains only positions that were met and checked. It is not a table of all positions of an endgame.</p>
+<h2>What is still an assumption</h2>
+<ul><li>Leaves accepted at +0.60 rest on the engine’s opinion.</li>
+<li>A lone Black knight is treated as a draw unless it mates on the next move. Mate cannot be forced in general, but it stays possible if White’s own pieces shut in the king. These positions are stored as accepted leaves, and will have to be proved in a lemma.</li>
+<li>The verifier uses the same move generator as the program. A check by an independent program is still to be done.</li></ul>
+''')
+
+def big(x): return nb(int(round(x,-5))) if x<1e7 else f'{x/1e6:.0f} million' if x<1e9 else f'{x/1e9:.1f} billion' if x<1e12 else f'{x/1e12:.0f} trillion'
+def size(x): return 'about 135,000 TB' if x>1e16 else f'{x/1e6:.0f} MB' if x<1e9 else f'{x/1e9:.1f} GB' if x<1e12 else f'{x/1e12:.1f} TB'
+rows=[[f'{round((s-1)*100)}%',big(5e5*s**47),size(5*5e5*s**47),size(5e5*s**47/7e5*1e9)] for s in (1.02,1.05,1.08,1.10,1.15,1.20,1.50)]
+page('sizes.html','Sizes',f'''
+<h1>Sizes</h1>
+<p class="chapeau">The space of Los Alamos chess is about a million times larger than Gardner’s. The proof might be only a thousand times larger, in the ideal case.</p>
+<h2>How many positions?</h2>
+<p>Placements were counted exactly, then filtered by random sampling: kings in check, pawn structure, possible promotions.</p>
+{tab(['','Gardner 5x5','Los Alamos 6x6','Chess 8x8'],[['Raw placements, side to move included','1.5 × 10<sup>24</sup>','2.0 × 10<sup>30</sup>','4.8 × 10<sup>49</sup>'],['After all filters','1.08 × 10<sup>22</sup>','5.95 × 10<sup>27</sup>','9.8 × 10<sup>44</sup>'],['<strong>Corrected estimate</strong>','<strong>≈ 5 × 10<sup>21</sup></strong>','<strong>≈ 3 × 10<sup>27</sup></strong>','<strong>≈ 4.8 × 10<sup>44</sup></strong>'],['Without promotion, before filters','2.0 × 10<sup>18</sup>','5.7 × 10<sup>24</sup>','1.4 × 10<sup>41</sup>']],(1,2,3))}
+<p class="note">On 8x8, the filter gives about twice John Tromp’s reference value. The same correction is applied on 5x5 and 6x6: only the order of magnitude is reliable. The paper on Gardner chess gives about 9 × 10<sup>18</sup> positions. The gap is not explained; it may come from multiple promotions. The program is <code>scripts/positions.cpp</code>.</p>
+<h2>Strong solution: out of reach</h2>
+<p>With a single bit per position, a table of 3 × 10<sup>27</sup> positions would need about 4 × 10<sup>26</sup> bytes, or nearly 400 million billion GB. So the solution has to be weak.</p>
+<h2>Weak solution: the factor 1,000 hypothesis</h2>
+<p>An oracle keeps only one move for the side it defends. In the ideal case, where the right move is chosen at once, the proof grows like the square root of the space. From Gardner to Los Alamos, the space is multiplied by 550,000 to 2.8 million, so the proof by 740 to 1,670.</p>
+{tab(['','Gardner, moves quoted in the paper','Los Alamos target (× 1,000)'],[['White oracle','≈ 150','≈ 150,000 positions'],['Black oracles','≈ 2,000','≈ 2 million'],['Total','≈ 2,200','<strong>≈ 2 million</strong>']],(1,2))}
+<p><strong>This target is a hope, not a forecast,</strong> and the White oracle is already past it. The two proofs do not count the same thing: the paper judges some draws by eye and leaves out unreasonable moves, while here every Black move is expanded. A fair comparison would mean solving Gardner again with this program.</p>
+<h2>Everything depends on the growth per step</h2>
+<p>There are 47 steps between the final position and the start of the chain. At each step the oracle grows by some percentage, not known yet. Suppose that the first position closes at 500,000 positions:</p>
+{tab(['Growth per step','Final White oracle','On disk, compressed','Memory, current program'],rows,(0,1,2,3))}
+<p class="note">Formula: 500,000 × (1 + growth)<sup>47</sup>. Disk: about 5 bytes per position, measured on our files. Memory: about 1 GB for 700,000 positions, mostly for the links used to go back.</p>
+<p><strong>What can be reached:</strong> the project’s computer has 30 GB of memory, or about 20 million positions. That is enough if the growth stays below 8% per step. With more compact links or a larger machine, 10 to 15% is a possible aim. At 50%, it is out of reach. The Black oracles come on top of this.</p>
+<p>The first real measure will come once the final position is closed and the second step is done. Until then, this table shows scenarios, not a result.</p>
+<h2>Where does the space go?</h2>
+<p>In trial O, stopped at {nb(1340342)} positions, 93% have 5 pieces or fewer. Only 112 positions have 7 or 8 pieces. This is why lemmas matter so much: these small endgames will serve at every step.</p>
+{tab(['Pieces','Useful positions in O'],[['Knight lemma',nb(279526)],['3 or 4',nb(212815)],['5',nb(753966)],['6',nb(93923)],['7 and 8','112']],(1,))}
+''')
+
+T=[('W90',971351,48442,23742,'Threshold +0.90, no material rule','Bogged down in rook against rook and knight.'),
+('W60',547282,41553,44653,'Threshold +0.60, no material rule','Bogged down in the same endgame.'),
+('M90',1293808,19496,252720,'Do not enter with less material','A single mistake, a knight move judged too quickly, opens the whole endgame.'),
+('N90',1296978,15010,405672,'Longer search with 6 pieces','The problem moves: rook against rook and knight comes back through another door.'),
+('S90',1003676,27453,158518,'A draw is enough: simplify','An exchange helps only if the resulting endgame is easy to hold.'),
+('S91',1020158,13024,10347,'Set aside positions where material must be given','Far fewer rejections.'),
+('S60',1287943,410,1010026,'Threshold +0.60, then no knight promotion','Grew to 2,958,536 positions overnight because of a single endgame.'),
+('C',808442,30514,3542,'Several engine lines, a cost for each endgame','Starting from scratch beats carrying old choices.'),
+('D',939633,13789,7749,'Stay in place when the pawns are blocked','White was letting its knight be taken.'),
+('E',1085916,41328,60771,'Do not give material','The rule is blind when every move loses the same.'),
+('F',811864,7302,61645,'Compare with the material before the Black move','The blocked-pawn endgame goes round in circles.'),
+('G',1134448,1287,62554,'Deeper search at the doors of endgames','Promotions to a rook instead of a queen.'),
+('H',1109260,1489,63444,'Queen by default','Rooks given for nothing: the program reused a known position without asking the engine.'),
+('I',616500,312,63988,'Look for a win before reusing','A 7-piece endgame is too large.'),
+('J',632286,1074,64119,'Exchange first with 7 pieces','The blockage moves down to 6 pieces.'),
+('K',694048,1319,64380,'Exchange with 6 pieces too','Rook against two knights expanded for nothing.'),
+('L',706604,1253,64551,'Chase the king with the rook','A first version looked for a draw even in won positions: 20 minutes lost.'),
+('M',804960,5839,64899,'Stay in place, with rooks','First 6-piece endgame with rooks closed. A simple missed win reopens everything.'),
+('N',898288,4052,181442,'Win first with 7 pieces','Giving a pawn looked free: rook against rook and knight is back.'),
+('O',1340342,829,194026,'Three corrections, one night of computing','After almost 9 hours, 9 of the 11 initial Black moves were not even expanded.'),
+('P',547528,5634,74,'Forced draw before any other rule','6 min 40 s: 4 Black moves already under way, almost no rejection.'),
+('Q',435565,17748,39,'Go back to the node that explodes','4 min. Endgames against a lone rook still have to be closed.')]
+m=1340342; lem={'S90','S91','S60',*'CDEFGHIJKLMNOPQ'}; bars=''
+for n,u,*_ in T:
+    b=279526 if n in lem else 0
+    seg=(f'<i class="base" style="width:{b/m*74:.1f}%"></i>' if b else '')+f'<i style="width:{(u-b)/m*74:.1f}%"></i>'
+    bars+=f'<div class="nom">{n}</div><div class="ligne" title="{n}: {nb(u)} useful positions">{seg}<b>{nb(u)}</b></div>'
+page('trials.html','Trials and errors',f'''
+<h1>Trials and errors</h1>
+<p class="chapeau">Twenty-two trials on the same position, in two days. None of them closed. Almost all failed for a precise reason, often a single bad choice or a badly thought-out rule.</p>
+<h2>Size when stopped</h2>
+<div class="barres">{bars}</div>
+<p class="legende"><span><i style="background:var(--serie2)"></i>knight lemma</span><span><i style="background:var(--serie)"></i>positions of the trial itself</span></p>
+<p class="note">Expanded, accepted and open positions. <strong>These sizes cannot be compared directly:</strong> no oracle is closed, and running times go from 4 minutes to almost 9 hours. A small number may only mean that the trial was stopped earlier. Several trials also start from the state saved by the one before.</p>
+<h2>The log</h2>
+{tab(['Trial','New rule','Useful positions','Open','Rejected','What it taught'],[[n,r,nb(u),nb(t),nb(x),a] for n,u,t,x,r,a in T],(2,3,4))}
+<p class="note">Trials A and B only compared settings for 12 minutes, without a conclusion.</p>
+<h2>The lessons</h2>
+<h3>A cautious rule can forbid the draw</h3>
+<p>“Do not give material” looked like common sense. It forbade sacrificing a knight for the last pawn, and so the simplest draw. The mistake lasted through almost all the trials. A human look at one position revealed it, not the counters.</p>
+<h3>Forbidding an endgame only moves the problem</h3>
+<p>A safeguard kept away endgames that grew too large. Another one took their place at once. It is better to go back to the choice that leads there.</p>
+<h3>Few open positions does not mean almost finished</h3>
+<p>The program handles small endgames first. O had only 829 open positions left, but most of the initial branches were still waiting. Progress has to be watched at the top of the proof.</p>
+<h3>Reusing a known position is not always free</h3>
+<p>The program preferred a known draw to an immediate win, or gave a rook to reach a known position. Forced draws and wins must be looked for before reusing.</p>
+<h3>Closed endgames should become lemmas</h3>
+<p>Every trial computed the same small endgames again. The lone rook lemma closed in less than 25 minutes, and will not have to be done again.</p>
+<h2>Running it again</h2>
+<p>The full logs are in <code>oracle/journaux/</code>, the settings in <code>oracle/essais/*.options</code>. <code>SPECS.en.md</code> describes the options.</p>
+''')

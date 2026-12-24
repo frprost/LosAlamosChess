@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Home · Los Alamos chess</title><link rel="stylesheet" href="../style.css"><link rel="alternate" hreflang="fr" href="../index.html"></head><body>
+<header><nav><span class="titre">Solving Los Alamos chess</span><a href="index.html" aria-current=page>Home</a><a href="method.html">Method</a><a href="sizes.html">Sizes</a><a href="trials.html">Trials and errors</a><a href="../index.html" lang="fr">Français</a></nav></header>
+<main>
+<h1>Can we prove that Los Alamos chess is a draw?</h1>
+<p class="chapeau">Los Alamos chess is played on a 6 by 6 board, without bishops. This project tries to prove that the game is a draw when both sides play well, using the method that solved Gardner’s 5x5 chess.</p>
+<div class="etat"><p><strong>The draw is not proved.</strong></p>
+<p>Closed and checked: two endgame lemmas, the larger with 716,058 positions.</p>
+<p>In progress: the first of the 48 positions of a model game. It is not closed yet.</p></div>
+<div class="plateaux"><figure><div class="plateau" data-fen="rnqknr/pppppp/6/6/PPPPPP/RNQKNR"></div><figcaption>Starting position. No castling, no double step, no en passant.</figcaption></figure><figure><div class="plateau" data-fen="n5/r5/4p1/k3P1/2RKN1/6"></div><figcaption>Final position of the model game, Black to move. The proof starts here and climbs back to the beginning.</figcaption></figure></div>
+<h2>The idea in brief</h2>
+<p>To prove that White at least draws, it is enough to give White <em>one</em> good answer to <em>every</em> Black move. This set of answers is called an oracle. If it leaves no Black move unanswered, it is closed, and the draw is proved for White. The same must then be done for Black.</p>
+<h2>Read on</h2>
+<ul><li><a href="method.html">Method</a>: the philosophy of the solution, and the order of the rules.</li>
+<li><a href="sizes.html">Sizes</a>: how many positions there are, and what can be hoped for on 6x6.</li>
+<li><a href="trials.html">Trials and errors</a>: what failed, why, and what each failure taught.</li></ul>
+</main>
+<footer>Status on 24 December 2026. Engine derived from Stockfish, GPL v3 licence. Sources and data: <a href="https://github.com/frprost/LosAlamosChess">project repository</a>.</footer>
+<script src="../plateau.js"></script></body></html>

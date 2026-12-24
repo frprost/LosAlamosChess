@@ -1,5 +1,7 @@
 # État du projet au 24 décembre 2026
 
+*[English version](STATUS.en.md)*
+
 ## But
 
 Prouver la nulle à Los Alamos chess (6x6) par des oracles, comme pour les échecs de Gardner 5x5.
@@ -17,7 +19,7 @@ Prouver la nulle à Los Alamos chess (6x6) par des oracles, comme pour les éche
 |---|---|---|---|---|---|
 | `oracle/essais/O-arret.set.xz` | anciennes règles, une nuit | 1 170 876 | 168 637 | 829 | 194 026 |
 | `oracle/essais/P.set.xz` | nulle forcée d'abord, 6 min 40 | 479 134 | 62 760 | 5 634 | 74 |
-| `oracle/essais/R1.set.xz` | essai en cours avec le lemme « tour seule », copie du 24 décembre au matin | | | | |
+| `oracle/essais/R1.set.xz` | essai en cours avec le lemme « tour seule », copie du 24 décembre au matin | 889 488 | 77 618 | 32 195 | 99 |
 
 Aucun n'est fermé. Les feuilles `W` ne sont pas des preuves ; un cavalier noir seul est aussi noté `W`.
 Les journaux de tous les essais sont dans `oracle/journaux/`, leur histoire dans `docs/essais.html`.

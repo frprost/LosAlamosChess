@@ -2,12 +2,13 @@ import re
 D='docs/'
 def lier(t): return re.sub(r'(?<=\d) (?=\d{3}(?!\d))','\u202f',t)
 nav=[('index.html','Accueil'),('methode.html','Méthode'),('tailles.html','Tailles'),('essais.html','Essais et erreurs')]
+EN={'index.html':'index.html','methode.html':'method.html','tailles.html':'sizes.html','essais.html':'trials.html'}
 def page(f,titre,corps):
     n="".join(f'<a href="{a}"{" aria-current=page" if a==f else ""}>{b}</a>' for a,b in nav)
     open(D+f,'w').write(f'''<!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{titre} · Los Alamos chess</title><link rel="stylesheet" href="style.css"></head><body>
-<header><nav><span class="titre">Résoudre Los Alamos chess</span>{n}</nav></header>
+<title>{titre} · Los Alamos chess</title><link rel="stylesheet" href="style.css"><link rel="alternate" hreflang="en" href="en/{EN[f]}"></head><body>
+<header><nav><span class="titre">Résoudre Los Alamos chess</span>{n}<a href="en/{EN[f]}" lang="en">English</a></nav></header>
 <main>{lier(corps)}</main>
 <footer>État au 24 décembre 2026. Moteur dérivé de Stockfish, licence GPL v3. Sources et données : <a href="https://github.com/frprost/LosAlamosChess">dépôt du projet</a>.</footer>
 <script src="plateau.js"></script></body></html>''')

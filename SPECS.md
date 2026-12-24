@@ -1,5 +1,7 @@
 # Spécifications
 
+*[English version](SPECS.en.md)*
+
 ## 1. Règles du jeu
 
 - Échiquier 6x6, colonnes a à f, lignes 1 à 6. Départ : `rnqknr/pppppp/6/6/PPPPPP/RNQKNR w - - 0 1`.
