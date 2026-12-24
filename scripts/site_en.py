@@ -30,7 +30,7 @@ page('index.html','Home',f'''
 <ul><li><a href="method.html">Method</a>: the philosophy of the solution, and the order of the rules.</li>
 <li><a href="sizes.html">Sizes</a>: how many positions there are, and what can be hoped for on 6x6.</li>
 <li><a href="trials.html">Trials and errors</a>: what failed, why, and what each failure taught.</li>
-<li><a href="compute.html">Compute</a>: time, positions studied and oracle size for each White move, next to Cunningham’s proofs.</li></ul>
+<li><a href="compute.html">Compute</a>: time, positions studied and oracle size for each White move.</li></ul>
 ''')
 
 page('method.html','Method',f'''

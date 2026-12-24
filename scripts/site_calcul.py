@@ -30,7 +30,7 @@ def corps(fr,nb,tab):
     part=100*e21['secondes']/TEMPS
     if fr: return CSS+f'''
 <h1>Puissance de calcul</h1>
-<p class="chapeau">Ce qu’a coûté chaque coup blanc de la partie modèle, et où nous en sommes face aux preuves de Michael Cunningham.</p>
+<p class="chapeau">Ce qu’a coûté chaque coup blanc de la partie modèle: temps, positions étudiées et taille de l’oracle.</p>
 <div class="etat"><p><strong>{len(E)} étapes fermées sur 48, pour un seul camp.</strong> La nulle de Los Alamos chess n’est pas prouvée.</p>
 <p>Oracle de l’étape {DER['etape']} : {nb(DER['oracle_reduit'])} positions, sans aucune évaluation admise comme preuve.</p>
 <p>Recherche des étapes fermées : {V(f'{TEMPS/60:.0f}')} minutes sur un ordinateur portable, soit {V(f'{fil:.1f}')} heures de fil. Les essais antérieurs, qui ont échoué, en ont demandé environ 290.</p></div>
@@ -49,30 +49,13 @@ def corps(fr,nb,tab):
 <p>Compter seulement les recherches qui ont réussi serait flatteur. Voici tout, sur le même processeur : un Intel Core i7-11850H, 8 cœurs et 16 fils, 30 Go de mémoire.</p>
 {tab(['Travail','Heures de fil','Précision'],[['Première méthode, 22 essais non fermés','≈ 290','estimation : durées des journaux × nombre de fils ; hors calculs faits avant sur une machine en ligne'],['Prouveur, étapes 1 à 27',V(f'{fil:.1f}'),'mesuré, recherche seule'],['Prouveur, étape 28, pas encore fermée','≈ 14','estimation, le 24 décembre à 13 h'],['<strong>Total</strong>','<strong>≈ 310</strong>','']],(1,))}
 <p>Le changement de méthode compte plus que la machine. La première laissait le moteur couper des branches et gardait une longue file de positions ouvertes : elle n’a jamais fermé la première étape. Le nouveau prouveur, écrit après avoir étudié celui de Cunningham, l’a fermée en quelques minutes.</p>
-<h2>Face aux preuves de Cunningham</h2>
-<p>Michael Cunningham a prouvé la nulle de trois variantes : Petty en 5x6, Baby et Jacobs–Meirovitz en 5x5. <strong>Ses résultats sont complets</strong> : de la position de départ, pour les deux camps. Le nôtre est partiel.</p>
-{tab(['','Baby 5x5','Jacobs–Meirovitz 5x5','Petty 5x6','Los Alamos 6x6 (ce projet)'],[
-['État','prouvée nulle','prouvée nulle','prouvée nulle','<strong>27 étapes sur 48, côté blanc</strong>'],
-['Calcul','59,2 h de vCPU','76,1 h de vCPU','15 945 h de vCPU et 5 h de GPU','≈ 310 h de fil, dont '+V(f'{fil:.1f}')+' pour les étapes fermées'],
-['Coût déclaré','2,28 $','2,93 $','376 $','ordinateur personnel'],
-['Machine principale','192 vCPU, 768 Go','192 vCPU, 768 Go','plusieurs serveurs loués','portable, 16 fils, 30 Go'],
-['Positions de la preuve','15 170 166','18 273 522','non publié en positions distinctes',nb(DER['oracle_reduit'])],
-['Réponses adverses vérifiées','45 567 574','46 718 837','137 970 434 994',nb(COUPS_NOIRS)],
-['Taille des données','15 Mo','18 Mo','41,6 Go',V(f"{DER['octets_fichier']/1e6:.0f}")+' Mo de texte, 3,4 Mo compressés'],
-['Tables de finales','oui, pour chercher','oui, pour chercher','oui, jusqu’à 6 pièces','non, un lemme prouvé']],())}
-<p class="note">Chiffres de Cunningham : <a href="https://github.com/mcunningham1440/petty-chess-solution">dépôt petty-chess-solution</a> (CC BY 4.0). « Positions de la preuve » additionne les décisions des deux camps. Pour Petty, ses réponses vérifiées sont comptées bande par bande : une même position peut compter plusieurs fois.</p>
-<h2>Ce qu’on peut comparer, et ce qu’on ne peut pas</h2>
-<ul><li><strong>La vitesse brute est du même ordre.</strong> Notre prouveur visite environ {nb(round(vit,-3).__int__())} positions par seconde et par fil. Les phases publiées de Baby donnent environ 211 000 par seconde de processeur. Une visite n’est pas définie de la même façon des deux côtés.</li>
-<li><strong>Les heures ne sont pas équivalentes.</strong> Il compte des processeurs loués, attente comprise. Nous comptons des fils actifs, sur un portable qui ralentit sous la chaleur et dont deux fils partagent un cœur.</li>
-<li><strong>Les tailles ne sont pas équivalentes non plus.</strong> Il garde la première preuve trouvée, puis retire l’inutile. Nous réduisons chaque oracle en favorisant les positions déjà utilisées, mais en une ou deux passes seulement.</li>
-<li><strong>Les parties ne sont pas au même point.</strong> Nos étapes fermées ont 8 à 12 pièces. Le départ en a 24, contre 20 dans ses trois jeux. Le plus dur est devant nous.</li></ul>
 <h2>Et la suite ?</h2>
 <p>Entre l’étape 1 et l’étape {DER['etape']}, l’oracle a été multiplié par {V(f"{DER['oracle_reduit']/E[0]['oracle_reduit']:.1f}")}, soit {V(f'{crois*100:.1f}')} % par étape en moyenne. Cette moyenne cache des sauts, et rien ne dit qu’elle tiendra quand les pièces reviendront. L’étape 28 le montre : elle a déjà demandé plus de calcul que toutes les précédentes réunies.</p>
 <h2>Vérification</h2>
 <p>Les 27 oracles ont été relus par le vérificateur du prouveur : aucun coup noir sans réponse. Un programme séparé, avec son propre générateur de coups, a confirmé la position finale (183 411 positions, 1 469 502 coups noirs, 0 erreur). Ce contrôle indépendant reste à faire pour les étapes 2 à 27.</p>'''
     return CSS+f'''
 <h1>Computing power</h1>
-<p class="chapeau">What each White move of the model game cost, and where we stand next to Michael Cunningham’s proofs.</p>
+<p class="chapeau">What each White move of the model game cost: time, positions studied and oracle size.</p>
 <div class="etat"><p><strong>{len(E)} steps closed out of 48, for one side only.</strong> Los Alamos chess is not proved to be a draw.</p>
 <p>Oracle at step {DER['etape']}: {nb(DER['oracle_reduit'])} positions, with no engine evaluation accepted as proof.</p>
 <p>Search for the closed steps: {TEMPS/60:.0f} minutes on a laptop, or {fil:.1f} thread-hours. The earlier trials, which failed, took about 290.</p></div>
@@ -91,23 +74,6 @@ def corps(fr,nb,tab):
 <p>Counting only the searches that succeeded would be flattering. Here is everything, on the same processor: an Intel Core i7-11850H, 8 cores and 16 threads, 30 GB of memory.</p>
 {tab(['Work','Thread-hours','Detail'],[['First method, 22 trials, none closed','≈ 290','estimate: durations in the logs × number of threads; earlier runs on an online machine not included'],['Prover, steps 1 to 27',f'{fil:.1f}','measured, search only'],['Prover, step 28, not closed yet','≈ 14','estimate, 24 December, 1 pm'],['<strong>Total</strong>','<strong>≈ 310</strong>','']],(1,))}
 <p>The change of method matters more than the machine. The first one let the engine cut branches and kept a long queue of open positions: it never closed the first step. The new prover, written after studying Cunningham’s, closed it in a few minutes.</p>
-<h2>Next to Cunningham’s proofs</h2>
-<p>Michael Cunningham proved three variants to be draws: Petty on 5x6, Baby and Jacobs–Meirovitz on 5x5. <strong>His results are complete</strong>: from the starting position, for both sides. Ours is partial.</p>
-{tab(['','Baby 5x5','Jacobs–Meirovitz 5x5','Petty 5x6','Los Alamos 6x6 (this project)'],[
-['Status','proved a draw','proved a draw','proved a draw','<strong>27 steps of 48, White side</strong>'],
-['Compute','59.2 vCPU-hours','76.1 vCPU-hours','15,945 vCPU-hours and 5 GPU-hours',f'≈ 310 thread-hours, {fil:.1f} of them for the closed steps'],
-['Reported cost','$2.28','$2.93','$376','personal computer'],
-['Main machine','192 vCPUs, 768 GB','192 vCPUs, 768 GB','several rented servers','laptop, 16 threads, 30 GB'],
-['Positions in the proof','15,170,166','18,273,522','not published as distinct positions',nb(DER['oracle_reduit'])],
-['Opposing replies checked','45,567,574','46,718,837','137,970,434,994',nb(COUPS_NOIRS)],
-['Data size','15 MB','18 MB','41.6 GB',f"{DER['octets_fichier']/1e6:.0f} MB of text, 3.4 MB compressed"],
-['Endgame tables','yes, for the search','yes, for the search','yes, up to 6 pieces','no, one proved lemma']],())}
-<p class="note">Cunningham’s figures: <a href="https://github.com/mcunningham1440/petty-chess-solution">petty-chess-solution repository</a> (CC BY 4.0). “Positions in the proof” adds up the decisions for both sides. For Petty, replies are counted tape by tape: the same position may count several times.</p>
-<h2>What can be compared, and what cannot</h2>
-<ul><li><strong>Raw speed is of the same order.</strong> Our prover visits about {nb(round(vit,-3).__int__())} positions per second per thread. The published phases of Baby give about 211,000 per CPU second. The two programs do not define a visit in the same way.</li>
-<li><strong>Hours are not equivalent.</strong> He counts rented processors, idle time included. We count active threads, on a laptop that slows down when hot and where two threads share a core.</li>
-<li><strong>Sizes are not equivalent either.</strong> He keeps the first proof found, then removes what is not needed. We reduce each oracle by favouring positions already in use, but in only one or two passes.</li>
-<li><strong>The games are not at the same point.</strong> Our closed steps have 8 to 12 pieces. The start has 24, against 20 in his three games. The hardest part is ahead of us.</li></ul>
 <h2>What comes next?</h2>
 <p>Between step 1 and step {DER['etape']}, the oracle was multiplied by {DER['oracle_reduit']/E[0]['oracle_reduit']:.1f}, or {crois*100:.1f}% per step on average. This average hides jumps, and nothing says it will hold when more pieces come back. Step 28 shows it: it has already taken more computing than all the earlier ones together.</p>
 <h2>Verification</h2>

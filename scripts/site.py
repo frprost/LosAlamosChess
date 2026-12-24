@@ -31,7 +31,7 @@ page('index.html','Accueil',f'''
 <ul><li><a href="methode.html">Méthode</a> : la philosophie de la résolution et l’ordre des règles.</li>
 <li><a href="tailles.html">Tailles</a> : combien de positions, et ce qu’on peut espérer atteindre en 6x6.</li>
 <li><a href="essais.html">Essais et erreurs</a> : ce qui a échoué, pourquoi, et ce que chaque échec a appris.</li>
-<li><a href="calcul.html">Calcul</a> : le temps, les positions étudiées et la taille de l’oracle pour chaque coup blanc, face aux preuves de Cunningham.</li></ul>
+<li><a href="calcul.html">Calcul</a> : le temps, les positions étudiées et la taille de l’oracle pour chaque coup blanc.</li></ul>
 ''')
 
 page('methode.html','Méthode',f'''
