@@ -1,0 +1,44 @@
+n5/r5/4p1/k3P1/2RKN1/6 b - - 0 1
+n5/r5/1k2p1/4P1/1RpKN1/6 b - - 0 1
+n5/P4r/1k2p1/4P1/R1pKN1/6 b - - 0 1
+n5/P4r/2k1p1/R3P1/2pKN1/6 b - - 0 1
+n5/P4r/4p1/R2kP1/2p1N1/4K1 b - - 0 1
+n4r/P5/R3p1/3kP1/2p1N1/4K1 b - - 0 1
+n2r2/P5/R3p1/3kP1/2p1NK/6 b - - 0 1
+n2r2/P5/R3p1/2pkP1/4N1/4K1 b - - 0 1
+3r2/P5/Rn1Np1/2pkP1/6/4K1 b - - 0 1
+n2r2/P5/3Np1/R1pkP1/6/4K1 b - - 0 1
+3r2/P5/1nkNp1/R1p1P1/6/4K1 b - - 0 1
+3r2/P1k3/1n1Np1/R1p1P1/6/3K2 b - - 0 1
+lemme /tmp/claude-61648/s/083470518683/scratchpad/r1.set : 889390
+  profondeur 281 n5/r5/4p1/k3P1/2RKN1/6 b - - 0 1 PROUVE noeuds 43708 secondes 0.156219 prouvees N 889570 B 2223
+    reduit a 196867
+  profondeur 492 n5/r5/1k2p1/4P1/1RpKN1/6 b - - 0 1 PROUVE noeuds 3576009 secondes 6.19147 prouvees N 903483 B 144061
+    reduit a 200695
+  profondeur 813 n5/P4r/1k2p1/4P1/R1pKN1/6 b - - 0 1 PROUVE noeuds 45648398 secondes 75.2007 prouvees N 1119856 B 1470523
+    reduit a 250241
+  profondeur 714 n5/P4r/2k1p1/R3P1/2pKN1/6 b - - 0 1 PROUVE noeuds 5871574 secondes 9.47297 prouvees N 1149493 B 1620921
+    reduit a 268530
+  profondeur 15 n5/P4r/4p1/R2kP1/2p1N1/4K1 b - - 0 1 PROUVE noeuds 2 secondes 0.12252 prouvees N 1149494 B 1620922
+    reduit a 268832
+  profondeur 816 n4r/P5/R3p1/3kP1/2p1N1/4K1 b - - 0 1 PROUVE noeuds 51920708 secondes 52.1941 prouvees N 1449676 B 3102077
+    reduit a 343825
+  profondeur 857 n2r2/P5/R3p1/3kP1/2p1NK/6 b - - 0 1 PROUVE noeuds 31080385 secondes 29.7634 prouvees N 1637918 B 4036084
+    reduit a 375782
+  profondeur 608 n2r2/P5/R3p1/2pkP1/4N1/4K1 b - - 0 1 PROUVE noeuds 4241300 secondes 3.68677 prouvees N 1653878 B 4099058
+    reduit a 330019
+  profondeur 489 3r2/P5/Rn1Np1/2pkP1/6/4K1 b - - 0 1 PROUVE noeuds 2446353 secondes 2.20367 prouvees N 1665542 B 4148118
+    reduit a 347841
+  profondeur 2510 n2r2/P5/3Np1/R1pkP1/6/4K1 b - - 0 1 PROUVE noeuds 161171 secondes 0.222141 prouvees N 1666675 B 4151374
+    reduit a 362169
+[1]+  Fini                    ( time python3 scripts/controle.py oracle/fermes/01-finale.set "$(head -1 oracle/chain.txt)" 8 ) > $S/ctl.txt 2>&1  (wd : ~/Claude/LosAlamosChess/echecs-6x6)
+(maintenant, wd : ~/Claude/LosAlamosChess/echecs-6x6/prouveur)
+controle independant : 183411 positions, 1469502 coups noirs, 0 erreurs
+
+real	3m53,067s
+user	30m6,843s
+sys	0m0,380s
+Package id 0:  +77.0°C  (high = +100.0°C, crit = +100.0°C)
+10:21
+
+[exited with code 0]

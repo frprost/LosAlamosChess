@@ -1,0 +1,505 @@
+lemme connues-27d.set : 7851984
+      f6b6 prouve en 6.0568e-05 s, reste 14 sur 15
+      c5b6 prouve en 4.1427e-05 s, reste 13 sur 15
+      f6c6 prouve en 4.5402e-05 s, reste 12 sur 15
+      f6a6 prouve en 5.0368e-05 s, reste 11 sur 15
+      f6d6 prouve en 6.1534e-05 s, reste 10 sur 15
+      c5d6 prouve en 0.000202101 s, reste 9 sur 15
+      f6e6 prouve en 3.4644e-05 s, reste 8 sur 15
+      d5c3 prouve en 4.3718e-05 s, reste 7 sur 15
+      d5e3 prouve en 4.6539e-05 s, reste 6 sur 15
+      d5b4 prouve en 3.793e-05 s, reste 5 sur 15
+      d5f4 prouve en 3.7216e-05 s, reste 4 sur 15
+      d5b6 prouve en 3.1435e-05 s, reste 3 sur 15
+      a4b3 prouve en 3.4513e-05 s, reste 2 sur 15
+      f5f4 prouve en 3.0724e-05 s, reste 1 sur 15
+      reste : c4c3
+28 5r/2kn1p/p1pNp1/PP2P1/4KP/2R3 b - - 0 1 non resolu noeuds 47382542 secondes 90.2478 prouvees N 7853322 B 172452 table 2^24 memoire 0.273158 Go
+28 passage guide, largeur 3
+etage 0 5r/2kn1p/p1pNp1/PP2P1/4KP/2R3 b - - 0 1
+      c5d6 prouve en 1.4868e-05 s, reste 14 sur 15
+      f6d6 prouve en 8.7012e-05 s, reste 13 sur 15
+      f6a6 prouve en 1.2821e-05 s, reste 12 sur 15
+      c5b6 prouve en 1.5326e-05 s, reste 11 sur 15
+      f6b6 prouve en 1.9124e-05 s, reste 10 sur 15
+      f6c6 prouve en 2.5819e-05 s, reste 9 sur 15
+      d5b4 prouve en 1.6543e-05 s, reste 8 sur 15
+      d5c3 prouve en 6.944e-06 s, reste 7 sur 15
+      d5e3 prouve en 1.7028e-05 s, reste 6 sur 15
+      f6e6 prouve en 1.8884e-05 s, reste 5 sur 15
+      d5f4 prouve en 2.4514e-05 s, reste 4 sur 15
+      d5b6 prouve en 2.2719e-05 s, reste 3 sur 15
+      a4b3 prouve en 1.8362e-05 s, reste 2 sur 15
+      f5f4 prouve en 2.1383e-05 s, reste 1 sur 15
+      reste : c4c3
+  conseil b3b4 (0, cout 12)
+    etage 1 5r/2kn1p/pP1Np1/P1p1P1/4KP/2R3 b - - 0 1
+      d5b4 prouve en 0.00103397 s, reste 3 sur 4
+      c5d6 prouve en 5.50181 s, reste 2 sur 4
+      reste : c5c4 c5b6
+      conseil c1b1 (0, cout 30)
+        etage 2 5r/3n1p/pPkNp1/P1p1P1/4KP/1R4 b - - 0 1
+      f6e6 prouve en 0.670554 s, reste 10 sur 11
+      d5b4 prouve en 9.25298e-06 s, reste 9 sur 11
+      f6c6 prouve en 0.705912 s, reste 8 sur 11
+      d5e3 prouve en 2.95548 s, reste 7 sur 11
+      reste : f6a6 f6b6 f6d6 d5f4 d5b6 c3c2 f5f4
+          trop large : 7 reponses
+      conseil f2f3 (0, cout 33)
+        etage 2 5r/3n1p/pPkNp1/P1p1PP/4K1/2R3 b - - 0 1
+      c3c2 prouve en 1.0031e-05 s, reste 11 sur 12
+      f6c6 prouve en 6.4088 s, reste 10 sur 12
+      reste : f6a6 f6b6 f6d6 f6e6 d5e3 d5b4 d5f4 d5b6 e4f3 f5f4
+          trop large : 10 reponses
+      conseil b4b5 (0, cout 33)
+        etage 2 5r/1P1n1p/p1kNp1/P1p1P1/4KP/2R3 b - - 0 1
+      f6a6 prouve en 1.7261e-05 s, reste 11 sur 12
+      f6c6 prouve en 2.2058e-05 s, reste 10 sur 12
+      d5e3 prouve en 6.65901e-06 s, reste 9 sur 12
+      f6e6 prouve en 0.631444 s, reste 8 sur 12
+      c3c2 prouve en 0.0044692 s, reste 7 sur 12
+      reste : c4c5 f6b6 f6d6 d5b4 d5f4 d5b6 f5f4
+          trop large : 7 reponses
+      conseil c1e1 (0, cout 33)
+        etage 2 5r/3n1p/pPkNp1/P1p1P1/4KP/4R1 b - - 0 1
+      d5e3 prouve en 0.356752 s, reste 10 sur 11
+      reste : f6a6 f6b6 f6c6 f6d6 f6e6 d5b4 d5f4 d5b6 c3c2 f5f4
+          trop large : 10 reponses
+      conseil c1d1 (0, cout 33)
+        etage 2 5r/3n1p/pPkNp1/P1p1P1/4KP/3R2 b - - 0 1
+      d5e3 prouve en 0.0113917 s, reste 10 sur 11
+      f6e6 prouve en 0.0244306 s, reste 9 sur 11
+      f6c6 prouve en 0.0432054 s, reste 8 sur 11
+      d5f4 prouve en 0.358234 s, reste 7 sur 11
+      reste : f6a6 f6b6 f6d6 d5b4 d5b6 c3c2 f5f4
+          trop large : 7 reponses
+      conseil e2d1 (0, cout 33)
+        etage 2 5r/3n1p/pPkNp1/P1p1P1/5P/2RK2 b - - 0 1
+      f6e6 prouve en 0.0804319 s, reste 11 sur 12
+      f6c6 prouve en 0.257626 s, reste 10 sur 12
+      d5e3 prouve en 1.01146 s, reste 9 sur 12
+      c3c2 prouve en 9.368e-06 s, reste 8 sur 12
+      reste : c4d3 f6a6 f6b6 f6d6 d5b4 d5f4 d5b6 f5f4
+          trop large : 8 reponses
+  conseil b3a4 (51, cout 24)
+    etage 1 5r/2kn1p/P2Np1/P1p1P1/4KP/2R3 b - - 0 1
+      f6c6 prouve en 1.063e-05 s, reste 13 sur 14
+      f6e6 prouve en 9.69897e-06 s, reste 12 sur 14
+      d5e3 prouve en 6.42304e-06 s, reste 11 sur 14
+      d5b4 prouve en 1.2293e-05 s, reste 10 sur 14
+      d5b6 prouve en 9.87703e-06 s, reste 9 sur 14
+      c3c2 prouve en 1.4027e-05 s, reste 8 sur 14
+      c5b6 prouve en 7.76809 s, reste 7 sur 14
+      reste : c5c4 c5d6 f6a6 f6b6 f6d6 d5f4 f5f4
+      trop large : 7 reponses
+  conseil c1d1 (0, cout 42)
+    etage 1 5r/2kn1p/p2Np1/PPp1P1/4KP/3R2 b - - 0 1
+      f6c6 prouve en 0.117924 s, reste 13 sur 14
+      f6e6 prouve en 0.00230018 s, reste 12 sur 14
+      d5e3 prouve en 0.0264536 s, reste 11 sur 14
+      d5b4 prouve en 1.638 s, reste 10 sur 14
+      d5f4 prouve en 4.16836 s, reste 9 sur 14
+      reste : c5b6 c5d6 f6a6 f6b6 f6d6 d5b6 c3c2 a4b3 f5f4
+      trop large : 9 reponses
+  conseil c1b1 (0, cout 42)
+    etage 1 5r/2kn1p/p2Np1/PPp1P1/4KP/1R4 b - - 0 1
+      c5b6 prouve en 1.5217e-05 s, reste 13 sur 14
+      f6c6 prouve en 0.214292 s, reste 12 sur 14
+      f6e6 prouve en 0.221347 s, reste 11 sur 14
+      d5e3 prouve en 0.0147365 s, reste 10 sur 14
+      d5b4 prouve en 0.853219 s, reste 9 sur 14
+      d5b6 prouve en 4.06207 s, reste 8 sur 14
+      reste : c5d6 f6a6 f6b6 f6d6 d5f4 c3c2 a4b3 f5f4
+      trop large : 8 reponses
+  conseil c1a1 (-9, cout 42)
+    etage 1 5r/2kn1p/p2Np1/PPp1P1/4KP/R5 b - - 0 1
+      d5b4 prouve en 0.00403257 s, reste 13 sur 14
+      f6e6 prouve en 0.423218 s, reste 12 sur 14
+      f6c6 prouve en 0.482012 s, reste 11 sur 14
+      reste : c5b6 c5d6 f6a6 f6b6 f6d6 d5e3 d5f4 d5b6 c3c2 a4b3 f5f4
+      trop large : 11 reponses
+  conseil f2f3 (0, cout 45)
+    etage 1 5r/2kn1p/p2Np1/PPp1PP/4K1/2R3 b - - 0 1
+      f6c6 prouve en 0.541835 s, reste 14 sur 15
+      f6e6 prouve en 0.471142 s, reste 13 sur 15
+      d5e3 prouve en 0.0833796 s, reste 12 sur 15
+      d5b4 prouve en 0.0679501 s, reste 11 sur 15
+      d5b6 prouve en 0.00294228 s, reste 10 sur 15
+      c3c2 prouve en 0.244721 s, reste 9 sur 15
+      reste : c5b6 c5d6 f6a6 f6b6 f6d6 d5f4 a4b3 e4f3 f5f4
+      trop large : 9 reponses
+28 passage guide, largeur 5
+etage 0 5r/2kn1p/p1pNp1/PP2P1/4KP/2R3 b - - 0 1
+      c5d6 prouve en 2.0941e-05 s, reste 14 sur 15
+      f6a6 prouve en 1.799e-05 s, reste 13 sur 15
+      f6d6 prouve en 1.6294e-05 s, reste 12 sur 15
+      f6c6 prouve en 1.7478e-05 s, reste 11 sur 15
+      c5b6 prouve en 2.6026e-05 s, reste 10 sur 15
+      f6b6 prouve en 2.7365e-05 s, reste 9 sur 15
+      f6e6 prouve en 1.7827e-05 s, reste 8 sur 15
+      d5f4 prouve en 1.9053e-05 s, reste 7 sur 15
+      d5c3 prouve en 1.9161e-05 s, reste 6 sur 15
+      d5e3 prouve en 1.7643e-05 s, reste 5 sur 15
+      d5b6 prouve en 1.9261e-05 s, reste 4 sur 15
+      d5b4 prouve en 1.9204e-05 s, reste 3 sur 15
+      a4b3 prouve en 1.7393e-05 s, reste 2 sur 15
+      f5f4 prouve en 1.9113e-05 s, reste 1 sur 15
+      reste : c4c3
+  conseil b3b4 (0, cout 6)
+    etage 1 5r/2kn1p/pP1Np1/P1p1P1/4KP/2R3 b - - 0 1
+      d5b4 prouve en 1.8213e-05 s, reste 3 sur 4
+      c5d6 prouve en 1.9822e-05 s, reste 2 sur 4
+      reste : c5c4 c5b6
+      conseil c1b1 (0, cout 21)
+        etage 2 5r/3n1p/pPkNp1/P1p1P1/4KP/1R4 b - - 0 1
+      f6c6 prouve en 2.3343e-05 s, reste 10 sur 11
+      f6e6 prouve en 2.0279e-05 s, reste 9 sur 11
+      d5e3 prouve en 1.6887e-05 s, reste 8 sur 11
+      d5b4 prouve en 1.4355e-05 s, reste 7 sur 11
+      c3c2 prouve en 7.96388 s, reste 6 sur 11
+      reste : f6a6 f6b6 f6d6 d5f4 d5b6 f5f4
+          trop large : 6 reponses
+      conseil c1d1 (0, cout 21)
+        etage 2 5r/3n1p/pPkNp1/P1p1P1/4KP/3R2 b - - 0 1
+      f6e6 prouve en 2.1975e-05 s, reste 10 sur 11
+      f6c6 prouve en 1.6317e-05 s, reste 9 sur 11
+      d5e3 prouve en 1.3196e-05 s, reste 8 sur 11
+      d5f4 prouve en 1.1161e-05 s, reste 7 sur 11
+      c3c2 prouve en 6.19597e-06 s, reste 6 sur 11
+      reste : f6a6 f6b6 f6d6 d5b4 d5b6 f5f4
+          trop large : 6 reponses
+      conseil e2d1 (0, cout 24)
+        etage 2 5r/3n1p/pPkNp1/P1p1P1/5P/2RK2 b - - 0 1
+      f6c6 prouve en 1.2373e-05 s, reste 11 sur 12
+      f6e6 prouve en 1.4946e-05 s, reste 10 sur 12
+      d5e3 prouve en 1.0922e-05 s, reste 9 sur 12
+      c3c2 prouve en 1.5533e-05 s, reste 8 sur 12
+      reste : c4d3 f6a6 f6b6 f6d6 d5b4 d5f4 d5b6 f5f4
+          trop large : 8 reponses
+      conseil b4b5 (0, cout 24)
+        etage 2 5r/1P1n1p/p1kNp1/P1p1P1/4KP/2R3 b - - 0 1
+      f6e6 prouve en 1.9436e-05 s, reste 11 sur 12
+      f6a6 prouve en 6.5625e-05 s, reste 10 sur 12
+      f6c6 prouve en 1.5954e-05 s, reste 9 sur 12
+      d5e3 prouve en 1.4125e-05 s, reste 8 sur 12
+      c3c2 prouve en 9.54501e-06 s, reste 7 sur 12
+      reste : c4c5 f6b6 f6d6 d5b4 d5f4 d5b6 f5f4
+          trop large : 7 reponses
+      conseil f2f3 (0, cout 30)
+        etage 2 5r/3n1p/pPkNp1/P1p1PP/4K1/2R3 b - - 0 1
+      f6c6 prouve en 1.3349e-05 s, reste 11 sur 12
+      f6e6 prouve en 2.77212 s, reste 10 sur 12
+      c3c2 prouve en 9.98704e-06 s, reste 9 sur 12
+      reste : f6a6 f6b6 f6d6 d5e3 d5b4 d5f4 d5b6 e4f3 f5f4
+          trop large : 9 reponses
+      conseil c1f1 (-3, cout 30)
+        etage 2 5r/3n1p/pPkNp1/P1p1P1/4KP/5R b - - 0 1
+      d5e3 prouve en 1.4354e-05 s, reste 10 sur 11
+      c3c2 prouve en 1.4972e-05 s, reste 9 sur 11
+      f6c6 prouve en 9.26627 s, reste 8 sur 11
+      f6e6 prouve en 8.45352 s, reste 7 sur 11
+      reste : f6a6 f6b6 f6d6 d5b4 d5f4 d5b6 f5f4
+          trop large : 7 reponses
+  conseil b3a4 (37, cout 21)
+    etage 1 5r/2kn1p/P2Np1/P1p1P1/4KP/2R3 b - - 0 1
+      c5b6 prouve en 2.1202e-05 s, reste 13 sur 14
+      f6c6 prouve en 1.4438e-05 s, reste 12 sur 14
+      f6e6 prouve en 7.39301e-06 s, reste 11 sur 14
+      d5e3 prouve en 6.66798e-06 s, reste 10 sur 14
+      d5b4 prouve en 7.14604e-06 s, reste 9 sur 14
+      d5b6 prouve en 1.0193e-05 s, reste 8 sur 14
+      c3c2 prouve en 6.56705e-06 s, reste 7 sur 14
+      reste : c5c4 c5d6 f6a6 f6b6 f6d6 d5f4 f5f4
+      trop large : 7 reponses
+  conseil c1b1 (0, cout 24)
+    etage 1 5r/2kn1p/p2Np1/PPp1P1/4KP/1R4 b - - 0 1
+      c5b6 prouve en 6.10499e-06 s, reste 13 sur 14
+      f6c6 prouve en 2.0317e-05 s, reste 12 sur 14
+      f6e6 prouve en 9.618e-06 s, reste 11 sur 14
+      d5e3 prouve en 1.0113e-05 s, reste 10 sur 14
+      d5b4 prouve en 5.92199e-06 s, reste 9 sur 14
+      d5b6 prouve en 5.565e-06 s, reste 8 sur 14
+      c3c2 prouve en 4.49125 s, reste 7 sur 14
+      reste : c5d6 f6a6 f6b6 f6d6 d5f4 a4b3 f5f4
+      trop large : 7 reponses
+  conseil c1d1 (0, cout 27)
+    etage 1 5r/2kn1p/p2Np1/PPp1P1/4KP/3R2 b - - 0 1
+      f6c6 prouve en 1.6042e-05 s, reste 13 sur 14
+      f6e6 prouve en 6.877e-06 s, reste 12 sur 14
+      d5e3 prouve en 6.59103e-06 s, reste 11 sur 14
+      d5b4 prouve en 6.00697e-06 s, reste 10 sur 14
+      d5f4 prouve en 6.20098e-06 s, reste 9 sur 14
+      c3c2 prouve en 6.40831 s, reste 8 sur 14
+      reste : c5b6 c5d6 f6a6 f6b6 f6d6 d5b6 a4b3 f5f4
+      trop large : 8 reponses
+  conseil f2f3 (0, cout 27)
+    etage 1 5r/2kn1p/p2Np1/PPp1PP/4K1/2R3 b - - 0 1
+      f6c6 prouve en 1.0333e-05 s, reste 14 sur 15
+      f6e6 prouve en 1.3736e-05 s, reste 13 sur 15
+      d5e3 prouve en 7.01501e-06 s, reste 12 sur 15
+      d5b4 prouve en 6.76198e-06 s, reste 11 sur 15
+      d5b6 prouve en 1.4829e-05 s, reste 10 sur 15
+      c3c2 prouve en 1.5534e-05 s, reste 9 sur 15
+      c5b6 prouve en 9.83706 s, reste 8 sur 15
+      reste : c5d6 f6a6 f6b6 f6d6 d5f4 a4b3 e4f3 f5f4
+      trop large : 8 reponses
+  conseil c1a1 (-11, cout 33)
+    etage 1 5r/2kn1p/p2Np1/PPp1P1/4KP/R5 b - - 0 1
+      f6c6 prouve en 9.44996e-06 s, reste 13 sur 14
+      f6e6 prouve en 8.33697e-06 s, reste 12 sur 14
+      d5b4 prouve en 1.0196e-05 s, reste 11 sur 14
+      c3c2 prouve en 9.86602e-06 s, reste 10 sur 14
+      reste : c5b6 c5d6 f6a6 f6b6 f6d6 d5e3 d5f4 d5b6 a4b3 f5f4
+      trop large : 10 reponses
+28 passage guide, largeur 7
+etage 0 5r/2kn1p/p1pNp1/PP2P1/4KP/2R3 b - - 0 1
+      c5b6 prouve en 1.9484e-05 s, reste 14 sur 15
+      f6b6 prouve en 1.6406e-05 s, reste 13 sur 15
+      f6c6 prouve en 1.5734e-05 s, reste 12 sur 15
+      c5d6 prouve en 1.8321e-05 s, reste 11 sur 15
+      f6a6 prouve en 2.5113e-05 s, reste 10 sur 15
+      f6d6 prouve en 2.2061e-05 s, reste 9 sur 15
+      f6e6 prouve en 1.7045e-05 s, reste 8 sur 15
+      d5e3 prouve en 1.5825e-05 s, reste 7 sur 15
+      d5c3 prouve en 2.2105e-05 s, reste 6 sur 15
+      d5b6 prouve en 1.8856e-05 s, reste 5 sur 15
+      d5b4 prouve en 1.8284e-05 s, reste 4 sur 15
+      d5f4 prouve en 1.9362e-05 s, reste 3 sur 15
+      a4b3 prouve en 1.7697e-05 s, reste 2 sur 15
+      f5f4 prouve en 1.5939e-05 s, reste 1 sur 15
+      reste : c4c3
+  conseil b3b4 (0, cout 6)
+    etage 1 5r/2kn1p/pP1Np1/P1p1P1/4KP/2R3 b - - 0 1
+      c5d6 prouve en 2.1503e-05 s, reste 3 sur 4
+      d5b4 prouve en 0.000148922 s, reste 2 sur 4
+      c5b6 prouve en 7.26136 s, reste 1 sur 4
+      reste : c5c4
+      conseil c1b1 (0, cout 18)
+        etage 2 5r/3n1p/pPkNp1/P1p1P1/4KP/1R4 b - - 0 1
+      f6e6 prouve en 1.5426e-05 s, reste 10 sur 11
+      f6c6 prouve en 2.9657e-05 s, reste 9 sur 11
+      d5e3 prouve en 1.844e-05 s, reste 8 sur 11
+      d5b4 prouve en 1.429e-05 s, reste 7 sur 11
+      c3c2 prouve en 6.33602e-06 s, reste 6 sur 11
+      reste : f6a6 f6b6 f6d6 d5f4 d5b6 f5f4
+          conseil b4b5 (2, cout 18)
+            etage 3 r5/1P1n1p/p1kNp1/P1p1P1/4KP/1R4 b - - 0 1
+      c4c5 prouve en 1.9262e-05 s, reste 13 sur 14
+      a6c6 prouve en 1.5353e-05 s, reste 12 sur 14
+      d5e3 prouve en 6.83899e-06 s, reste 11 sur 14
+      d5b4 prouve en 5.993e-06 s, reste 10 sur 14
+      d5f4 prouve en 6.32799e-06 s, reste 9 sur 14
+      d5b6 prouve en 5.96198e-06 s, reste 8 sur 14
+      d5f6 prouve en 5.54399e-06 s, reste 7 sur 14
+      c3c2 prouve en 4.81697e-06 s, reste 6 sur 14
+      f5f4 prouve en 5.12501e-06 s, reste 5 sur 14
+      a6e6 prouve en 0.0783635 s, reste 4 sur 14
+      a6a5 prouve en 0.0859612 s, reste 3 sur 14
+      reste : a6b6 a6d6 a6f6
+              conseil b1c1 (0, cout 27)
+                etage 4 1r4/1P1n1p/p1kNp1/P1p1P1/4KP/2R3 b - - 0 1
+      b6c6 prouve en 2.5005e-05 s, reste 12 sur 13
+      b6a6 prouve en 1.7028e-05 s, reste 11 sur 13
+      b6e6 prouve en 1.9455e-05 s, reste 10 sur 13
+      d5e3 prouve en 1.2434e-05 s, reste 9 sur 13
+      b6b5 prouve en 0.269854 s, reste 8 sur 13
+      c3c2 prouve en 9.52795e-06 s, reste 7 sur 13
+      reste : c4c5 b6d6 b6f6 d5b4 d5f4 d5f6 f5f4
+                  conseil e2d1 (0, cout 33)
+                    etage 5 1r4/1Pkn1p/p2Np1/P1p1P1/5P/2RK2 b - - 0 1
+      b6c6 prouve en 2.1315e-05 s, reste 13 sur 14
+      b6a6 prouve en 1.5148e-05 s, reste 12 sur 14
+      b6e6 prouve en 0.0178238 s, reste 11 sur 14
+      d5e3 prouve en 8.33499e-06 s, reste 10 sur 14
+      d5b4 prouve en 0.000535115 s, reste 9 sur 14
+      b6b5 prouve en 0.633186 s, reste 8 sur 14
+      d5f6 prouve en 0.0550939 s, reste 7 sur 14
+      c3c2 prouve en 8.68499e-06 s, reste 6 sur 14
+      d5f4 prouve en 4.24537 s, reste 5 sur 14
+      reste : c5c4 c5d6 b6d6 b6f6 f5f4
+                      conseil d1e2 (-28, cout 24)
+                      conseil d1e1 (-24, cout 36)
+                        etage 6 1r4/1P1n1p/p1kNp1/P1p1P1/5P/2R1K1 b - - 0 1
+      b6c6 prouve en 1.3308e-05 s, reste 13 sur 14
+      b6a6 prouve en 1.4339e-05 s, reste 12 sur 14
+      b6e6 prouve en 0.119512 s, reste 11 sur 14
+      b6b5 prouve en 0.179985 s, reste 10 sur 14
+      d5e3 prouve en 0.422263 s, reste 9 sur 14
+      c3c2 prouve en 0.000146505 s, reste 8 sur 14
+      reste : c4d3 c4c5 b6d6 b6f6 d5b4 d5f4 d5f6 f5f4
+                          trop large : 8 reponses
+                      conseil c1b1 (-26, cout 36)
+                        etage 6 1r4/1P1n1p/p1kNp1/P1p1P1/5P/1R1K2 b - - 0 1
+      b6c6 prouve en 1.6656e-05 s, reste 13 sur 14
+      b6b5 prouve en 0.000937303 s, reste 12 sur 14
+      b6a6 prouve en 2.5252e-05 s, reste 11 sur 14
+      b6e6 prouve en 0.00163377 s, reste 10 sur 14
+      d5b4 prouve en 0.0614982 s, reste 9 sur 14
+      d5e3 prouve en 0.0800005 s, reste 8 sur 14
+      d5f4 prouve en 0.594354 s, reste 7 sur 14
+      c3c2 prouve en 0.281492 s, reste 6 sur 14
+      reste : c4d3 c4c5 b6d6 b6f6 d5f6 f5f4
+                          conseil d4c2 (-45, cout 18)
+                            etage 7 1r4/1P1n1p/p3p1/P1pkP1/2N2P/1R1K2 b - - 0 1
+      b6a6 prouve en 2.0801e-05 s, reste 11 sur 12
+      b6c6 prouve en 1.8381e-05 s, reste 10 sur 12
+      b6b5 prouve en 2.5256e-05 s, reste 9 sur 12
+      d5e3 prouve en 1.4185e-05 s, reste 8 sur 12
+      d5b4 prouve en 1.3625e-05 s, reste 7 sur 12
+      d5f4 prouve en 1.2103e-05 s, reste 6 sur 12
+      d5f6 prouve en 1.2586e-05 s, reste 5 sur 12
+      reste : d3c4 b6d6 b6e6 b6f6 f5f4
+                              conseil c2d4 (-43, cout 18)
+                              conseil d1c1 (-75, cout 36)
+                                etage 8 1r4/1P1n1p/p1k1p1/P1p1P1/2N2P/1RK3 b - - 0 1
+      b6a6 prouve en 0.000273347 s, reste 12 sur 13
+      b6c6 prouve en 2.1131e-05 s, reste 11 sur 13
+      d5f4 prouve en 0.02034 s, reste 10 sur 13
+      d5b4 prouve en 0.207211 s, reste 9 sur 13
+      d5e3 prouve en 3.03435 s, reste 8 sur 13
+      reste : c4d3 c4c5 b6b5 b6d6 b6e6 b6f6 d5f6 f5f4
+                          conseil d1e1 (-89, cout 36)
+                            etage 7 1r4/1P1n1p/p2Np1/P1pkP1/5P/1R2K1 b - - 0 1
+      b6c6 prouve en 1.4201e-05 s, reste 12 sur 13
+      b6a6 prouve en 0.000132352 s, reste 11 sur 13
+      b6e6 prouve en 0.0293484 s, reste 10 sur 13
+      b6b5 prouve en 0.0508861 s, reste 9 sur 13
+      d5b4 prouve en 0.168232 s, reste 8 sur 13
+      d5f4 prouve en 4.11553 s, reste 7 sur 13
+      d5e3 prouve en 3.33559 s, reste 6 sur 13
+      reste : d3c4 b6d6 b6f6 d5f6 c3c2 f5f4
+                              conseil e1d1 (0, cout 18)
+                              conseil b1c1 (0, cout 24)
+                                etage 8 1r4/1P1n1p/p1kNp1/P1p1P1/5P/2R1K1 b - - 0 1
+      b6b5 prouve en 2.3458e-05 s, reste 13 sur 14
+      b6a6 prouve en 1.8002e-05 s, reste 12 sur 14
+      b6c6 prouve en 1.94189e-05 s, reste 11 sur 14
+      b6e6 prouve en 1.7802e-05 s, reste 10 sur 14
+      d5e3 prouve en 1.52769e-05 s, reste 9 sur 14
+      c3c2 prouve en 2.2217e-05 s, reste 8 sur 14
+      reste : c4d3 c4c5 b6d6 b6f6 d5b4 d5f4 d5f6 f5f4
+                              conseil e1e2 (0, cout 30)
+                                etage 8 1r4/1P1n1p/p1kNp1/P1p1P1/4KP/1R4 b - - 0 1
+      b6c6 prouve en 2.3416e-05 s, reste 12 sur 13
+      b6e6 prouve en 1.77e-05 s, reste 11 sur 13
+      d5e3 prouve en 1.4626e-05 s, reste 10 sur 13
+      b6a6 prouve en 1.5157e-05 s, reste 9 sur 13
+      d5b4 prouve en 0.0184433 s, reste 8 sur 13
+      b6b5 prouve en 0.0309444 s, reste 7 sur 13
+      reste : c4c5 b6d6 b6f6 d5f4 d5f6 c3c2 f5f4
+                              conseil d4f5 (20, cout 33)
+                                etage 8 1r4/1P1n1N/p1k1p1/P1p1P1/5P/1R2K1 b - - 0 1
+      b6d6 prouve en 2.253e-05 s, reste 12 sur 13
+      b6c6 prouve en 1.8564e-05 s, reste 11 sur 13
+      b6a6 prouve en 1.0679e-05 s, reste 10 sur 13
+      b6b5 prouve en 0.0232862 s, reste 9 sur 13
+      d5b4 prouve en 0.00630517 s, reste 8 sur 13
+      d5e3 prouve en 0.0275549 s, reste 7 sur 13
+      d5f4 prouve en 1.67081 s, reste 6 sur 13
+      reste : c4d3 c4c5 b6e6 b6f6 d5f6 c3c2
+                              conseil b1d1 (0, cout 33)
+                                etage 8 1r4/1P1n1p/p1kNp1/P1p1P1/5P/3RK1 b - - 0 1
+      b6a6 prouve en 2.2573e-05 s, reste 12 sur 13
+      b6c6 prouve en 1.7919e-05 s, reste 11 sur 13
+      d5e3 prouve en 0.00492071 s, reste 10 sur 13
+      b6e6 prouve en 0.12805 s, reste 9 sur 13
+      d5f4 prouve en 1.3286e-05 s, reste 8 sur 13
+      b6b5 prouve en 0.176272 s, reste 7 sur 13
+      reste : c4c5 b6d6 b6f6 d5b4 d5f6 c3c2 f5f4
+                              conseil b1a1 (0, cout 36)
+                                etage 8 1r4/1P1n1p/p1kNp1/P1p1P1/5P/R3K1 b - - 0 1
+      b6c6 prouve en 2.4741e-05 s, reste 13 sur 14
+      b6a6 prouve en 2.5784e-05 s, reste 12 sur 14
+      b6e6 prouve en 0.131953 s, reste 11 sur 14
+      d5e3 prouve en 0.320455 s, reste 10 sur 14
+      b6b5 prouve en 2.18285 s, reste 9 sur 14
+      reste : c4d3 c4c5 b6d6 b6f6 d5b4 d5f4 d5f6 c3c2 f5f4
+                      conseil c1a1 (-87, cout 36)
+                        etage 6 1r4/1P1n1p/p1kNp1/P1p1P1/5P/R2K2 b - - 0 1
+      b6a6 prouve en 1.5965e-05 s, reste 13 sur 14
+      b6c6 prouve en 2.3469e-05 s, reste 12 sur 14
+      b6e6 prouve en 0.0323087 s, reste 11 sur 14
+      d5e3 prouve en 0.0175377 s, reste 10 sur 14
+      b6b5 prouve en 0.598928 s, reste 9 sur 14
+      d5b4 prouve en 2.20641 s, reste 8 sur 14
+      c3c2 prouve en 4.61046 s, reste 7 sur 14
+      reste : c4d3 c4c5 b6d6 b6f6 d5f4 d5f6 f5f4
+                          conseil d1e1 (-116, cout 25)
+                            etage 7 1r4/1P1n1p/p2Np1/P1pkP1/5P/R3K1 b - - 0 1
+      b6c6 prouve en 2.7748e-05 s, reste 12 sur 13
+      b6a6 prouve en 2.5158e-05 s, reste 11 sur 13
+      b6e6 prouve en 2.0047e-05 s, reste 10 sur 13
+      b6b5 prouve en 2.0107e-05 s, reste 9 sur 13
+      d5e3 prouve en 1.4977e-05 s, reste 8 sur 13
+      d5f4 prouve en 1.639e-05 s, reste 7 sur 13
+      d5b4 prouve en 5.75414 s, reste 6 sur 13
+      reste : d3c4 b6d6 b6f6 d5f6 c3c2 f5f4
+                              conseil e1d1 (0, cout 21)
+                              conseil a1c1 (0, cout 24)
+                                etage 8 1r4/1P1n1p/p1kNp1/P1p1P1/5P/2R1K1 b - - 0 1
+      b6a6 prouve en 1.4756e-05 s, reste 13 sur 14
+      b6b5 prouve en 2.0415e-05 s, reste 12 sur 14
+      b6c6 prouve en 2.5254e-05 s, reste 11 sur 14
+      b6e6 prouve en 1.5752e-05 s, reste 10 sur 14
+      d5e3 prouve en 1.3589e-05 s, reste 9 sur 14
+      c3c2 prouve en 1.2679e-05 s, reste 8 sur 14
+      reste : c4d3 c4c5 b6d6 b6f6 d5b4 d5f4 d5f6 f5f4
+                              conseil a1d1 (0, cout 24)
+                                etage 8 1r4/1P1n1p/p1kNp1/P1p1P1/5P/3RK1 b - - 0 1
+      b6a6 prouve en 2.8186e-05 s, reste 12 sur 13
+      b6b5 prouve en 1.8837e-05 s, reste 11 sur 13
+      b6c6 prouve en 1.9159e-05 s, reste 10 sur 13
+      d5e3 prouve en 1.8458e-05 s, reste 9 sur 13
+      d5f4 prouve en 1.4936e-05 s, reste 8 sur 13
+      b6e6 prouve en 2.3698e-05 s, reste 7 sur 13
+      reste : c4c5 b6d6 b6f6 d5b4 d5f6 c3c2 f5f4
+                              conseil a1b1 (0, cout 33)
+                                etage 8 1r4/1P1n1p/p1kNp1/P1p1P1/5P/1R2K1 b - - 0 1
+      b6a6 prouve en 2.4158e-05 s, reste 13 sur 14
+      b6c6 prouve en 1.823e-05 s, reste 12 sur 14
+      b6b5 prouve en 0.00622645 s, reste 11 sur 14
+      b6e6 prouve en 0.00178634 s, reste 10 sur 14
+      d5e3 prouve en 1.8342e-05 s, reste 9 sur 14
+      d5b4 prouve en 0.00624149 s, reste 8 sur 14
+      d5f4 prouve en 0.742067 s, reste 7 sur 14
+      reste : c4d3 c4c5 b6d6 b6f6 d5f6 c3c2 f5f4
+                              conseil e1e2 (0, cout 33)
+                                etage 8 1r4/1P1n1p/p1kNp1/P1p1P1/4KP/R5 b - - 0 1
+      b6a6 prouve en 3.3015e-05 s, reste 12 sur 13
+      b6c6 prouve en 0.00020253 s, reste 11 sur 13
+      d5e3 prouve en 1.3545e-05 s, reste 10 sur 13
+      b6e6 prouve en 0.0541316 s, reste 9 sur 13
+      b6b5 prouve en 0.121575 s, reste 8 sur 13
+      d5b4 prouve en 3.67497 s, reste 7 sur 13
+      reste : c4c5 b6d6 b6f6 d5f4 d5f6 c3c2 f5f4
+                              conseil e1f1 (0, cout 36)
+                                etage 8 1r4/1P1n1p/p1kNp1/P1p1P1/5P/R4K b - - 0 1
+      b6a6 prouve en 2.1048e-05 s, reste 13 sur 14
+      b6c6 prouve en 1.5344e-05 s, reste 12 sur 14
+      b6e6 prouve en 1.20033 s, reste 11 sur 14
+      d5e3 prouve en 0.0120642 s, reste 10 sur 14
+      reste : c4d3 c4c5 b6b5 b6d6 b6f6 d5b4 d5f4 d5f6 c3c2 f5f4
+                  conseil e2e1 (0, cout 33)
+                    etage 5 1r4/1Pkn1p/p2Np1/P1p1P1/5P/2R1K1 b - - 0 1
+      b6b5 prouve en 0.000654174 s, reste 13 sur 14
+      b6e6 prouve en 0.000846633 s, reste 12 sur 14
+      b6c6 prouve en 3.1744e-05 s, reste 11 sur 14
+      b6a6 prouve en 4.9152e-05 s, reste 10 sur 14
+      d5b4 prouve en 2.3905e-05 s, reste 9 sur 14
+      d5e3 prouve en 1.803e-05 s, reste 8 sur 14
+      d5f6 prouve en 9.95497e-06 s, reste 7 sur 14
+      d5f4 prouve en 0.00185008 s, reste 6 sur 14
+      c3c2 prouve en 1.959e-05 s, reste 5 sur 14
+      reste : c5c4 c5d6 b6d6 b6f6 f5f4
+                      conseil c1b1 (0, cout 21)
+                        etage 6 1r4/1P1n1p/p1kNp1/P1p1P1/5P/1R2K1 b - - 0 1
+      b6a6 prouve en 1.7844e-05 s, reste 13 sur 14
+      b6c6 prouve en 2.002e-05 s, reste 12 sur 14
+      b6e6 prouve en 1.6978e-05 s, reste 11 sur 14
+      d5e3 prouve en 1.5175e-05 s, reste 10 sur 14
+      b6b5 prouve en 2.3423e-05 s, reste 9 sur 14
+      d5b4 prouve en 1.3404e-05 s, reste 8 sur 14
+      d5f4 prouve en 1.0129e-05 s, reste 7 sur 14
+      reste : c4d3 c4c5 b6d6 b6f6 d5f6 c3c2 f5f4
+                          conseil b1d1 (4, cout 3)
+                            etage 7 1r4/1P1n1p/p2Np1/P1pkP1/5P/3RK1 b - - 0 1

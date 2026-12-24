@@ -1,0 +1,99 @@
+lemme ../oracle/fermes/connues-21.set : 5791231
+      a6a5 prouve en 0.00894146 s, reste 15 sur 16
+      a6b6 prouve en 0.0100843 s, reste 14 sur 16
+      a6e6 prouve en 0.0241237 s, reste 13 sur 16
+      a6c6 prouve en 0.444332 s, reste 12 sur 16
+      b4a2 prouve en 0.863492 s, reste 11 sur 16
+      b4c2 prouve en 0.026841 s, reste 10 sur 16
+      f5f4 prouve en 1.273e-05 s, reste 9 sur 16
+      b4c6 prouve en 4.66924 s, reste 8 sur 16
+      a6d6 prouve en 13.4213 s, reste 7 sur 16
+      a6f6 prouve en 0.875262 s, reste 6 sur 16
+      c5c4 prouve en 27.4436 s, reste 5 sur 16
+      c3c2 prouve en 38.1856 s, reste 4 sur 16
+      c5d5 prouve en 0.0534059 s, reste 3 sur 16
+      c5d6 prouve en 27.2461 s, reste 2 sur 16
+      b4d5 prouve en 1.90378 s, reste 1 sur 16
+      b4d3 prouve en 2.30914 s, reste 0 sur 16
+22 r5/P1k2p/1n1Np1/2p1P1/4KP/R5 b - - 0 1 PROUVE noeuds 100376488 secondes 140.827 prouvees N 5967133 B 1213399
+    reduit a 1286187
+      a6b6 prouve en 0.00447202 s, reste 15 sur 16
+      a6c6 prouve en 0.0132583 s, reste 14 sur 16
+      a6e6 prouve en 0.0023001 s, reste 13 sur 16
+      c5c4 prouve en 0.096361 s, reste 12 sur 16
+      a6f6 prouve en 0.0718276 s, reste 11 sur 16
+      d5b4 prouve en 7.41502e-06 s, reste 10 sur 16
+      d5e3 prouve en 0.036399 s, reste 9 sur 16
+      a6d6 prouve en 0.242674 s, reste 8 sur 16
+      a6a5 prouve en 0.343878 s, reste 7 sur 16
+      c3c2 prouve en 0.150221 s, reste 6 sur 16
+      d5f6 prouve en 0.283364 s, reste 5 sur 16
+      c5d6 prouve en 1.28157 s, reste 4 sur 16
+      f5f4 prouve en 0.845428 s, reste 3 sur 16
+      c5b4 prouve en 1.36169 s, reste 2 sur 16
+      d5b6 prouve en 1.87894 s, reste 1 sur 16
+      d5f4 prouve en 4.51355 s, reste 0 sur 16
+23 r5/P1kn1p/3Np1/2p1P1/4KP/3R2 b - - 0 1 PROUVE noeuds 9582413 secondes 11.1418 prouvees N 5998169 B 1388000
+    reduit a 1312433
+      c5d6 prouve en 0.00258652 s, reste 15 sur 16
+      a6c6 prouve en 0.00754593 s, reste 14 sur 16
+      a6b6 prouve en 0.0143455 s, reste 13 sur 16
+      a6e6 prouve en 0.0239282 s, reste 12 sur 16
+      a6a5 prouve en 0.160619 s, reste 11 sur 16
+      d5c3 prouve en 0.472378 s, reste 10 sur 16
+      d5e3 prouve en 1.22754 s, reste 9 sur 16
+      d5b6 prouve en 2.5746 s, reste 8 sur 16
+      c4c3 prouve en 1.0168e-05 s, reste 7 sur 16
+      c5b4 prouve en 3.09546 s, reste 6 sur 16
+      d5f6 prouve en 12.9257 s, reste 5 sur 16
+      a6d6 prouve en 36.48 s, reste 4 sur 16
+      a6f6 prouve en 48.0324 s, reste 3 sur 16
+      d5f4 prouve en 60.0075 s, reste 2 sur 16
+      f5f4 prouve en 0.00499556 s, reste 1 sur 16
+      d5b4 prouve en 0.0421219 s, reste 0 sur 16
+24 r5/P1kn1p/2pNp1/4P1/4KP/2R3 b - - 0 1 PROUVE noeuds 252426351 secondes 318.393 prouvees N 6432801 B 4921522
+    reduit a 1427755
+      f6c6 prouve en 0.000275056 s, reste 14 sur 15
+      c5d6 prouve en 0.000424875 s, reste 13 sur 15
+      f6a6 prouve en 2.6181e-05 s, reste 12 sur 15
+      f6e6 prouve en 0.00130959 s, reste 11 sur 15
+      d5c3 prouve en 0.0201215 s, reste 10 sur 15
+      d5e3 prouve en 0.0811835 s, reste 9 sur 15
+      f6d6 prouve en 0.138426 s, reste 8 sur 15
+      d5b6 prouve en 0.185431 s, reste 7 sur 15
+      c4c3 prouve en 7.20902e-06 s, reste 6 sur 15
+      c5b6 prouve en 1.20813 s, reste 5 sur 15
+      d5b4 prouve en 1.19689 s, reste 4 sur 15
+      f5f4 prouve en 1.02419 s, reste 3 sur 15
+      f6b6 prouve en 1.5 s, reste 2 sur 15
+      d5f4 prouve en 2.64419 s, reste 1 sur 15
+      c5b4 prouve en 0.562971 s, reste 0 sur 15
+25 5r/2kn1p/P1pNp1/4P1/4KP/2R3 b - - 0 1 PROUVE noeuds 4109282 secondes 4.737 prouvees N 6454344 B 5026409
+    reduit a 1451073
+      b5c5 prouve en 1.1688e-05 s, reste 4 sur 5
+      b5b6 prouve en 0.27907 s, reste 3 sur 5
+      b5a5 prouve en 0.94859 s, reste 2 sur 5
+      b5a4 prouve en 2.11689 s, reste 1 sur 5
+      b5a6 prouve en 6.18825 s, reste 0 sur 5
+26 5r/1k1n1p/2pNp1/P3P1/4KP/2R3 b - - 0 1 PROUVE noeuds 5784136 secondes 7.38738 prouvees N 6478086 B 5143488
+    reduit a 1461243
+      c5b5 prouve en 3.1737e-05 s, reste 3 sur 4
+      c5c6 prouve en 0.172858 s, reste 2 sur 4
+      c5b6 prouve en 1.68084 s, reste 1 sur 4
+      c5d6 prouve en 2.21461 s, reste 0 sur 4
+27 5r/2kn1p/2p1p1/PN2P1/4KP/2R3 b - - 0 1 PROUVE noeuds 2820202 secondes 4.23366 prouvees N 6487758 B 5181325
+    reduit a 1056466
+      f6c6 prouve en 0.00170269 s, reste 14 sur 15
+      f6e6 prouve en 0.266909 s, reste 13 sur 15
+      f6d6 prouve en 0.438211 s, reste 12 sur 15
+      d5e3 prouve en 0.519405 s, reste 11 sur 15
+      d5b4 prouve en 0.0131781 s, reste 10 sur 15
+      c5b6 prouve en 1.12773 s, reste 9 sur 15
+      d5c3 prouve en 2.65856 s, reste 8 sur 15
+      a4b3 prouve en 9.22696e-06 s, reste 7 sur 15
+      c5d6 prouve en 5.13867 s, reste 6 sur 15
+      f6a6 prouve en 5.64473 s, reste 5 sur 15
+      f6b6 prouve en 5.65816 s, reste 4 sur 15
+      f5f4 prouve en 0.656721 s, reste 3 sur 15
+      d5f4 prouve en 9.40633 s, reste 2 sur 15
+[0;1;31m./prouveur terminated by signal KILL.[0m

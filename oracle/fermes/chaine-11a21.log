@@ -1,0 +1,33 @@
+lemme ../oracle/fermes/connues-1.set : 889390
+lemme ../oracle/fermes/chaine-02.set : 5121
+lemme ../oracle/fermes/chaine-03.set : 41620
+lemme ../oracle/fermes/chaine-04.set : 22979
+lemme ../oracle/fermes/chaine-05.set : 3117
+lemme ../oracle/fermes/chaine-06.set : 77717
+lemme ../oracle/fermes/chaine-07.set : 50931
+lemme ../oracle/fermes/chaine-08.set : 26181
+lemme ../oracle/fermes/chaine-09.set : 16327
+lemme ../oracle/fermes/chaine-10.set : 8268
+  profondeur 6511 3r2/P5/1nkNp1/R1p1P1/6/4K1 b - - 0 1 PROUVE noeuds 32324517 secondes 31.6091 prouvees N 1331226 B 963463
+    reduit a 392148
+  profondeur 2112 3r2/P1k3/1n1Np1/R1p1P1/6/3K2 b - - 0 1 PROUVE noeuds 28932 secondes 0.295513 prouvees N 1331471 B 964079
+    reduit a 396064
+  profondeur 113 3r2/P5/RnkNp1/2p1P1/6/3K2 b - - 0 1 PROUVE noeuds 3 secondes 0.256834 prouvees N 1331472 B 964081
+    reduit a 394058
+  profondeur 5314 r5/P1k3/Rn1Np1/2p1P1/6/3K2 b - - 0 1 PROUVE noeuds 4847498 secondes 4.89399 prouvees N 1349089 B 1038097
+    reduit a 416527
+  profondeur 3915 r5/P2k2/1n1Np1/2p1P1/6/R2K2 b - - 0 1 PROUVE noeuds 1549554 secondes 1.71575 prouvees N 1355975 B 1071912
+    reduit a 405723
+  profondeur 4716 r5/P5/1nkNp1/2p1P1/4K1/R5 b - - 0 1 PROUVE noeuds 5245634 secondes 5.5388 prouvees N 1373536 B 1174390
+    reduit a 421628
+  profondeur 017 3r2/P5/RnkNp1/2p1P1/4K1/6 b - - 0 1 PROUVE noeuds 0 secondes 0.262865 prouvees N 1373536 B 1174390
+    reduit a 408101
+  profondeur 018 r5/P5/RnkNp1/2p1P1/6/3K2 b - - 0 1 PROUVE noeuds 0 secondes 0.262744 prouvees N 1373536 B 1174390
+    reduit a 410270
+  profondeur 019 r5/P2k2/1n1Np1/R1p1P1/6/3K2 b - - 0 1 PROUVE noeuds 0 secondes 0.26554 prouvees N 1373536 B 1174390
+    reduit a 408956
+  profondeur 020 r5/P1k3/1n1Np1/R1p1P1/4K1/6 b - - 0 1 PROUVE noeuds 0 secondes 0.265325 prouvees N 1373536 B 1174390
+    reduit a 406075
+  profondeur 9321 r5/P1k3/1n1Npp/R1p1P1/4KP/6 b - - 0 1 PROUVE noeuds 1414739233 secondes 1632.58 prouvees N 5791237 B 24510675
+    reduit a 1230328
+[0;1;31m./prouveur terminated by signal TERM.[0m

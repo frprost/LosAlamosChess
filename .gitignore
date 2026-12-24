@@ -5,3 +5,5 @@ bin/
 /oracle/**/*.ceded
 /oracle/**/*.out
 __pycache__/
+/prouveur/prouveur
+/oracle/fermes/*.prouve

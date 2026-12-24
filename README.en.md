@@ -21,10 +21,26 @@ from Stockfish, a program that builds oracles, and the current state of the proo
 | Folder | Contents |
 |---|---|
 | `laf/` | engine and closing program (`laf/src/oracle/`), with its history |
+| `prouveur/` | new prover: closes the steps without accepting any evaluation |
+| `oracle/fermes/` | latest closed oracle, proved positions to resume from, logs |
 | `oracle/lemmes/` | closed oracles, without accepted leaves |
 | `oracle/essais/` | oracles that are not closed, and settings |
 | `oracle/journaux/` | logs of all trials |
 | `docs/` | site in French, and in English in `docs/en/` |
 | `parties/`, `data/`, `scripts/` | games, test openings, Python tools |
+
+## Resuming the climb
+
+```
+./remonter.sh 28 connues-27e       # step 28, 6 threads; Ctrl-C to stop
+```
+
+Closed steps are written to `oracle/fermes/chaine-NN.set`. To verify the latest oracle:
+
+```
+cd oracle/fermes && xz -dk chaine-27.set.xz && ../../prouveur/prouveur verifie chaine-27.set
+```
+
+About 2 GB of memory is needed. Stopping during a step loses the work on that step since the last copy (`chaine.prouve`).
 
 GPL v3 licence, like Stockfish. Method: Mhalla and Prost, https://arxiv.org/abs/1307.7118
