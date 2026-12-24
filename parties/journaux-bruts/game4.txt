@@ -1,0 +1,59 @@
+# start 59 5r/2kn1p/2p1p1/PN2P1/4KP/2R3 b - - 8 30
+# repetition after ply 59 | 5r/2kn1p/2p1p1/PN2P1/4KP/2R3 b - - 8 30
+# deviation ply 59 c5b6 cp 782 depth 54 nodes 366824958 NOT EQUAL | 5r/2kn1p/2p1p1/PN2P1/4KP/2R3 b - - 8 30
+# deviation ply 58 a3a4 cp 0 depth 79 nodes 375886018 EQUAL | 5r/2kn1p/2pNp1/P3P1/4KP/2R3 w - - 7 30
+59 a3a4 cp 0 depth 79 nodes 375886018 | 5r/2kn1p/P1pNp1/4P1/4KP/2R3 b - - 0 30
+60 f6a6 cp 0 depth 70 nodes 43389182 | r5/2kn1p/P1pNp1/4P1/4KP/2R3 w - - 1 31
+61 a4a5 cp 0 depth 66 nodes 50776023 | r5/P1kn1p/2pNp1/4P1/4KP/2R3 b - - 0 31
+62 c4c3 cp 0 depth 70 nodes 47526921 | r5/P1kn1p/3Np1/2p1P1/4KP/2R3 w - - 0 32
+63 c1d1 cp 0 depth 67 nodes 45754327 | r5/P1kn1p/3Np1/2p1P1/4KP/3R2 b - - 1 32
+64 d5b4 cp 0 depth 69 nodes 44937916 | r5/P1k2p/1n1Np1/2p1P1/4KP/3R2 w - - 2 33
+65 d1a1 cp 0 depth 64 nodes 35190538 | r5/P1k2p/1n1Np1/2p1P1/4KP/R5 b - - 3 33
+66 f5f4 cp 0 depth 70 nodes 37602557 | r5/P1k3/1n1Npp/2p1P1/4KP/R5 w - - 0 34
+67 a1a3 cp 0 depth 65 nodes 35255322 | r5/P1k3/1n1Npp/R1p1P1/4KP/6 b - - 1 34
+68 f4e3 cp 0 depth 69 nodes 40711668 | r5/P1k3/1n1Np1/R1p1p1/4KP/6 w - - 0 35
+69 f2e3 cp 0 depth 75 nodes 42949718 | r5/P1k3/1n1Np1/R1p1P1/4K1/6 b - - 0 35
+70 c5d5 cp 0 depth 68 nodes 40578613 | r5/P2k2/1n1Np1/R1p1P1/4K1/6 w - - 1 36
+71 e2d1 cp 0 depth 70 nodes 43253261 | r5/P2k2/1n1Np1/R1p1P1/6/3K2 b - - 2 36
+72 d5c4 cp 0 depth 76 nodes 53423737 | r5/P5/1nkNp1/R1p1P1/6/3K2 w - - 3 37
+73 a3a4 cp 0 depth 75 nodes 47491901 | r5/P5/RnkNp1/2p1P1/6/3K2 b - - 4 37
+74 a6d6 cp 0 depth 69 nodes 47040633 | 3r2/P5/RnkNp1/2p1P1/6/3K2 w - - 5 38
+75 d1e2 cp 0 depth 72 nodes 49880330 | 3r2/P5/RnkNp1/2p1P1/4K1/6 b - - 6 38
+76 d6a6 cp 0 depth 82 nodes 46408065 | r5/P5/RnkNp1/2p1P1/4K1/6 w - - 7 39
+77 a4a1 cp 0 depth 66 nodes 46137518 | r5/P5/1nkNp1/2p1P1/4K1/R5 b - - 8 39
+78 c4d5 cp 0 depth 73 nodes 41639734 | r5/P2k2/1n1Np1/2p1P1/4K1/R5 w - - 9 40
+79 e2d1 cp 0 depth 69 nodes 49668141 | r5/P2k2/1n1Np1/2p1P1/6/R2K2 b - - 10 40
+80 d5c5 cp 0 depth 64 nodes 45921019 | r5/P1k3/1n1Np1/2p1P1/6/R2K2 w - - 11 41
+81 a1a4 cp 0 depth 73 nodes 45370097 | r5/P1k3/Rn1Np1/2p1P1/6/3K2 b - - 12 41
+82 a6d6 cp 0 depth 72 nodes 45292732 | 3r2/P1k3/Rn1Np1/2p1P1/6/3K2 w - - 13 42
+83 a4a3 cp 0 depth 69 nodes 40376753 | 3r2/P1k3/1n1Np1/R1p1P1/6/3K2 b - - 14 42
+84 c5c4 cp 0 depth 64 nodes 40598935 | 3r2/P5/1nkNp1/R1p1P1/6/3K2 w - - 15 43
+85 a3a4 cp 0 depth 64 nodes 43832324 | 3r2/P5/RnkNp1/2p1P1/6/3K2 b - - 16 43
+86 c4c5 cp 0 depth 70 nodes 42958988 | 3r2/P1k3/Rn1Np1/2p1P1/6/3K2 w - - 17 44
+87 a4a3 cp 0 depth 72 nodes 45285400 | 3r2/P1k3/1n1Np1/R1p1P1/6/3K2 b - - 18 44
+88 c5c4 cp 0 depth 67 nodes 43773576 | 3r2/P5/1nkNp1/R1p1P1/6/3K2 w - - 19 45
+89 d1e1 cp 0 depth 65 nodes 41527722 | 3r2/P5/1nkNp1/R1p1P1/6/4K1 b - - 20 45
+90 c4d3 cp 0 depth 67 nodes 41207063 | 3r2/P5/1n1Np1/R1pkP1/6/4K1 w - - 21 46
+91 a3a4 cp 0 depth 65 nodes 36782340 | 3r2/P5/Rn1Np1/2pkP1/6/4K1 b - - 22 46
+92 b4a6 cp 0 depth 65 nodes 38117117 | n2r2/P5/R2Np1/2pkP1/6/4K1 w - - 23 47
+93 a4a3 cp 0 depth 65 nodes 38794100 | n2r2/P5/3Np1/R1pkP1/6/4K1 b - - 24 47
+94 a6b4 cp 0 depth 65 nodes 38302900 | 3r2/P5/1n1Np1/R1pkP1/6/4K1 w - - 25 48
+95 a3a4 cp 0 depth 69 nodes 41655894 | 3r2/P5/Rn1Np1/2pkP1/6/4K1 b - - 26 48
+96 b4a6 cp 0 depth 65 nodes 38844012 | n2r2/P5/R2Np1/2pkP1/6/4K1 w - - 27 49
+97 d4e2 cp 0 depth 63 nodes 37672087 | n2r2/P5/R3p1/2pkP1/4N1/4K1 b - - 28 49
+98 c3c2 cp 0 depth 65 nodes 38453537 | n2r2/P5/R3p1/3kP1/2p1N1/4K1 w - - 0 50
+99 e1f2 cp 0 depth 64 nodes 38762104 | n2r2/P5/R3p1/3kP1/2p1NK/6 b - - 1 50
+100 d6f6 cp 0 depth 60 nodes 39035494 | n4r/P5/R3p1/3kP1/2p1NK/6 w - - 2 51
+101 f2e1 cp 0 depth 63 nodes 38684101 | n4r/P5/R3p1/3kP1/2p1N1/4K1 b - - 3 51
+102 f6f5 cp 0 depth 58 nodes 37825168 | n5/P4r/R3p1/3kP1/2p1N1/4K1 w - - 4 52
+103 a4a3 cp 0 depth 60 nodes 38066778 | n5/P4r/4p1/R2kP1/2p1N1/4K1 b - - 5 52
+104 d3c4 cp 0 depth 60 nodes 38670373 | n5/P4r/2k1p1/R3P1/2p1N1/4K1 w - - 6 53
+105 e1d2 cp 0 depth 64 nodes 38878762 | n5/P4r/2k1p1/R3P1/2pKN1/6 b - - 7 53
+106 c4b4 cp 0 depth 70 nodes 40371686 | n5/P4r/1k2p1/R3P1/2pKN1/6 w - - 8 54
+107 a3a2 cp 0 depth 70 nodes 43437960 | n5/P4r/1k2p1/4P1/R1pKN1/6 b - - 9 54
+108 f5a5 cp 0 depth 69 nodes 39581178 | n5/r5/1k2p1/4P1/R1pKN1/6 w - - 0 55
+109 a2b2 cp 0 depth 62 nodes 39791172 | n5/r5/1k2p1/4P1/1RpKN1/6 b - - 1 55
+110 b4a3 cp 0 depth 69 nodes 39727352 | n5/r5/4p1/k3P1/1RpKN1/6 w - - 2 56
+111 b2c2 cp 0 depth 67 nodes 42537637 | n5/r5/4p1/k3P1/2RKN1/6 b - - 0 56
+RESULT STOP blocked | n5/r5/4p1/k3P1/2RKN1/6 b - - 0 56
+MOVES c2c3 d5d4 d2d3 c5c4 c3d4 e6d4 e2e3 d4e6 b1d2 c4d3 e1d3 b6d5 a2a3 e5e4 d3e1 c6c1 a1c1 a6c6 c1c6 d6c6 d1e2 c6b6 e1c2 e6c5 c2d4 c5d3 f1b1 d3e5 b1d1 e5d3 d1b1 d3e5 b1c1 a5a4 c1b1 e5c6 d4c2 c6e5 c2d4 e5c6 d4c2 c6e5 c2d4 e5c4 d2c4 b5c4 b1c1 b6c5 b2b3 a4b3 d4b3 c5b5 b3d4 b5c5 d4b3 c5b5 b3d4 b5c5 a3a4 f6a6 a4a5 c4c3 c1d1 d5b4 d1a1 f5f4 a1a3 f4e3 f2e3 c5d5 e2d1 d5c4 a3a4 a6d6 d1e2 d6a6 a4a1 c4d5 e2d1 d5c5 a1a4 a6d6 a4a3 c5c4 a3a4 c4c5 a4a3 c5c4 d1e1 c4d3 a3a4 b4a6 a4a3 a6b4 a3a4 b4a6 d4e2 c3c2 e1f2 d6f6 f2e1 f6f5 a4a3 d3c4 e1d2 c4b4 a3a2 f5a5 a2b2 b4a3 b2c2

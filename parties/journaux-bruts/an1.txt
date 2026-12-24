@@ -1,0 +1,868 @@
+info string Available processors: 0-3
+info string Using 2 threads
+info string NNUE evaluation using nn-1a298aa575a0.nnue (109MiB, (86896, 1024, 32, 32, 1))
+info string Network replica 1: Shared memory.
+info depth 1 seldepth 2 multipv 1 score cp 8 nodes 10 nps 10000 hashfull 0 time 1 pv d2d3
+info depth 2 seldepth 3 multipv 1 score cp 23 nodes 27 nps 27000 hashfull 0 time 1 pv d2d3
+info depth 3 seldepth 5 multipv 1 score cp 12 nodes 433 nps 433000 hashfull 0 time 1 pv d2d3 d5d4 b1d2 b6d5
+info depth 4 seldepth 6 multipv 1 score cp 13 nodes 553 nps 553000 hashfull 0 time 1 pv d2d3 d5d4 c2c3
+info depth 5 seldepth 7 multipv 1 score cp 18 nodes 807 nps 807000 hashfull 0 time 1 pv d2d3 c5c4
+info depth 6 seldepth 12 multipv 1 score cp 2 nodes 3050 nps 762500 hashfull 0 time 4 pv d2d3 d5d4
+info depth 7 seldepth 9 multipv 1 score cp 13 nodes 5779 nps 963166 hashfull 0 time 6 pv d2d3 c5c4
+info depth 8 seldepth 12 multipv 1 score cp 15 nodes 7624 nps 1089142 hashfull 0 time 7 pv d2d3 d5d4 b1d2 c5c4 c2c3 d4c3 b2c3
+info depth 9 seldepth 11 multipv 1 score cp 14 nodes 7997 nps 999625 hashfull 0 time 8 pv d2d3 d5d4 b1d2 c5c4 c2c3 d4c3 b2c3 b6d5 d3c4 b5c4
+info depth 10 seldepth 14 multipv 1 score cp 26 nodes 20641 nps 1086368 hashfull 0 time 19 pv d2d3 d5d4 c2c3 d4c3 b2c3 b5b4 a2a3
+info depth 11 seldepth 17 multipv 1 score cp 21 nodes 22809 nps 1086142 hashfull 0 time 21 pv d2d3 d5d4 c2c3 d4c3 b2c3 c5c4 b1a3 c4d3 e1d3 b6c4
+info depth 12 seldepth 20 multipv 1 score cp 18 nodes 50773 nps 1057770 hashfull 0 time 48 pv c2c3 c5c4 b1a3 b5b4 a3c2 c6b5 e1f3 f5f4 a1b1 b4b3
+info depth 13 seldepth 20 multipv 1 score cp 17 nodes 80032 nps 1053052 hashfull 0 time 76 pv c2c3 c5c4 b1a3 b5b4 a3c2 e6f4 c3b4 c6b5 c2a3 b5b4 a1b1 b6a4
+info depth 14 seldepth 24 multipv 1 score cp 17 nodes 86170 nps 1063827 hashfull 0 time 81 pv c2c3 c5c4 b2b3 b5b4 d2d3 c4d3 e1d3 e5e4 d3f4 b4c3 f4e6 d6e6 c1c3 c6c3 b1c3 e6e5
+info depth 15 seldepth 21 multipv 1 score cp 15 nodes 140376 nps 1039822 hashfull 0 time 135 pv c2c3 c5c4 b2b3 b5b4 e1c2 c6b5 b3c4 d5c4 c3b4 a5b4 c1b2 b6d5 b1c3 d5c3 d2c3
+info depth 16 seldepth 23 multipv 1 score cp 22 nodes 177860 nps 1097901 hashfull 0 time 162 pv c2c3 c5c4 b2b3 b5b4 e1c2 c6b5 b3c4 d5c4 c3b4 a5b4 c1b2 b6d5 b1c3 d5c3 d2c3
+info depth 17 seldepth 27 multipv 1 score cp 14 nodes 386221 nps 1170366 hashfull 0 time 330 pv c2c3 c5c4 b1a3 b5b4 a3c2 b4c3 b2c3 b6a4 c1a3 a4c5 a1b1 a6b6 b1b2 b6b2 a3b2 c6a6 e1f3
+info depth 18 seldepth 38 multipv 1 score cp 9 nodes 467182 nps 1191790 hashfull 0 time 392 pv c2c3 b5b4 d2d3 c5c4 d3c4 d5c4 b1d2 b6a4 c3b4 e6d4 e2e3 c4c3 a1b1 c3b2 c1c6 d4c6 b4b5 a4c3 d1c2 c3b5 b1b2
+info depth 19 seldepth 35 multipv 1 score cp 10 nodes 733151 nps 1115907 hashfull 2 time 657 pv c2c3 c5c4 b2b3 b5b4 d2d3 c4d3 e2d3 c6c5 c3c4 d5c4 d3c4 d6c6 c1b2 c5d6 b1d2 e6c5
+info depth 20 seldepth 34 multipv 1 score cp 6 nodes 974363 nps 1066042 hashfull 3 time 914 pv c2c3 c5c4 b2b3 b5b4 d2d3 c4d3 e2d3 b4c3 c1c3 d5d4 c3c6 d6c6 b1a3 b6d5 a1c1 e6c5 e1f3 d5b4 f3e5 c6d5 c1c4 b4a2 e5f3 c5b3 a3b5 a6c6 f1e1 c6c4
+info depth 21 seldepth 37 multipv 1 score cp 5 nodes 1222191 nps 1007577 hashfull 3 time 1213 pv c2c3 c5c4 d2d3 c4d3 e1d3 e5e4 d3e1 d5d4 b1a3 c6d5 c1d2 b6c4 a3c4 b5c4 c3d4 d5d4 d2d4 e6d4 e2e3 d4e6
+info depth 22 seldepth 41 multipv 1 score cp 6 nodes 1289530 nps 1001965 hashfull 3 time 1287 pv c2c3 c5c4 b2b3 b5b4 d2d3 c4d3 e2d3 b4c3 c1c3 d5d4 c3c6 d6c6 b1a3 b6d5 a1c1 e6c5 e1f3 d5b4 f3e5 c6d5 c1c4 b4a2 e5f3 c5b3 a3b5 a2c3 b5c3 d4c3 d1c2 a5a4 c2c3 f6e6 f3d4
+info depth 23 seldepth 47 multipv 1 score cp 3 nodes 1556266 nps 980633 hashfull 4 time 1587 pv c2c3 c5c4 d2d3 c4d3 e1d3 e5e4 d3e1 d5d4 b1a3 c6d5 c1d2 b6c4 a3c4 b5c4 c3d4 d5d4 d2d4 e6d4 e1c2 d4c2 d1c2 d6c5 c2c3
+info depth 24 seldepth 41 multipv 1 score cp 11 nodes 2916402 nps 893231 hashfull 5 time 3265 pv c2c3 c5c4 b1a3 b5b4 a3c2 b4c3 b2c3 c6c5 c1a3 c5a3 c2a3 b6a4 a1b1 a6b6 b1b6 a4b6 e1f3 e6f4 d1c2 f4e2 f1e1 e5e4 e1e2 e4f3 e2e3 b6a4 e3f3 a4c5 a3b5 d6e5 f3e3 e5f4 b5d4
+info depth 25 seldepth 47 multipv 1 score cp 1 nodes 4240227 nps 891365 hashfull 8 time 4757 pv c2c3 c5c4 b1a3 b5b4 a3c2 d5d4 c3d4 e5d4 d2d3 f5f4 d3c4 b6c4 b2b3 c4e5 c1d2 c6c3 f2f3 a6b6 d1c1 d6d5 a1b1 b6d6 e1d3 c3d2 c1d2 e5d3 e2d3 e6c5 f1e1
+info depth 26 seldepth 40 multipv 1 score cp 1 nodes 5119394 nps 907050 hashfull 9 time 5644 pv c2c3 c5c4 d2d3 c4d3 e1d3 e5e4 d3e1 d5d4 b1a3 b6c4 e1c2 c4a3 c2a3 b5b4 c3b4 c6c1 d1c1 a5b4 a3c2 d6c5 c1b1 e6f4 e2e3 d4e3 f2e3 f4d3 a2a3 b4a3 c2a3
+info depth 27 seldepth 48 multipv 1 score cp 3 nodes 5461637 nps 913011 hashfull 10 time 5982 pv c2c3 c5c4 b2b3 b5b4 d2d3 c4d3 e1d3 e5e4 d3e1 a5a4 e1c2 b4c3 c2b4 c3c2 c1c2 c6c2 b4c2 a4b3 a2b3 a6a1 c2a1 d5d4 a1c2 b6d5 b1a3 d4d3 e2d3 e4d3 c2e3 f5f4 e3d5
+info depth 28 seldepth 53 multipv 1 score cp 9 nodes 7012630 nps 906024 hashfull 12 time 7740 pv d2d3 c5c4 c2c3 c4d3 e1d3 e5e4 d3e1 d5d4 e1c2 d4d3 e2d3 e4d3 c2d4 e6d4 c1f4 d6e6 f4d4 c6f3 d1c1 f3e2 d4e3 e2e3 f2e3 b6c4 f1f3 e6d5 b2b3 c4d6 e3e4 d6e4 f3d3 d5c5 c1c2 a6d6 d3e3
+info depth 29 seldepth 49 multipv 1 score cp 11 nodes 7874864 nps 918458 hashfull 14 time 8574 pv d2d3 c5c4 c2c3 c4d3 e1d3 e5e4 d3e1 d5d4 e1c2 d4c3 b1c3 b5b4 c1d2 b6d5 c3d5 c6d5 c2e3 d5d2 d1d2 f5f4 e3c4 d6d5 a1c1 e6d4 f1d1 f6c6 b2b3 a5a4 d2e1 a4b3 a2b3 a6a2 e2e3 f4e3 c4e3 d5e6 c1c6 d4c6 e3c4 c6e5 d1d6 e6f5 c4e3 f5f4 e3d5 f4f3 d5b4 a2f2
+info depth 30 seldepth 52 multipv 1 score cp 9 nodes 9018447 nps 931272 hashfull 15 time 9684 pv d2d3 c5c4 c2c3 c4d3 e1d3 e5e4 d3e1 d5d4 e1c2 d4c3 b1c3 b5b4 c1d2 b6d5 c3d5 c6d5 c2e3 d5d2 d1d2 d6c5 a1c1 c5b5 e3c4 a5a4 f1d1 a6c6 c4e5 c6c5 c1c5 e6c5
+info depth 31 seldepth 51 multipv 1 score cp 10 nodes 9836273 nps 933675 hashfull 17 time 10535 pv d2d3 c5c4 c2c3 c4d3 e1d3 e5e4 d3e1 d5d4 e1c2 d4c3 b1c3 b5b4 c1d2 b6d5 c3d5 c6d5 c2e3 d5d2 d1d2 d6c5 a1c1 c5b5 e3c4 a5a4 f1d1 a6c6 c4e5 c6d6 d2e1 e6c5 f2f3 e4f3 e5f3 d6d1 c1d1 a4a3 b2a3 b4a3 f3d4 b5c4
+info depth 32 seldepth 62 multipv 1 score cp 19 nodes 18317243 nps 1019323 hashfull 33 time 17970 pv c2c3 c5c4 f2f3 b5b4 f3f4 e5e4 e1c2 c6c5 b2b3 d5d4 c1b2 b4c3 d2c3 d4d3 c2a3 c5e3 b2d2 e3e2 d2e2 d3e2 d1e2 b6d5 a3c4 d6c5 e2d2 e6f4 f1d1 f6e6 d2c2 e4e3 d1d3
+info depth 31 currmove d2d3 currmovenumber 2
+info depth 31 currmove b1a3 currmovenumber 3
+info depth 31 currmove b2b3 currmovenumber 4
+info depth 31 currmove e1f3 currmovenumber 5
+info depth 31 currmove b1c3 currmovenumber 6
+info depth 31 currmove e1d3 currmovenumber 7
+info depth 31 currmove f2f3 currmovenumber 8
+info depth 31 currmove a2a3 currmovenumber 9
+info depth 31 currmove e2e3 currmovenumber 10
+info depth 33 seldepth 77 multipv 1 score cp 13 upperbound nodes 20512011 nps 1040848 hashfull 36 time 19707 pv c2c3 c5c4
+info depth 33 currmove c2c3 currmovenumber 1
+info depth 33 seldepth 77 multipv 1 score cp 13 lowerbound nodes 21218469 nps 1047929 hashfull 38 time 20248 pv c2c3
+info depth 32 currmove c2c3 currmovenumber 1
+info depth 32 currmove d2d3 currmovenumber 2
+info depth 32 currmove b2b3 currmovenumber 3
+info depth 32 currmove b1a3 currmovenumber 4
+info depth 32 currmove a2a3 currmovenumber 5
+info depth 32 currmove b1c3 currmovenumber 6
+info depth 32 currmove e1d3 currmovenumber 7
+info depth 32 currmove e1f3 currmovenumber 8
+info depth 32 currmove f2f3 currmovenumber 9
+info depth 32 currmove e2e3 currmovenumber 10
+info depth 33 seldepth 77 multipv 1 score cp 14 nodes 21930200 nps 1054894 hashfull 39 time 20789 pv c2c3 c5c4 f2f3 b5b4 f3f4 e5f4 e1f3 c6c5 b2b3 d5d4 c3d4 e6d4 c1b2 d6d5 b3c4 b6c4 b2d4 c5d4 f3d4 d5d4 f1f4 d4c5 a2a3 a6d6 a3b4 a5b4 d2d3 d6d4 f4f3 c5b6 b1d2 c4d2 d1d2 f5f4 f3f1 b6b5 f1b1 f6e6 b1b2 e6e5
+info depth 34 currmove c2c3 currmovenumber 1
+info depth 34 currmove d2d3 currmovenumber 2
+info depth 34 currmove b2b3 currmovenumber 3
+info depth 34 currmove b1a3 currmovenumber 4
+info depth 34 currmove f2f3 currmovenumber 5
+info depth 34 currmove e2e3 currmovenumber 6
+info depth 34 currmove e1f3 currmovenumber 7
+info depth 34 currmove b1c3 currmovenumber 8
+info depth 34 currmove a2a3 currmovenumber 9
+info depth 34 currmove e1d3 currmovenumber 10
+info depth 34 seldepth 42 multipv 1 score cp 11 upperbound nodes 22301684 nps 1058255 hashfull 41 time 21074 pv c2c3 c5c4
+info depth 34 currmove c2c3 currmovenumber 1
+info depth 34 seldepth 49 multipv 1 score cp 11 lowerbound nodes 22604380 nps 1060541 hashfull 41 time 21314 pv c2c3
+info depth 33 currmove c2c3 currmovenumber 1
+info depth 34 seldepth 50 multipv 1 score cp 13 lowerbound nodes 22947884 nps 1062992 hashfull 41 time 21588 pv c2c3
+info depth 32 currmove c2c3 currmovenumber 1
+info depth 32 currmove d2d3 currmovenumber 2
+info depth 32 currmove b1a3 currmovenumber 3
+info depth 32 currmove b2b3 currmovenumber 4
+info depth 32 currmove b1c3 currmovenumber 5
+info depth 32 currmove a2a3 currmovenumber 6
+info depth 32 currmove e2e3 currmovenumber 7
+info depth 32 currmove e1d3 currmovenumber 8
+info depth 32 currmove e1f3 currmovenumber 9
+info depth 32 currmove f2f3 currmovenumber 10
+info depth 34 seldepth 51 multipv 1 score cp 11 upperbound nodes 23267577 nps 1064828 hashfull 42 time 21851 pv c2c3 c5c4
+info depth 34 currmove c2c3 currmovenumber 1
+info depth 34 currmove d2d3 currmovenumber 2
+info depth 34 currmove b1a3 currmovenumber 3
+info depth 34 currmove b2b3 currmovenumber 4
+info depth 34 currmove b1c3 currmovenumber 5
+info depth 34 currmove a2a3 currmovenumber 6
+info depth 34 currmove e2e3 currmovenumber 7
+info depth 34 currmove e1f3 currmovenumber 8
+info depth 34 currmove e1d3 currmovenumber 9
+info depth 34 currmove f2f3 currmovenumber 10
+info depth 34 seldepth 51 multipv 1 score cp 7 upperbound nodes 23693292 nps 1065297 hashfull 42 time 22241 pv c2c3 c5c4
+info depth 34 currmove c2c3 currmovenumber 1
+info depth 34 seldepth 52 multipv 1 score cp 7 lowerbound nodes 24077921 nps 1064170 hashfull 43 time 22626 pv c2c3
+info depth 33 currmove c2c3 currmovenumber 1
+info depth 34 seldepth 52 multipv 1 score cp 13 lowerbound nodes 24278653 nps 1064479 hashfull 43 time 22808 pv c2c3
+info depth 32 currmove c2c3 currmovenumber 1
+info depth 32 currmove d2d3 currmovenumber 2
+info depth 32 currmove b2b3 currmovenumber 3
+info depth 32 currmove b1a3 currmovenumber 4
+info depth 32 currmove f2f3 currmovenumber 5
+info depth 32 currmove e2e3 currmovenumber 6
+info depth 32 currmove a2a3 currmovenumber 7
+info depth 32 currmove b1c3 currmovenumber 8
+info depth 32 currmove e1f3 currmovenumber 9
+info depth 32 currmove e1d3 currmovenumber 10
+info depth 34 seldepth 54 multipv 1 score cp 9 nodes 24631828 nps 1066036 hashfull 43 time 23106 pv c2c3 c5c4 f2f3 b5b4 f3f4 e5f4 e1f3 c6c5 b2b3 d5d4 c3d4 e6d4 c1b2 d6d5 a2a3 c4b3 b2d4 c5d4 f3d4 d5d4 a3b4 b6d5 b4b5 a6b6 a1a5 d4c5 f1f3 b6b5 a5b5 c5b5 f3b3 b5c4 b3a3 f6c6 d1c2
+info depth 35 currmove c2c3 currmovenumber 1
+info depth 35 currmove d2d3 currmovenumber 2
+info depth 35 currmove b2b3 currmovenumber 3
+info depth 35 currmove b1a3 currmovenumber 4
+info depth 35 currmove e2e3 currmovenumber 5
+info depth 35 currmove b1c3 currmovenumber 6
+info depth 35 currmove a2a3 currmovenumber 7
+info depth 35 currmove e1f3 currmovenumber 8
+info depth 35 currmove e1d3 currmovenumber 9
+info depth 35 currmove f2f3 currmovenumber 10
+info depth 35 seldepth 53 multipv 1 score cp 8 nodes 25226265 nps 1068818 hashfull 45 time 23602 pv c2c3 c5c4 f2f3 b5b4 f3f4 e5f4 e1f3 c6c5 b2b3 d5d4 c3d4 e6d4 c1b2 d6d5 a2a3 c4b3 b2d4 c5d4 f3d4 d5d4 a3b4 b6d5 b4b5 a6b6 a1a5 d4c5 f1f3 b6b5 a5b5 c5b5 f3b3 b5c4 b3a3 f6e6
+info depth 36 currmove c2c3 currmovenumber 1
+info depth 36 seldepth 59 multipv 1 score cp 11 lowerbound nodes 25934946 nps 1074845 hashfull 46 time 24129 pv c2c3
+info depth 35 currmove c2c3 currmovenumber 1
+info depth 35 currmove d2d3 currmovenumber 2
+info depth 35 currmove b2b3 currmovenumber 3
+info depth 35 currmove b1a3 currmovenumber 4
+info depth 35 currmove e2e3 currmovenumber 5
+info depth 35 currmove b1c3 currmovenumber 6
+info depth 35 currmove e1d3 currmovenumber 7
+info depth 35 currmove f2f3 currmovenumber 8
+info depth 35 currmove e1f3 currmovenumber 9
+info depth 35 currmove a2a3 currmovenumber 10
+info depth 36 seldepth 64 multipv 1 score cp 12 nodes 26482691 nps 1079868 hashfull 47 time 24524 pv c2c3 c5c4 f2f3 b5b4 f3f4 e5f4 e1f3 c6c5 b2b3 d5d4 c3d4 e6d4 c1b2 d6d5 a2a3 c4b3 b2d4 c5d4 f3d4 d5d4 a3b4 b6d5 b4b5 a6b6 a1a5 d4c5 f1f3 b6b5 a5b5 c5b5 f3b3 b5c4 b3a3 f6d6 b1c3 d5b4 d2d3 b4d3 e2d3 d6d3 d1c2 d3e3 a3a4
+info depth 37 currmove c2c3 currmovenumber 1
+info depth 37 seldepth 41 multipv 1 score cp 12 lowerbound nodes 26878278 nps 1083321 hashfull 49 time 24811 pv c2c3
+info depth 36 currmove c2c3 currmovenumber 1
+info depth 37 seldepth 64 multipv 1 score cp 14 lowerbound nodes 27536017 nps 1084394 hashfull 50 time 25393 pv c2c3
+info depth 35 currmove c2c3 currmovenumber 1
+info depth 37 seldepth 64 multipv 1 score cp 16 lowerbound nodes 27770072 nps 1086253 hashfull 50 time 25565 pv c2c3
+info depth 34 currmove c2c3 currmovenumber 1
+info depth 34 currmove d2d3 currmovenumber 2
+info depth 34 currmove b2b3 currmovenumber 3
+info depth 34 currmove b1a3 currmovenumber 4
+info depth 34 currmove a2a3 currmovenumber 5
+info depth 34 currmove f2f3 currmovenumber 6
+info depth 34 currmove b1c3 currmovenumber 7
+info depth 34 currmove e2e3 currmovenumber 8
+info depth 34 currmove e1f3 currmovenumber 9
+info depth 34 currmove e1d3 currmovenumber 10
+info depth 37 seldepth 64 multipv 1 score cp 13 upperbound nodes 28170787 nps 1089273 hashfull 52 time 25862 pv c2c3 c5c4
+info depth 37 currmove c2c3 currmovenumber 1
+info depth 37 currmove d2d3 currmovenumber 2
+info depth 37 currmove b1a3 currmovenumber 3
+info depth 37 currmove b2b3 currmovenumber 4
+info depth 37 currmove e2e3 currmovenumber 5
+info depth 37 currmove b1c3 currmovenumber 6
+info depth 37 currmove e1f3 currmovenumber 7
+info depth 37 currmove f2f3 currmovenumber 8
+info depth 37 currmove e1d3 currmovenumber 9
+info depth 37 currmove a2a3 currmovenumber 10
+info depth 37 seldepth 65 multipv 1 score cp 11 nodes 28713051 nps 1089265 hashfull 52 time 26360 pv c2c3 c5c4 f2f3 b5b4 f3f4 e5f4 e1f3 c6c5 b2b3 d5d4 c3d4 e6d4 c1b2 d6d5 a2a3 c4b3 b2d4 c5d4 f3d4 d5d4 a3b4 b6d5 b4b5 a6b6 a1a5 d4c5 f1f3 b6b5 a5b5 c5b5 f3b3 b5c4 b3a3 c4b4 a3f3 b4c4 b1c3 d5c3 f3c3 c4d5 c3a3 f6c6 d1e1 c6c5 a3a4 c5c1 e1f2 c1d1 d2d3
+info depth 38 currmove c2c3 currmovenumber 1
+info depth 38 currmove d2d3 currmovenumber 2
+info depth 38 currmove b2b3 currmovenumber 3
+info depth 38 currmove b1c3 currmovenumber 4
+info depth 38 currmove e1f3 currmovenumber 5
+info depth 38 currmove b1a3 currmovenumber 6
+info depth 38 currmove f2f3 currmovenumber 7
+info depth 38 currmove a2a3 currmovenumber 8
+info depth 38 currmove e2e3 currmovenumber 9
+info depth 38 currmove e1d3 currmovenumber 10
+info depth 38 seldepth 65 multipv 1 score cp 11 upperbound nodes 30399000 nps 1088048 hashfull 56 time 27939 pv c2c3 c5c4
+info depth 38 currmove c2c3 currmovenumber 1
+info depth 38 seldepth 65 multipv 1 score cp 11 lowerbound nodes 32157488 nps 1087503 hashfull 60 time 29570 pv c2c3
+info depth 37 currmove c2c3 currmovenumber 1
+info depth 38 seldepth 65 multipv 1 score cp 13 lowerbound nodes 32328807 nps 1088109 hashfull 60 time 29711 pv c2c3
+info depth 36 currmove c2c3 currmovenumber 1
+info depth 38 seldepth 65 multipv 1 score cp 15 lowerbound nodes 33364993 nps 1086418 hashfull 62 time 30711 pv c2c3
+info depth 35 currmove c2c3 currmovenumber 1
+info depth 38 seldepth 65 multipv 1 score cp 19 lowerbound nodes 33841125 nps 1085904 hashfull 62 time 31164 pv c2c3
+info depth 34 currmove c2c3 currmovenumber 1
+info depth 38 seldepth 65 multipv 1 score cp 23 lowerbound nodes 34642599 nps 1082750 hashfull 64 time 31995 pv c2c3
+info depth 33 currmove c2c3 currmovenumber 1
+info depth 33 currmove d2d3 currmovenumber 2
+info depth 33 currmove b2b3 currmovenumber 3
+info depth 33 currmove f2f3 currmovenumber 4
+info depth 33 currmove b1a3 currmovenumber 5
+info depth 33 currmove e1d3 currmovenumber 6
+info depth 33 currmove e1f3 currmovenumber 7
+info depth 33 currmove b1c3 currmovenumber 8
+info depth 33 currmove e2e3 currmovenumber 9
+info depth 33 currmove a2a3 currmovenumber 10
+info depth 38 seldepth 65 multipv 1 score cp 19 nodes 34879091 nps 1084582 hashfull 64 time 32159 pv c2c3 c5c4 f2f3 b5b4 f3f4 e5f4 e1f3 c6c5 b2b3 d5d4 c3d4 e6d4 c1b2 d6d5 a2a3 c4b3 b2d4 c5d4 f3d4 d5d4 a3b4 b6d5 b4b5 a6b6 a1a5 d4c5 f1f3 b6b5 a5b5 c5b5 f3b3 b5c4 b3a3 c4b4 a3f3 b4c4 b1c3 d5c3 f3c3 c4d5 c3a3 f6c6 d2d3 c6b6 a3a4 d5e5 d1c1 b6c6 c1b2
+info depth 39 currmove c2c3 currmovenumber 1
+info depth 39 seldepth 67 multipv 1 score cp 20 lowerbound nodes 36195739 nps 1080856 hashfull 65 time 33488 pv c2c3
+info depth 38 currmove c2c3 currmovenumber 1
+info depth 39 seldepth 67 multipv 1 score cp 21 lowerbound nodes 39749008 nps 1060397 hashfull 72 time 37485 pv c2c3
+info depth 37 currmove c2c3 currmovenumber 1
+info depth 39 seldepth 67 multipv 1 score cp 23 lowerbound nodes 40030033 nps 1060229 hashfull 73 time 37756 pv c2c3
+info depth 36 currmove c2c3 currmovenumber 1
+info depth 36 currmove d2d3 currmovenumber 2
+info depth 36 currmove b2b3 currmovenumber 3
+info depth 36 currmove b1c3 currmovenumber 4
+info depth 36 currmove b1a3 currmovenumber 5
+info depth 36 currmove e1d3 currmovenumber 6
+info depth 36 currmove a2a3 currmovenumber 7
+info depth 36 currmove e2e3 currmovenumber 8
+info depth 36 currmove e1f3 currmovenumber 9
+info depth 36 currmove f2f3 currmovenumber 10
+info depth 39 seldepth 67 multipv 1 score cp 21 upperbound nodes 40346866 nps 1059584 hashfull 73 time 38078 pv c2c3 c5c4
+info depth 39 currmove c2c3 currmovenumber 1
+info depth 39 seldepth 67 multipv 1 score cp 21 lowerbound nodes 40722302 nps 1060393 hashfull 74 time 38403 pv c2c3
+info depth 38 currmove c2c3 currmovenumber 1
+info depth 39 seldepth 67 multipv 1 score cp 25 lowerbound nodes 42049972 nps 1061814 hashfull 76 time 39602 pv c2c3
+info depth 37 currmove c2c3 currmovenumber 1
+info depth 37 currmove d2d3 currmovenumber 2
+info depth 37 currmove b2b3 currmovenumber 3
+info depth 37 currmove b1a3 currmovenumber 4
+info depth 37 currmove e1d3 currmovenumber 5
+info depth 37 currmove f2f3 currmovenumber 6
+info depth 37 currmove b1c3 currmovenumber 7
+info depth 37 currmove e1f3 currmovenumber 8
+info depth 37 currmove a2a3 currmovenumber 9
+info depth 37 currmove e2e3 currmovenumber 10
+info depth 39 seldepth 74 multipv 1 score cp 19 upperbound nodes 42655529 nps 1063728 hashfull 77 time 40100 pv c2c3 c5c4
+info depth 39 currmove c2c3 currmovenumber 1
+info depth 39 seldepth 74 multipv 1 score cp 19 lowerbound nodes 43000601 nps 1065637 hashfull 79 time 40352 pv c2c3
+info depth 38 currmove c2c3 currmovenumber 1
+info depth 38 currmove d2d3 currmovenumber 2
+info depth 38 currmove b1a3 currmovenumber 3
+info depth 38 currmove b2b3 currmovenumber 4
+info depth 38 currmove f2f3 currmovenumber 5
+info depth 38 currmove b1c3 currmovenumber 6
+info depth 38 currmove e1f3 currmovenumber 7
+info depth 38 currmove e1d3 currmovenumber 8
+info depth 38 currmove e2e3 currmovenumber 9
+info depth 38 currmove a2a3 currmovenumber 10
+info depth 39 seldepth 79 multipv 1 score cp 12 upperbound nodes 44005278 nps 1071131 hashfull 79 time 41083 pv c2c3 c5c4
+info depth 39 currmove c2c3 currmovenumber 1
+info depth 39 seldepth 86 multipv 1 score cp 12 lowerbound nodes 44340771 nps 1073522 hashfull 79 time 41304 pv c2c3
+info depth 38 currmove c2c3 currmovenumber 1
+info depth 38 currmove d2d3 currmovenumber 2
+info depth 38 currmove b2b3 currmovenumber 3
+info depth 38 currmove b1c3 currmovenumber 4
+info depth 38 currmove b1a3 currmovenumber 5
+info depth 38 currmove e2e3 currmovenumber 6
+info depth 38 currmove f2f3 currmovenumber 7
+info depth 38 currmove e1f3 currmovenumber 8
+info depth 38 currmove e1d3 currmovenumber 9
+info depth 38 currmove a2a3 currmovenumber 10
+info depth 39 seldepth 86 multipv 1 score cp 23 nodes 51346547 nps 1069251 hashfull 96 time 48021 pv c2c3 c5c4 f2f3 b5b4 f3f4 e5f4 e1f3 c6c5 b2b3 d5d4 c3d4 e6d4 c1b2 d6d5 a2a3 c4b3 b2d4 c5d4 f3d4 d5d4 a3b4 b6d5 b4b5 a6d6 a1a5 d4c5 d1e1 d6b6 f1f3 b6b5 a5b5 c5b5 f3b3 b5c4 b3f3 f6a6 b1c3 d5c3 f3c3 c4d4 c3c1 a6a2 c1d1 f4f3 e2f3 f5f4 d1c1
+info depth 40 currmove c2c3 currmovenumber 1
+info depth 40 seldepth 17 multipv 1 score cp 20 lowerbound nodes 51795941 nps 1066637 hashfull 96 time 48560 pv c2c3
+info depth 39 currmove c2c3 currmovenumber 1
+info depth 40 seldepth 52 multipv 1 score cp 21 lowerbound nodes 55107796 nps 1052177 hashfull 104 time 52375 pv c2c3
+info depth 38 currmove c2c3 currmovenumber 1
+info depth 38 currmove d2d3 currmovenumber 2
+info depth 38 currmove b1a3 currmovenumber 3
+info depth 38 currmove b2b3 currmovenumber 4
+info depth 38 currmove f2f3 currmovenumber 5
+info depth 38 currmove e2e3 currmovenumber 6
+info depth 38 currmove a2a3 currmovenumber 7
+info depth 38 currmove e1f3 currmovenumber 8
+info depth 38 currmove b1c3 currmovenumber 9
+info depth 38 currmove e1d3 currmovenumber 10
+info depth 40 seldepth 52 multipv 1 score cp 19 upperbound nodes 55757864 nps 1052154 hashfull 104 time 52994 pv c2c3 c5c4
+info depth 40 currmove c2c3 currmovenumber 1
+info depth 40 currmove d2d3 currmovenumber 2
+info depth 40 currmove b2b3 currmovenumber 3
+info depth 40 currmove f2f3 currmovenumber 4
+info depth 40 currmove b1a3 currmovenumber 5
+info depth 40 currmove b1c3 currmovenumber 6
+info depth 40 currmove a2a3 currmovenumber 7
+info depth 40 currmove e2e3 currmovenumber 8
+info depth 40 currmove e1f3 currmovenumber 9
+info depth 40 currmove e1d3 currmovenumber 10
+info depth 40 seldepth 61 multipv 1 score cp 17 upperbound nodes 56205485 nps 1054037 hashfull 105 time 53324 pv c2c3 c5c4
+info depth 40 currmove c2c3 currmovenumber 1
+info depth 40 seldepth 61 multipv 1 score cp 17 lowerbound nodes 56584821 nps 1055332 hashfull 105 time 53618 pv c2c3
+info depth 39 currmove c2c3 currmovenumber 1
+info depth 40 seldepth 61 multipv 1 score cp 21 lowerbound nodes 57519278 nps 1057009 hashfull 106 time 54417 pv c2c3
+info depth 38 currmove c2c3 currmovenumber 1
+info depth 38 currmove b2b3 currmovenumber 2
+info depth 38 currmove d2d3 currmovenumber 3
+info depth 38 currmove b1a3 currmovenumber 4
+info depth 38 currmove b1c3 currmovenumber 5
+info depth 38 currmove f2f3 currmovenumber 6
+info depth 38 currmove e1d3 currmovenumber 7
+info depth 38 currmove a2a3 currmovenumber 8
+info depth 38 currmove e1f3 currmovenumber 9
+info depth 38 currmove e2e3 currmovenumber 10
+info depth 40 seldepth 68 multipv 1 score cp 15 upperbound nodes 58668936 nps 1059273 hashfull 108 time 55386 pv c2c3 c5c4
+info depth 40 currmove c2c3 currmovenumber 1
+info depth 40 seldepth 79 multipv 1 score cp 15 lowerbound nodes 59517579 nps 1061695 hashfull 111 time 56059 pv c2c3
+info depth 39 currmove c2c3 currmovenumber 1
+info depth 40 seldepth 79 multipv 1 score cp 25 lowerbound nodes 63819282 nps 1069035 hashfull 121 time 59698 pv c2c3
+info depth 38 currmove c2c3 currmovenumber 1
+info depth 38 currmove d2d3 currmovenumber 2
+info depth 38 currmove b1a3 currmovenumber 3
+info depth 38 currmove b2b3 currmovenumber 4
+info depth 38 currmove e2e3 currmovenumber 5
+info depth 38 currmove e1d3 currmovenumber 6
+info depth 38 currmove b1c3 currmovenumber 7
+info depth 38 currmove f2f3 currmovenumber 8
+info depth 38 currmove e1f3 currmovenumber 9
+info depth 38 currmove a2a3 currmovenumber 10
+info depth 40 seldepth 79 multipv 1 score cp 18 nodes 65488037 nps 1071116 hashfull 126 time 61140 pv c2c3 c5c4 f2f3 b5b4 f3f4 e5f4 e1f3 c6c5 b2b3 d5d4 c3d4 e6d4 c1b2 d6d5 a2a3 c4b3 b2d4 c5d4 f3d4 d5d4 a3b4 b6d5 b4b5 a6b6 a1a5 d4c5 f1f3 b6b5 a5b5 c5b5 f3b3 b5c4 b3a3 c4b4 a3f3 f6c6 b1c3 d5c3 d2c3 b4c5
+info depth 41 currmove c2c3 currmovenumber 1
+info depth 41 seldepth 70 multipv 1 score cp 20 lowerbound nodes 67156884 nps 1073702 hashfull 128 time 62547 pv c2c3
+info depth 40 currmove c2c3 currmovenumber 1
+info depth 41 seldepth 70 multipv 1 score cp 22 lowerbound nodes 67566986 nps 1075051 hashfull 129 time 62850 pv c2c3
+info depth 39 currmove c2c3 currmovenumber 1
+info depth 41 seldepth 70 multipv 1 score cp 24 lowerbound nodes 67814934 nps 1075863 hashfull 129 time 63033 pv c2c3
+info depth 38 currmove c2c3 currmovenumber 1
+info depth 41 seldepth 70 multipv 1 score cp 26 lowerbound nodes 68388089 nps 1078438 hashfull 131 time 63414 pv c2c3
+info depth 37 currmove c2c3 currmovenumber 1
+info depth 37 currmove d2d3 currmovenumber 2
+info depth 37 currmove b2b3 currmovenumber 3
+info depth 37 currmove b1c3 currmovenumber 4
+info depth 37 currmove b1a3 currmovenumber 5
+info depth 37 currmove e1f3 currmovenumber 6
+info depth 37 currmove a2a3 currmovenumber 7
+info depth 37 currmove f2f3 currmovenumber 8
+info depth 37 currmove e1d3 currmovenumber 9
+info depth 37 currmove e2e3 currmovenumber 10
+info depth 41 seldepth 70 multipv 1 score cp 23 upperbound nodes 68696069 nps 1078719 hashfull 131 time 63683 pv c2c3 c5c4
+info depth 41 currmove c2c3 currmovenumber 1
+info depth 41 currmove d2d3 currmovenumber 2
+info depth 41 currmove b2b3 currmovenumber 3
+info depth 41 currmove b1a3 currmovenumber 4
+info depth 41 currmove b1c3 currmovenumber 5
+info depth 41 currmove f2f3 currmovenumber 6
+info depth 41 currmove e1f3 currmovenumber 7
+info depth 41 currmove e1d3 currmovenumber 8
+info depth 41 currmove e2e3 currmovenumber 9
+info depth 41 currmove a2a3 currmovenumber 10
+info depth 41 seldepth 70 multipv 1 score cp 19 upperbound nodes 69485882 nps 1081105 hashfull 131 time 64273 pv c2c3 c5c4
+info depth 41 currmove c2c3 currmovenumber 1
+info depth 41 seldepth 70 multipv 1 score cp 19 lowerbound nodes 69804950 nps 1081258 hashfull 131 time 64559 pv c2c3
+info depth 40 currmove c2c3 currmovenumber 1
+info depth 40 currmove d2d3 currmovenumber 2
+info depth 40 currmove b2b3 currmovenumber 3
+info depth 40 currmove b1a3 currmovenumber 4
+info depth 40 currmove f2f3 currmovenumber 5
+info depth 40 currmove e1f3 currmovenumber 6
+info depth 40 currmove b1c3 currmovenumber 7
+info depth 40 currmove e1d3 currmovenumber 8
+info depth 40 currmove a2a3 currmovenumber 9
+info depth 40 currmove e2e3 currmovenumber 10
+info depth 41 seldepth 70 multipv 1 score cp 20 nodes 70557002 nps 1080985 hashfull 133 time 65271 pv c2c3 c5c4 f2f3 b5b4 f3f4 e5f4 e1f3 c6c5 b2b3 d5d4 c3d4 e6d4 c1b2 d6d5 a2a3 c4b3 b2d4 c5d4 f3d4 d5d4 a3b4 b6d5 b4b5 a6b6 a1a5 d4c5 f1f3 b6b5 a5b5 c5b5 f3b3 b5c4 b3a3 c4b4 a3f3 f6c6 b1c3 d5c3 d2c3 b4b3 f3f4 b3c3 f4f5 c6a6 d1e1 c3d4 e1f2 a6b6
+info depth 42 currmove c2c3 currmovenumber 1
+info depth 42 seldepth 73 multipv 1 score cp 22 lowerbound nodes 71040043 nps 1081032 hashfull 133 time 65715 pv c2c3
+info depth 41 currmove c2c3 currmovenumber 1
+info depth 42 seldepth 73 multipv 1 score cp 23 lowerbound nodes 71737810 nps 1082099 hashfull 134 time 66295 pv c2c3
+info depth 40 currmove c2c3 currmovenumber 1
+info depth 42 seldepth 73 multipv 1 score cp 25 lowerbound nodes 74251269 nps 1082238 hashfull 139 time 68609 pv c2c3
+info depth 39 currmove c2c3 currmovenumber 1
+info depth 39 currmove d2d3 currmovenumber 2
+info depth 39 currmove b1c3 currmovenumber 3
+info depth 39 currmove b2b3 currmovenumber 4
+info depth 39 currmove b1a3 currmovenumber 5
+info depth 39 currmove f2f3 currmovenumber 6
+info depth 39 currmove e1f3 currmovenumber 7
+info depth 39 currmove e1d3 currmovenumber 8
+info depth 39 currmove a2a3 currmovenumber 9
+info depth 39 currmove e2e3 currmovenumber 10
+info depth 42 seldepth 73 multipv 1 score cp 26 nodes 77420340 nps 1085534 hashfull 145 time 71320 pv c2c3 d5d4 d2d3 c5c4 c3d4 e6d4 e2e3 d4f3 c1c2 b6a4 d1e2 e5e4 d3c4 f3e1 f1e1 c6c4 c2c4 b5c4 b2b3 c4b3 a2b3 a4c5 a1a3 d6c6 e1c1 c6b5 c1d1 f6d6 d1d4 c5d3 b1c3 b5c6 d4a4 c6b6 a4c4 d6c6 a3a1 c6c4 b3c4 d3b2 c3d5 b6c6
+info depth 43 currmove c2c3 currmovenumber 1
+info depth 43 seldepth 51 multipv 1 score cp 25 lowerbound nodes 78338109 nps 1084684 hashfull 146 time 72222 pv c2c3
+info depth 42 currmove c2c3 currmovenumber 1
+info depth 42 currmove d2d3 currmovenumber 2
+info depth 42 currmove b2b3 currmovenumber 3
+info depth 42 currmove b1a3 currmovenumber 4
+info depth 42 currmove b1c3 currmovenumber 5
+info depth 42 currmove e1f3 currmovenumber 6
+info depth 42 currmove e2e3 currmovenumber 7
+info depth 42 currmove f2f3 currmovenumber 8
+info depth 42 currmove a2a3 currmovenumber 9
+info depth 42 currmove e1d3 currmovenumber 10
+info depth 43 seldepth 55 multipv 1 score cp 24 upperbound nodes 83063076 nps 1074457 hashfull 159 time 77307 pv c2c3 d5d4
+info depth 43 currmove c2c3 currmovenumber 1
+info depth 43 seldepth 55 multipv 1 score cp 24 lowerbound nodes 84662153 nps 1071876 hashfull 160 time 78985 pv c2c3
+info depth 42 currmove c2c3 currmovenumber 1
+info depth 43 seldepth 55 multipv 1 score cp 26 lowerbound nodes 85776253 nps 1068902 hashfull 161 time 80247 pv c2c3
+info depth 41 currmove c2c3 currmovenumber 1
+info depth 41 currmove b1c3 currmovenumber 2
+info depth 41 currmove d2d3 currmovenumber 3
+info depth 41 currmove b1a3 currmovenumber 4
+info depth 41 currmove b2b3 currmovenumber 5
+info depth 41 currmove f2f3 currmovenumber 6
+info depth 41 currmove e1f3 currmovenumber 7
+info depth 41 currmove e1d3 currmovenumber 8
+info depth 41 currmove a2a3 currmovenumber 9
+info depth 41 currmove e2e3 currmovenumber 10
+info depth 43 seldepth 78 multipv 1 score cp 29 nodes 92005726 nps 1063404 hashfull 171 time 86520 pv c2c3 c5c4 f2f3 b5b4 f3f4 e5f4 e1f3 c6c5 b2b3 d5d4 c3d4 e6d4 c1b2 d6d5 a2a3 c4b3 b2d4 c5d4 f3d4 d5d4 a3b4 b6d5 b4b5 a6b6 a1a5 f6d6 f1f3 d4c4 f3d3 b3b2 d1e1 d6e6 b1a3 c4b4 d3d5 b4a5 a3c4 a5b4 c4b2 f4f3 b2d3 b4a5
+info depth 44 currmove c2c3 currmovenumber 1
+info depth 44 currmove b1c3 currmovenumber 2
+info depth 44 currmove d2d3 currmovenumber 3
+info depth 44 currmove b1a3 currmovenumber 4
+info depth 44 currmove b2b3 currmovenumber 5
+info depth 44 currmove e1d3 currmovenumber 6
+info depth 44 currmove e1f3 currmovenumber 7
+info depth 44 currmove a2a3 currmovenumber 8
+info depth 44 currmove e2e3 currmovenumber 9
+info depth 44 currmove f2f3 currmovenumber 10
+info depth 44 seldepth 68 multipv 1 score cp 24 upperbound nodes 93410265 nps 1062421 hashfull 175 time 87922 pv c2c3 c5c4
+info depth 44 currmove c2c3 currmovenumber 1
+info depth 44 currmove d2d3 currmovenumber 2
+info depth 44 currmove b1c3 currmovenumber 3
+info depth 44 currmove b1a3 currmovenumber 4
+info depth 44 currmove b2b3 currmovenumber 5
+info depth 44 currmove e1f3 currmovenumber 6
+info depth 44 currmove f2f3 currmovenumber 7
+info depth 44 currmove e1d3 currmovenumber 8
+info depth 44 currmove a2a3 currmovenumber 9
+info depth 44 currmove e2e3 currmovenumber 10
+info depth 44 seldepth 68 multipv 1 score cp 23 upperbound nodes 95313215 nps 1062542 hashfull 179 time 89703 pv c2c3 c5c4
+info depth 44 currmove c2c3 currmovenumber 1
+info depth 44 seldepth 70 multipv 1 score cp 23 lowerbound nodes 98579249 nps 1059718 hashfull 184 time 93024 pv c2c3
+info depth 43 currmove c2c3 currmovenumber 1
+info depth 44 seldepth 70 multipv 1 score cp 25 lowerbound nodes 99780372 nps 1057017 hashfull 186 time 94398 pv c2c3
+info depth 42 currmove c2c3 currmovenumber 1
+info depth 44 seldepth 70 multipv 1 score cp 29 lowerbound nodes 102257364 nps 1055058 hashfull 192 time 96921 pv c2c3
+info depth 41 currmove c2c3 currmovenumber 1
+info depth 44 seldepth 70 multipv 1 score cp 33 lowerbound nodes 109505558 nps 1046968 hashfull 203 time 104593 pv c2c3
+info depth 40 currmove c2c3 currmovenumber 1
+info depth 40 currmove d2d3 currmovenumber 2
+info depth 40 currmove b1a3 currmovenumber 3
+info depth 40 currmove b1c3 currmovenumber 4
+info depth 40 currmove e1d3 currmovenumber 5
+info depth 40 currmove e1f3 currmovenumber 6
+info depth 40 currmove b2b3 currmovenumber 7
+info depth 40 currmove e2e3 currmovenumber 8
+info depth 40 currmove f2f3 currmovenumber 9
+info depth 40 currmove a2a3 currmovenumber 10
+info depth 44 seldepth 70 multipv 1 score cp 27 upperbound nodes 116409823 nps 1034037 hashfull 214 time 112578 pv c2c3 d5d4
+info depth 44 currmove c2c3 currmovenumber 1
+info depth 44 seldepth 70 multipv 1 score cp 27 lowerbound nodes 120765913 nps 1024994 hashfull 221 time 117821 pv c2c3
+info depth 43 currmove c2c3 currmovenumber 1
+info depth 43 currmove d2d3 currmovenumber 2
+info depth 43 currmove b1a3 currmovenumber 3
+info depth 43 currmove e1d3 currmovenumber 4
+info depth 43 currmove b1c3 currmovenumber 5
+info depth 43 currmove b2b3 currmovenumber 6
+info depth 43 currmove f2f3 currmovenumber 7
+info depth 43 currmove e2e3 currmovenumber 8
+info depth 43 currmove e1f3 currmovenumber 9
+info depth 43 currmove a2a3 currmovenumber 10
+info depth 44 seldepth 70 multipv 1 score cp 29 nodes 130372057 nps 1021916 hashfull 239 time 127576 pv c2c3 d5d4 d2d3 c5c4 c3d4 e6d4 e2e3 d4f3 c1c2 b6a4 d1e2 e5e4 d3c4 c6c4 c2c4 b5c4 e1f3 e4f3 e2f3 a4b2 f3e2 a6c6 b1c3 c6b6 a1c1 d6e5 c1c2 f5f4 f2f3 f4e3 c3e4 f6c6 e2e3 b2d3 e4d2 d3b2 f3f4 e5f5 e3f3 c4c3 d2e4 b2d3 f3e3
+info depth 45 currmove c2c3 currmovenumber 1
+info depth 45 seldepth 61 multipv 1 score cp 30 lowerbound nodes 132483374 nps 1024849 hashfull 245 time 129271 pv c2c3
+info depth 44 currmove c2c3 currmovenumber 1
+info depth 44 currmove b1c3 currmovenumber 2
+info depth 44 currmove d2d3 currmovenumber 3
+info depth 44 currmove b1a3 currmovenumber 4
+info depth 44 currmove e1d3 currmovenumber 5
+info depth 44 currmove b2b3 currmovenumber 6
+info depth 44 currmove e1f3 currmovenumber 7
+info depth 44 currmove e2e3 currmovenumber 8
+info depth 44 currmove a2a3 currmovenumber 9
+info depth 44 currmove f2f3 currmovenumber 10
+info depth 45 seldepth 61 multipv 1 score cp 28 upperbound nodes 137358465 nps 1025575 hashfull 257 time 133933 pv c2c3 d5d4
+info depth 45 currmove c2c3 currmovenumber 1
+info depth 45 seldepth 62 multipv 1 score cp 28 lowerbound nodes 140030849 nps 1026506 hashfull 261 time 136415 pv c2c3
+info depth 44 currmove c2c3 currmovenumber 1
+info depth 45 seldepth 62 multipv 1 score cp 31 lowerbound nodes 143112981 nps 1026164 hashfull 267 time 139464 pv c2c3
+info depth 43 currmove c2c3 currmovenumber 1
+info depth 43 currmove d2d3 currmovenumber 2
+info depth 43 currmove b1c3 currmovenumber 3
+info depth 43 currmove b1a3 currmovenumber 4
+info depth 43 currmove e1d3 currmovenumber 5
+info depth 43 currmove b2b3 currmovenumber 6
+info depth 43 currmove e2e3 currmovenumber 7
+info depth 43 currmove e1f3 currmovenumber 8
+info depth 43 currmove a2a3 currmovenumber 9
+info depth 43 currmove f2f3 currmovenumber 10
+info depth 45 seldepth 83 multipv 1 score cp 32 nodes 147858953 nps 1024457 hashfull 276 time 144329 pv c2c3 b5b4 d2d3 c5c4 d3c4 d5c4 e1c2 b6d5 c2e3 e6f4 c3b4 c6a4 c1c2 d5e3 f2e3 a4c2 d1c2 f4d5 b4b5 a6b6 f1d1 b6b5 e3e4 f5e4 b1c3 d6c6 c3b5 d5e3 c2d2 e3d1 a1d1 c6b5 d2e3 c4c3 b2c3 b5c4 a2a3 c4c3 e3e4 f6f2 e2e3 f2e2 d1d5 a5a4 d5a5
+info depth 46 currmove c2c3 currmovenumber 1
+info depth 46 seldepth 66 multipv 1 score cp 32 lowerbound nodes 148819670 nps 1023913 hashfull 277 time 145344 pv c2c3
+info depth 45 currmove c2c3 currmovenumber 1
+info depth 46 seldepth 66 multipv 1 score cp 33 lowerbound nodes 154700811 nps 1021835 hashfull 288 time 151395 pv c2c3
+info depth 44 currmove c2c3 currmovenumber 1
+info depth 44 currmove b1a3 currmovenumber 2
+info depth 44 currmove e1d3 currmovenumber 3
+info depth 44 currmove b1c3 currmovenumber 4
+info depth 44 currmove b2b3 currmovenumber 5
+info depth 44 currmove d2d3 currmovenumber 6
+info depth 44 currmove e1f3 currmovenumber 7
+info depth 44 currmove e2e3 currmovenumber 8
+info depth 44 currmove a2a3 currmovenumber 9
+info depth 44 currmove f2f3 currmovenumber 10
+info depth 46 seldepth 66 multipv 1 score cp 31 upperbound nodes 159156199 nps 1023835 hashfull 300 time 155451 pv c2c3 d5d4
+info depth 46 currmove c2c3 currmovenumber 1
+info depth 46 currmove b2b3 currmovenumber 2
+info depth 46 currmove b1c3 currmovenumber 3
+info depth 46 currmove e1d3 currmovenumber 4
+info depth 46 currmove f2f3 currmovenumber 5
+info depth 46 currmove b1a3 currmovenumber 6
+info depth 46 currmove d2d3 currmovenumber 7
+info depth 46 currmove e1f3 currmovenumber 8
+info depth 46 currmove a2a3 currmovenumber 9
+info depth 46 currmove e2e3 currmovenumber 10
+info depth 46 seldepth 66 multipv 1 score cp 29 upperbound nodes 161588600 nps 1025614 hashfull 305 time 157553 pv c2c3 d5d4
+info depth 46 currmove c2c3 currmovenumber 1
+info depth 46 currmove d2d3 currmovenumber 2
+info depth 46 currmove b1c3 currmovenumber 3
+info depth 46 currmove e1d3 currmovenumber 4
+info depth 46 currmove b1a3 currmovenumber 5
+info depth 46 currmove b2b3 currmovenumber 6
+info depth 46 currmove e1f3 currmovenumber 7
+info depth 46 currmove f2f3 currmovenumber 8
+info depth 46 currmove e2e3 currmovenumber 9
+info depth 46 currmove a2a3 currmovenumber 10
+info depth 46 seldepth 66 multipv 1 score cp 25 upperbound nodes 162636106 nps 1026043 hashfull 307 time 158508 pv c2c3 d5d4
+info depth 46 currmove c2c3 currmovenumber 1
+info depth 46 seldepth 66 multipv 1 score cp 25 lowerbound nodes 178889937 nps 1009650 hashfull 341 time 177180 pv c2c3
+info depth 45 currmove c2c3 currmovenumber 1
+info depth 45 currmove b2b3 currmovenumber 2
+info depth 45 currmove f2f3 currmovenumber 3
+info depth 45 currmove b1c3 currmovenumber 4
+info depth 45 currmove b1a3 currmovenumber 5
+info depth 45 currmove e1d3 currmovenumber 6
+info depth 45 currmove d2d3 currmovenumber 7
+info depth 45 currmove e1f3 currmovenumber 8
+info depth 45 currmove e2e3 currmovenumber 9
+info depth 45 currmove a2a3 currmovenumber 10
+info depth 46 seldepth 66 multipv 1 score cp 21 upperbound nodes 191425973 nps 1013393 hashfull 365 time 188896 pv c2c3 d5d4
+info depth 46 currmove c2c3 currmovenumber 1
+info depth 46 seldepth 66 multipv 1 score cp 21 lowerbound nodes 195440174 nps 1012769 hashfull 374 time 192976 pv c2c3
+info depth 45 currmove c2c3 currmovenumber 1
+info depth 46 seldepth 66 multipv 1 score cp 31 lowerbound nodes 201215067 nps 1009913 hashfull 383 time 199240 pv c2c3
+info depth 44 currmove c2c3 currmovenumber 1
+info depth 44 currmove d2d3 currmovenumber 2
+info depth 44 currmove b1a3 currmovenumber 3
+info depth 44 currmove b2b3 currmovenumber 4
+info depth 44 currmove b1c3 currmovenumber 5
+info depth 44 currmove e1d3 currmovenumber 6
+info depth 44 currmove f2f3 currmovenumber 7
+info depth 44 currmove e1f3 currmovenumber 8
+info depth 44 currmove a2a3 currmovenumber 9
+info depth 44 currmove e2e3 currmovenumber 10
+info depth 46 seldepth 72 multipv 1 score cp 28 nodes 205488337 nps 1006540 hashfull 391 time 204153 pv c2c3 d5d4 d2d3 c5c4 c3d4 e5d4 b1a3 c6d5 c1d2 d5c5 d3c4 b6c4 a3c4 b5c4 a1c1 a6b6 c1c2 c4c3 b2c3 b6b1 c2c1 b1c1 d1c1 c5c3 d2c3 d4c3 e1f3 d6c5 e2e3 f5f4 c1c2 f4e3 f2e3 c5b4 a2a3 b4a3 c2c3 a3a2 c3c4 f6f5 e3e4 f5c5 c4d3 e6f4 d3e3 f4e6 f1f2 a2a1
+info depth 47 currmove c2c3 currmovenumber 1
+info depth 47 currmove b2b3 currmovenumber 2
+info depth 47 currmove b1a3 currmovenumber 3
+info depth 47 currmove b1c3 currmovenumber 4
+info depth 47 currmove d2d3 currmovenumber 5
+info depth 47 currmove e1d3 currmovenumber 6
+info depth 47 currmove f2f3 currmovenumber 7
+info depth 47 currmove e1f3 currmovenumber 8
+info depth 47 currmove e2e3 currmovenumber 9
+info depth 47 currmove a2a3 currmovenumber 10
+info depth 47 seldepth 67 multipv 1 score cp 25 upperbound nodes 207216333 nps 1005504 hashfull 393 time 206082 pv c2c3 d5d4
+info depth 47 currmove c2c3 currmovenumber 1
+info depth 47 currmove d2d3 currmovenumber 2
+info depth 47 currmove b2b3 currmovenumber 3
+info depth 47 currmove b1c3 currmovenumber 4
+info depth 47 currmove b1a3 currmovenumber 5
+info depth 47 currmove e1d3 currmovenumber 6
+info depth 47 currmove f2f3 currmovenumber 7
+info depth 47 currmove e1f3 currmovenumber 8
+info depth 47 currmove a2a3 currmovenumber 9
+info depth 47 currmove e2e3 currmovenumber 10
+info depth 47 seldepth 67 multipv 1 score cp 23 upperbound nodes 209548494 nps 1003969 hashfull 397 time 208720 pv c2c3 d5d4
+info depth 47 currmove c2c3 currmovenumber 1
+info depth 47 seldepth 67 multipv 1 score cp 23 lowerbound nodes 212641891 nps 1000809 hashfull 403 time 212470 pv c2c3
+info depth 46 currmove c2c3 currmovenumber 1
+info depth 46 currmove b1a3 currmovenumber 2
+info depth 46 currmove b1c3 currmovenumber 3
+info depth 46 currmove d2d3 currmovenumber 4
+info depth 46 currmove b2b3 currmovenumber 5
+info depth 46 currmove e1d3 currmovenumber 6
+info depth 46 currmove f2f3 currmovenumber 7
+info depth 46 currmove e1f3 currmovenumber 8
+info depth 46 currmove e2e3 currmovenumber 9
+info depth 46 currmove a2a3 currmovenumber 10
+info depth 47 seldepth 67 multipv 1 score cp 22 upperbound nodes 220791190 nps 999403 hashfull 416 time 220923 pv c2c3 d5d4
+info depth 47 currmove c2c3 currmovenumber 1
+info depth 47 currmove d2d3 currmovenumber 2
+info depth 47 currmove b1c3 currmovenumber 3
+info depth 47 currmove b1a3 currmovenumber 4
+info depth 47 currmove b2b3 currmovenumber 5
+info depth 47 currmove e1d3 currmovenumber 6
+info depth 47 currmove f2f3 currmovenumber 7
+info depth 47 currmove e1f3 currmovenumber 8
+info depth 47 currmove a2a3 currmovenumber 9
+info depth 47 currmove e2e3 currmovenumber 10
+info depth 47 seldepth 67 multipv 1 score cp 18 upperbound nodes 227978712 nps 996584 hashfull 427 time 228760 pv c2c3 d5d4
+info depth 47 currmove c2c3 currmovenumber 1
+info depth 47 seldepth 67 multipv 1 score cp 18 lowerbound nodes 229691019 nps 996187 hashfull 429 time 230570 pv c2c3
+info depth 46 currmove c2c3 currmovenumber 1
+info depth 47 seldepth 67 multipv 1 score cp 24 lowerbound nodes 231088498 nps 996569 hashfull 431 time 231884 pv c2c3
+info depth 45 currmove c2c3 currmovenumber 1
+info depth 45 currmove d2d3 currmovenumber 2
+info depth 45 currmove b1a3 currmovenumber 3
+info depth 45 currmove b1c3 currmovenumber 4
+info depth 45 currmove b2b3 currmovenumber 5
+info depth 45 currmove e1d3 currmovenumber 6
+info depth 45 currmove f2f3 currmovenumber 7
+info depth 45 currmove e1f3 currmovenumber 8
+info depth 45 currmove e2e3 currmovenumber 9
+info depth 45 currmove a2a3 currmovenumber 10
+info depth 47 seldepth 67 multipv 1 score cp 26 nodes 236518904 nps 996208 hashfull 438 time 237419 pv c2c3 d5d4 d2d3 c5c4 c3d4 e6d4 e2e3 d4f3 c1c2 f3e1 d1e1 e5e4 d3e4 c6e4 c2e4 f5e4 b1d2 f6e6 f2f3 e4f3 f1f3 b6a4 a1d1 d6c6 d1b1 c6d5 b2b3 c4b3 b1b3 b5b4 b3d3 d5c6 e3e4 a6b6 d3e3 a4c3 f3f4 a5a4 d2f3 c6c5 f4f5 c5c4 e4e5
+info depth 48 currmove c2c3 currmovenumber 1
+info depth 48 seldepth 47 multipv 1 score cp 24 lowerbound nodes 238159433 nps 995104 hashfull 440 time 239331 pv c2c3
+info depth 47 currmove c2c3 currmovenumber 1
+info depth 47 currmove d2d3 currmovenumber 2
+info depth 47 currmove b1a3 currmovenumber 3
+info depth 47 currmove b2b3 currmovenumber 4
+info depth 47 currmove e2e3 currmovenumber 5
+info depth 47 currmove b1c3 currmovenumber 6
+info depth 47 currmove e1d3 currmovenumber 7
+info depth 47 currmove f2f3 currmovenumber 8
+info depth 47 currmove e1f3 currmovenumber 9
+info depth 47 currmove a2a3 currmovenumber 10
+info depth 48 seldepth 64 multipv 1 score cp 25 nodes 244397959 nps 991255 hashfull 451 time 246554 pv c2c3 d5d4 d2d3 c5c4 c3d4 e6d4 e2e3 d4f3 c1c2 f3e1 d1e1 e5e4 d3e4 c6e4 c2e4 f5e4 b1d2 f6e6 f2f3 e4f3 f1f3 b6a4 a1d1 d6c6 d1b1 c6d5 b2b3 c4b3 b1b3 b5b4 b3d3 d5c6 e3e4 a4c3 d3c3 b4c3 f3c3 c6b5 e1e2 a6d6 c3b3 b5c5 b3a3 d6d2 e2d2 e6e4 a3a5 c5b4 a5d5
+info depth 49 currmove c2c3 currmovenumber 1
+info depth 49 seldepth 54 multipv 1 score cp 25 lowerbound nodes 247355993 nps 990636 hashfull 454 time 249694 pv c2c3
+info depth 48 currmove c2c3 currmovenumber 1
+info depth 49 seldepth 54 multipv 1 score cp 27 lowerbound nodes 251578041 nps 991882 hashfull 460 time 253637 pv c2c3
+info depth 47 currmove c2c3 currmovenumber 1
+info depth 49 seldepth 54 multipv 1 score cp 29 lowerbound nodes 253193986 nps 991296 hashfull 462 time 255417 pv c2c3
+info depth 46 currmove c2c3 currmovenumber 1
+info depth 49 seldepth 54 multipv 1 score cp 31 lowerbound nodes 255150548 nps 991037 hashfull 465 time 257458 pv c2c3
+info depth 45 currmove c2c3 currmovenumber 1
+info depth 49 seldepth 54 multipv 1 score cp 35 lowerbound nodes 258046753 nps 992953 hashfull 468 time 259878 pv c2c3
+info depth 44 currmove c2c3 currmovenumber 1
+info depth 44 currmove b1a3 currmovenumber 2
+info depth 44 currmove d2d3 currmovenumber 3
+info depth 44 currmove b1c3 currmovenumber 4
+info depth 44 currmove b2b3 currmovenumber 5
+info depth 44 currmove f2f3 currmovenumber 6
+info depth 44 currmove e1d3 currmovenumber 7
+info depth 44 currmove e1f3 currmovenumber 8
+info depth 44 currmove e2e3 currmovenumber 9
+info depth 44 currmove a2a3 currmovenumber 10
+info depth 49 seldepth 66 multipv 1 score cp 30 upperbound nodes 267971838 nps 993478 hashfull 485 time 269731 pv c2c3 d5d4
+info depth 49 currmove c2c3 currmovenumber 1
+info depth 49 currmove b1a3 currmovenumber 2
+info depth 49 currmove d2d3 currmovenumber 3
+info depth 49 currmove b2b3 currmovenumber 4
+info depth 49 currmove f2f3 currmovenumber 5
+info depth 49 currmove b1c3 currmovenumber 6
+info depth 49 currmove e1d3 currmovenumber 7
+info depth 49 currmove e1f3 currmovenumber 8
+info depth 49 currmove a2a3 currmovenumber 9
+info depth 49 currmove e2e3 currmovenumber 10
+info depth 49 seldepth 66 multipv 1 score cp 25 upperbound nodes 278998111 nps 990795 hashfull 503 time 281590 pv c2c3 d5d4
+info depth 49 currmove c2c3 currmovenumber 1
+info depth 49 currmove b2b3 currmovenumber 2
+info depth 49 currmove d2d3 currmovenumber 3
+info depth 49 currmove f2f3 currmovenumber 4
+info depth 49 currmove b1a3 currmovenumber 5
+info depth 49 currmove b1c3 currmovenumber 6
+info depth 49 currmove e1d3 currmovenumber 7
+info depth 49 currmove e1f3 currmovenumber 8
+info depth 49 currmove a2a3 currmovenumber 9
+info depth 49 currmove e2e3 currmovenumber 10
+info depth 49 seldepth 66 multipv 1 score cp 19 nodes 300407050 nps 987550 hashfull 536 time 304194 pv c2c3 d5d4 d2d3 c5c4 c3d4 e5d4 b1a3 c6d5 c1d2 d5c5 d3c4 b6c4 a3c4 b5c4 a1c1 a6b6 c1c2 f5f4 e1f3 b6b2 c2b2 c4c3 d2c2 c3b2 c2b2 c5b4 b2b4 a5b4 d1c2 f6f5 f1d1 f5a5 c2b1 d6c5 f3e1 c5c4 e1d3 a5a3 d1d2 b4b3 a2b3 a3b3 b1a2 b3c3 d3e1 c3c1
+info depth 50 currmove c2c3 currmovenumber 1
+info depth 50 currmove b1a3 currmovenumber 2
+info depth 50 currmove d2d3 currmovenumber 3
+info depth 50 currmove b1c3 currmovenumber 4
+info depth 50 currmove b2b3 currmovenumber 5
+info depth 50 currmove e1d3 currmovenumber 6
+info depth 50 currmove e1f3 currmovenumber 7
+info depth 50 currmove f2f3 currmovenumber 8
+info depth 50 currmove e2e3 currmovenumber 9
+info depth 50 currmove a2a3 currmovenumber 10
+info depth 50 seldepth 6 multipv 1 score cp 23 upperbound nodes 300660357 nps 987753 hashfull 536 time 304388 pv c2c3 d5d4
+info depth 50 currmove c2c3 currmovenumber 1
+info depth 50 currmove d2d3 currmovenumber 2
+info depth 50 currmove b1a3 currmovenumber 3
+info depth 50 currmove b1c3 currmovenumber 4
+info depth 50 currmove b2b3 currmovenumber 5
+info depth 50 currmove f2f3 currmovenumber 6
+info depth 50 currmove e1d3 currmovenumber 7
+info depth 50 currmove e2e3 currmovenumber 8
+info depth 50 currmove e1f3 currmovenumber 9
+info depth 50 currmove a2a3 currmovenumber 10
+info depth 50 seldepth 6 multipv 1 score cp 21 upperbound nodes 301448229 nps 987752 hashfull 538 time 305186 pv c2c3 d5d4
+info depth 50 currmove c2c3 currmovenumber 1
+info depth 50 currmove b1a3 currmovenumber 2
+info depth 50 currmove b1c3 currmovenumber 3
+info depth 50 currmove d2d3 currmovenumber 4
+info depth 50 currmove b2b3 currmovenumber 5
+info depth 50 currmove f2f3 currmovenumber 6
+info depth 50 currmove e1d3 currmovenumber 7
+info depth 50 currmove e1f3 currmovenumber 8
+info depth 50 currmove e2e3 currmovenumber 9
+info depth 50 currmove a2a3 currmovenumber 10
+info depth 50 seldepth 6 multipv 1 score cp 19 upperbound nodes 301899023 nps 987808 hashfull 538 time 305625 pv c2c3 d5d4
+info depth 50 currmove c2c3 currmovenumber 1
+info depth 50 currmove d2d3 currmovenumber 2
+info depth 50 currmove b1a3 currmovenumber 3
+info depth 50 currmove b1c3 currmovenumber 4
+info depth 50 currmove b2b3 currmovenumber 5
+info depth 50 currmove f2f3 currmovenumber 6
+info depth 50 currmove e1d3 currmovenumber 7
+info depth 50 currmove e1f3 currmovenumber 8
+info depth 50 currmove e2e3 currmovenumber 9
+info depth 50 currmove a2a3 currmovenumber 10
+info depth 50 seldepth 65 multipv 1 score cp 17 upperbound nodes 316980434 nps 984362 hashfull 560 time 322016 pv c2c3 d5d4
+info depth 50 currmove c2c3 currmovenumber 1
+info depth 50 seldepth 77 multipv 1 score cp 17 lowerbound nodes 342309671 nps 985568 hashfull 594 time 347322 pv c2c3
+info depth 49 currmove c2c3 currmovenumber 1
+info depth 50 seldepth 77 multipv 1 score cp 21 lowerbound nodes 366952385 nps 981219 hashfull 625 time 373976 pv c2c3
+info depth 48 currmove c2c3 currmovenumber 1
+info depth 48 currmove b1c3 currmovenumber 2
+info depth 48 currmove b2b3 currmovenumber 3
+info depth 48 currmove b1a3 currmovenumber 4
+info depth 48 currmove d2d3 currmovenumber 5
+info depth 48 currmove e1d3 currmovenumber 6
+info depth 48 currmove f2f3 currmovenumber 7
+info depth 48 currmove e2e3 currmovenumber 8
+info depth 48 currmove a2a3 currmovenumber 9
+info depth 48 currmove e1f3 currmovenumber 10
+info depth 50 seldepth 77 multipv 1 score cp 15 upperbound nodes 377608796 nps 979611 hashfull 640 time 385468 pv c2c3 d5d4
+info depth 50 currmove c2c3 currmovenumber 1
+info depth 50 seldepth 77 multipv 1 score cp 15 lowerbound nodes 388575252 nps 978330 hashfull 653 time 397182 pv c2c3
+info depth 49 currmove c2c3 currmovenumber 1
+info depth 49 currmove b1c3 currmovenumber 2
+info depth 49 currmove d2d3 currmovenumber 3
+info depth 49 currmove b1a3 currmovenumber 4
+info depth 49 currmove b2b3 currmovenumber 5
+info depth 49 currmove f2f3 currmovenumber 6
+info depth 49 currmove e1d3 currmovenumber 7
+info depth 49 currmove e2e3 currmovenumber 8
+info depth 49 currmove e1f3 currmovenumber 9
+info depth 49 currmove a2a3 currmovenumber 10
+info depth 50 seldepth 77 multipv 1 score cp 16 nodes 397499194 nps 979887 hashfull 664 time 405658 pv c2c3 d5d4 d2d3 c5c4 c3d4 e6d4 e2e3 d4e6 b1d2 c4d3 c1c6 d6c6 e1d3 e5e4 d3c1 b6c4 d2c4 b5c4 c1e2 e6c5 f2f3 c6d5 d1c2 e4f3 f1f3 c5d3 c2c3 d5e4 e2d4 a6b6 b2b3 c4b3 a2b3 f5f4 e3f4 d3f4 f3f4 f6f4 a1a5 b6d6 a5a4 e4e5 d4b5 f4f3 c3b4 d6c6 b5a3 c6b6 b4c5 f3b3
+info depth 51 currmove c2c3 currmovenumber 1
+info depth 51 currmove b1c3 currmovenumber 2
+info depth 51 currmove d2d3 currmovenumber 3
+info depth 51 currmove b1a3 currmovenumber 4
+info depth 51 currmove b2b3 currmovenumber 5
+info depth 51 currmove e1d3 currmovenumber 6
+info depth 51 currmove e2e3 currmovenumber 7
+info depth 51 currmove f2f3 currmovenumber 8
+info depth 51 currmove a2a3 currmovenumber 9
+info depth 51 currmove e1f3 currmovenumber 10
+info depth 51 seldepth 62 multipv 1 score cp 14 upperbound nodes 417350803 nps 979064 hashfull 684 time 426275 pv c2c3 d5d4
+info depth 51 currmove c2c3 currmovenumber 1
+info depth 51 seldepth 62 multipv 1 score cp 14 lowerbound nodes 420041802 nps 980043 hashfull 687 time 428595 pv c2c3
+info depth 50 currmove c2c3 currmovenumber 1
+info depth 51 seldepth 65 multipv 1 score cp 16 lowerbound nodes 423617595 nps 979046 hashfull 693 time 432684 pv c2c3
+info depth 49 currmove c2c3 currmovenumber 1
+info depth 51 seldepth 65 multipv 1 score cp 19 lowerbound nodes 423769105 nps 979036 hashfull 693 time 432843 pv c2c3
+info depth 48 currmove c2c3 currmovenumber 1
+info depth 48 currmove d2d3 currmovenumber 2
+info depth 48 currmove b1c3 currmovenumber 3
+info depth 48 currmove b1a3 currmovenumber 4
+info depth 48 currmove b2b3 currmovenumber 5
+info depth 48 currmove f2f3 currmovenumber 6
+info depth 48 currmove e1d3 currmovenumber 7
+info depth 48 currmove e2e3 currmovenumber 8
+info depth 48 currmove e1f3 currmovenumber 9
+info depth 48 currmove a2a3 currmovenumber 10
+info depth 51 seldepth 65 multipv 1 score cp 19 nodes 425797270 nps 978720 hashfull 695 time 435055 pv c2c3 d5d4 d2d3 c5c4 c3d4 e6d4 e2e3 d4e6 b1d2 c4d3 c1c6 d6c6 e1d3 e5e4 d3e1 b6c4 d2c4 b5c4 f2f3 e6c5 f3e4 c5e4 d1c2 a5a4 a1d1 c6c5 d1d4 a6e6 f1f4 e4d6 c2d2 e6e4 e1c2 e4f4 d4f4 f6e6 d2e2 e6e5 c2d4 e5d5 a2a3 d5e5 f4f1 e5d5 e2f3 d6b5
+info depth 52 currmove c2c3 currmovenumber 1
+info depth 52 seldepth 44 multipv 1 score cp 19 lowerbound nodes 427279191 nps 978806 hashfull 696 time 436531 pv c2c3
+info depth 51 currmove c2c3 currmovenumber 1
+info depth 51 currmove b1c3 currmovenumber 2
+info depth 51 currmove d2d3 currmovenumber 3
+info depth 51 currmove b2b3 currmovenumber 4
+info depth 51 currmove b1a3 currmovenumber 5
+info depth 51 currmove f2f3 currmovenumber 6
+info depth 51 currmove e1d3 currmovenumber 7
+info depth 51 currmove e1f3 currmovenumber 8
+info depth 51 currmove a2a3 currmovenumber 9
+info depth 51 currmove e2e3 currmovenumber 10
+info depth 52 seldepth 65 multipv 1 score cp 17 upperbound nodes 434773981 nps 982437 hashfull 702 time 442546 pv c2c3 d5d4
+info depth 52 currmove c2c3 currmovenumber 1
+info depth 52 seldepth 65 multipv 1 score cp 17 lowerbound nodes 446279080 nps 981275 hashfull 712 time 454795 pv c2c3
+info depth 51 currmove c2c3 currmovenumber 1
+info depth 52 seldepth 65 multipv 1 score cp 20 lowerbound nodes 449643979 nps 981022 hashfull 714 time 458342 pv c2c3
+info depth 50 currmove c2c3 currmovenumber 1
+info depth 50 currmove d2d3 currmovenumber 2
+info depth 50 currmove b2b3 currmovenumber 3
+info depth 50 currmove b1c3 currmovenumber 4
+info depth 50 currmove b1a3 currmovenumber 5
+info depth 50 currmove e2e3 currmovenumber 6
+info depth 50 currmove e1d3 currmovenumber 7
+info depth 50 currmove a2a3 currmovenumber 8
+info depth 50 currmove e1f3 currmovenumber 9
+info depth 50 currmove f2f3 currmovenumber 10
+info depth 52 seldepth 68 multipv 1 score cp 21 nodes 458155341 nps 983790 hashfull 721 time 465704 pv c2c3 d5d4 d2d3 c5c4 c3d4 e6d4 e2e3 d4e6 b1d2 c4d3 c1c6 d6c6 e1d3 e5e4 d3e1 b6c4 d2c4 b5c4 f2f3 e6c5 f3e4 c5e4 d1c2 c6c5 a1d1 a6e6 c2c1 a5a4 f1f3 e6e5 d1d4 e4d6 e1c2 f6e6 f3f4 e5e4 d4e4 e6e4 f4f3 c5d5 c1d2 e4e5 c2d4 d6e4 d2c2 e4d6 c2c1 d5c5 a2a3 c5d5 c1d2 c4c3
+info depth 53 currmove c2c3 currmovenumber 1
+info depth 53 seldepth 35 multipv 1 score cp 21 lowerbound nodes 461762947 nps 984233 hashfull 724 time 469160 pv c2c3
+info depth 52 currmove c2c3 currmovenumber 1
+info depth 52 currmove d2d3 currmovenumber 2
+info depth 52 currmove b1c3 currmovenumber 3
+info depth 52 currmove b2b3 currmovenumber 4
+info depth 52 currmove b1a3 currmovenumber 5
+info depth 52 currmove f2f3 currmovenumber 6
+info depth 52 currmove e1f3 currmovenumber 7
+info depth 52 currmove e2e3 currmovenumber 8
+info depth 52 currmove e1d3 currmovenumber 9
+info depth 52 currmove a2a3 currmovenumber 10
+info depth 53 seldepth 65 multipv 1 score cp 21 nodes 472259914 nps 987993 hashfull 736 time 477999 pv c2c3 d5d4 d2d3 c5c4 c3d4 e6d4 e2e3 d4e6 b1d2 c4d3 c1c6 d6c6 e1d3 e5e4 d3e1 b6c4 d2c4 b5c4 f2f3 e6c5 f3e4 c5e4 d1c2 c6c5 a1d1 a6d6 d1d6 e4d6 c2d1 f6e6 d1e2 a5a4 e1c2 e6e5 c2d4 e5d5 f1f4 d6e4 e2d1 e4d6 d1c2 d5e5 f4f3 c5d5 a2a3 d5c5 c2c1 c5d5 c1d2 d6e4 d2d1 c4c3
+info depth 54 currmove c2c3 currmovenumber 1
+info depth 54 currmove b1c3 currmovenumber 2
+info depth 54 currmove d2d3 currmovenumber 3
+info depth 54 currmove b2b3 currmovenumber 4
+info depth 54 currmove e1d3 currmovenumber 5
+info depth 54 currmove b1a3 currmovenumber 6
+info depth 54 currmove f2f3 currmovenumber 7
+info depth 54 currmove a2a3 currmovenumber 8
+info depth 54 currmove e1f3 currmovenumber 9
+info depth 54 currmove e2e3 currmovenumber 10
+info depth 54 seldepth 70 multipv 1 score cp 18 upperbound nodes 489020188 nps 985824 hashfull 753 time 496052 pv c2c3 d5d4
+info depth 54 currmove c2c3 currmovenumber 1
+info depth 54 seldepth 70 multipv 1 score cp 18 lowerbound nodes 496472340 nps 984224 hashfull 760 time 504430 pv c2c3
+info depth 53 currmove c2c3 currmovenumber 1
+info depth 53 currmove d2d3 currmovenumber 2
+info depth 53 currmove b2b3 currmovenumber 3
+info depth 53 currmove b1a3 currmovenumber 4
+info depth 53 currmove b1c3 currmovenumber 5
+info depth 53 currmove a2a3 currmovenumber 6
+info depth 53 currmove f2f3 currmovenumber 7
+info depth 53 currmove e1d3 currmovenumber 8
+info depth 53 currmove e2e3 currmovenumber 9
+info depth 53 currmove e1f3 currmovenumber 10
+info depth 54 seldepth 70 multipv 1 score cp 18 nodes 508481294 nps 985022 hashfull 771 time 516213 pv c2c3 d5d4 d2d3 c5c4 c3d4 e6d4 e2e3 d4e6 b1d2 c4d3 c1c6 d6c6 e1d3 e5e4 d3e1 b6c4 d2c4 b5c4 f2f3 e6c5 f3e4 c5e4 d1c2 c6c5 a1d1 a6d6 d1d6 e4d6 c2d1 f6e6 d1e2 e6e4 e1c2 e4e5 c2d4 e5d5 d4f3 d6b5 f1c1 c5b4 f3d2 b5d6 c1c2 a5a4 c2c1
+info depth 55 currmove c2c3 currmovenumber 1
+info depth 55 currmove d2d3 currmovenumber 2
+info depth 55 currmove b1c3 currmovenumber 3
+info depth 55 currmove b1a3 currmovenumber 4
+info depth 55 currmove b2b3 currmovenumber 5
+info depth 55 currmove f2f3 currmovenumber 6
+info depth 55 currmove e1d3 currmovenumber 7
+info depth 55 currmove e1f3 currmovenumber 8
+info depth 55 currmove a2a3 currmovenumber 9
+info depth 55 currmove e2e3 currmovenumber 10
+info depth 55 seldepth 68 multipv 1 score cp 16 upperbound nodes 529303602 nps 989504 hashfull 786 time 534918 pv c2c3 d5d4
+info depth 55 currmove c2c3 currmovenumber 1
+info depth 55 seldepth 68 multipv 1 score cp 16 lowerbound nodes 532139838 nps 990250 hashfull 789 time 537379 pv c2c3
+info depth 54 currmove c2c3 currmovenumber 1
+info depth 55 seldepth 68 multipv 1 score cp 18 lowerbound nodes 533058169 nps 990621 hashfull 789 time 538105 pv c2c3
+info depth 53 currmove c2c3 currmovenumber 1
+info depth 53 currmove d2d3 currmovenumber 2
+info depth 53 currmove b2b3 currmovenumber 3
+info depth 53 currmove b1a3 currmovenumber 4
+info depth 53 currmove b1c3 currmovenumber 5
+info depth 53 currmove f2f3 currmovenumber 6
+info depth 53 currmove e1d3 currmovenumber 7
+info depth 53 currmove e1f3 currmovenumber 8
+info depth 53 currmove e2e3 currmovenumber 9
+info depth 53 currmove a2a3 currmovenumber 10
+info depth 55 seldepth 68 multipv 1 score cp 20 nodes 534740722 nps 991042 hashfull 790 time 539574 pv c2c3 d5d4 d2d3 c5c4 c3d4 e6d4 e2e3 d4e6 b1d2 c4d3 c1c6 d6c6 e1d3 e5e4 d3e1 b6c4 d2c4 b5c4 f2f3 e6c5 f3e4 c5e4 d1c2 c6c5 a1d1 a6d6 d1d6 e4d6 c2d1 f6e6 d1e2 e6e4 e1c2 e4e5 c2d4 a5a4 f1f4 c5d5 f4f3 d5c5 e2d2 d6b5 f3f4 b5d6 d4e2 c5b4 e2c3 d6e4 c3e4 f5e4 d2c2 b4c5 c2c3 e5d5 f4e4
+info depth 56 currmove c2c3 currmovenumber 1
+info depth 56 seldepth 53 multipv 1 score cp 20 lowerbound nodes 537806289 nps 991794 hashfull 793 time 542256 pv c2c3
+info depth 55 currmove c2c3 currmovenumber 1
+info depth 55 currmove d2d3 currmovenumber 2
+info depth 55 currmove e1d3 currmovenumber 3
+info depth 55 currmove b2b3 currmovenumber 4
+info depth 55 currmove b1a3 currmovenumber 5
+info depth 55 currmove e1f3 currmovenumber 6
+info depth 55 currmove f2f3 currmovenumber 7
+info depth 55 currmove b1c3 currmovenumber 8
+info depth 55 currmove e2e3 currmovenumber 9
+info depth 55 currmove a2a3 currmovenumber 10
+info depth 56 seldepth 56 multipv 1 score cp 20 nodes 541787515 nps 993188 hashfull 796 time 545503 pv c2c3 d5d4 d2d3 c5c4 c3d4 e6d4 e2e3 d4e6 b1d2 c4d3 c1c6 d6c6 e1d3 e5e4 d3e1 b6c4 d2c4 b5c4 f2f3 e6c5 f3e4 c5e4 d1c2 c6c5 a1d1 a6d6 d1d6 e4d6 c2d1 f6e6 d1e2 e6e4 e1c2 e4e5 c2d4 a5a4 f1f4 c5d5 f4f3 d5c5 e2d2 d6b5 f3f4 b5d6 d4e2 c5b4 e2c3 d6e4 c3e4 f5e4 d2c2 b4c5 c2c3 e5d5 f4e4
+info depth 57 currmove c2c3 currmovenumber 1
+info depth 57 seldepth 70 multipv 1 score cp 20 lowerbound nodes 557499485 nps 996627 hashfull 808 time 559386 pv c2c3
+info depth 56 currmove c2c3 currmovenumber 1
