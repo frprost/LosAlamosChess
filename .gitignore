@@ -1,0 +1,7 @@
+*.nnue
+bin/
+/oracle/**/*.set
+/oracle/**/*.samples
+/oracle/**/*.ceded
+/oracle/**/*.out
+__pycache__/
