@@ -1,8 +1,8 @@
 import re
 D='docs/'
 def lier(t): return re.sub(r'(?<=\d) (?=\d{3}(?!\d))','\u202f',t)
-nav=[('index.html','Accueil'),('methode.html','Méthode'),('tailles.html','Tailles'),('essais.html','Essais et erreurs')]
-EN={'index.html':'index.html','methode.html':'method.html','tailles.html':'sizes.html','essais.html':'trials.html'}
+nav=[('index.html','Accueil'),('methode.html','Méthode'),('tailles.html','Tailles'),('essais.html','Essais et erreurs'),('calcul.html','Calcul')]
+EN={'index.html':'index.html','methode.html':'method.html','tailles.html':'sizes.html','essais.html':'trials.html','calcul.html':'compute.html'}
 def page(f,titre,corps):
     n="".join(f'<a href="{a}"{" aria-current=page" if a==f else ""}>{b}</a>' for a,b in nav)
     open(D+f,'w').write(f'''<!DOCTYPE html>
@@ -22,19 +22,21 @@ page('index.html','Accueil',f'''
 <h1>Peut-on prouver que Los Alamos chess est nul ?</h1>
 <p class="chapeau">Los Alamos chess se joue sur un échiquier de 6 cases sur 6, sans fous. Ce projet cherche à prouver que la partie est nulle si les deux camps jouent bien, avec la méthode qui a résolu les échecs 5x5 de Gardner.</p>
 <div class="etat"><p><strong>La nulle n’est pas prouvée.</strong></p>
-<p>Fermés et vérifiés : deux lemmes sur des finales, le plus grand de {nb(716058)} positions.</p>
-<p>En cours : la première des 48 positions d’une partie modèle. Elle n’est pas encore fermée.</p></div>
+<p>Fermées : 27 des 48 positions d’une partie modèle, pour les Blancs. Le dernier oracle a {nb(1056466)} positions.</p>
+<p>En cours : la 28<sup>e</sup>. Il restera ensuite les oracles des Noirs.</p></div>
 <div class="plateaux">{fig('rnqknr/pppppp/6/6/PPPPPP/RNQKNR','Position de départ. Pas de roque, pas de double pas, pas de prise en passant.')}{fig('n5/r5/4p1/k3P1/2RKN1/6','Position finale de la partie modèle, trait aux Noirs. La preuve part d’ici et remonte vers le début.')}</div>
 <h2>L’idée en bref</h2>
 <p>Pour prouver que les Blancs font au moins nulle, il suffit de leur donner <em>une</em> bonne réponse à <em>chaque</em> coup noir. L’ensemble de ces réponses s’appelle un oracle. S’il ne laisse aucun coup noir sans réponse, il est fermé, et la nulle est prouvée pour les Blancs. Il faut ensuite faire de même pour les Noirs.</p>
 <h2>À lire</h2>
 <ul><li><a href="methode.html">Méthode</a> : la philosophie de la résolution et l’ordre des règles.</li>
 <li><a href="tailles.html">Tailles</a> : combien de positions, et ce qu’on peut espérer atteindre en 6x6.</li>
-<li><a href="essais.html">Essais et erreurs</a> : ce qui a échoué, pourquoi, et ce que chaque échec a appris.</li></ul>
+<li><a href="essais.html">Essais et erreurs</a> : ce qui a échoué, pourquoi, et ce que chaque échec a appris.</li>
+<li><a href="calcul.html">Calcul</a> : le temps, les positions étudiées et la taille de l’oracle pour chaque coup blanc, face aux preuves de Cunningham.</li></ul>
 ''')
 
 page('methode.html','Méthode',f'''
 <h1>Méthode</h1>
+<p class="note">Cette page décrit la première méthode. Depuis le 24 décembre, un nouveau prouveur l’a remplacée : il n’accepte plus aucune évaluation du moteur. Ses résultats sont sur la page <a href="calcul.html">Calcul</a>.</p>
 <p class="chapeau">On ne cherche pas le meilleur coup. On cherche celui qui termine la preuve le plus vite.</p>
 <h2>Résoudre sans tout parcourir</h2>
 <p>Une résolution <em>forte</em> donnerait la valeur de toutes les positions. Une résolution <em>faible</em> ne donne que celle de la position de départ, avec une stratégie pour chaque camp. C’est ce second but qui est visé, comme dans l’article de Mehdi Mhalla et Frédéric Prost, <a href="https://arxiv.org/abs/1307.7118">Gardner’s Minichess Variant is solved</a> (2013).</p>
@@ -70,11 +72,11 @@ page('methode.html','Méthode',f'''
 
 steps=[1.02,1.05,1.08,1.10,1.15,1.20,1.50]
 def big(x):
-    return nb(int(round(x,-5)))+' ' if x<1e7 else (f'{x/1e6:.0f} millions' if x<1e9 else f'{x/1e9:.1f} milliards'.replace('.',',') if x<1e12 else f'{x/1e12:.0f} 000 milliards')
+    return nb(int(round(x,-5)))+' ' if x<1e7 else (f'{x/1e6:.0f} millions' if x<1e9 else (f'{x/1e9:.1f} milliard'+('s' if x>=2e9 else '')).replace('.',',') if x<1e12 else f'{x/1e12:.0f} 000 milliards')
 def oct_(x):
     if x>=1e15: return 'environ 135 000 To'
     return f'{x/1e6:.0f} Mo' if x<1e9 else f'{x/1e9:.1f} Go'.replace('.',',') if x<1e12 else f'{x/1e12:.1f} To'.replace('.',',')
-rows=[[f'{int(round((s-1)*100))} %',big(5e5*s**47),oct_(5*5e5*s**47),oct_(5e5*s**47/7e5*1e9)] for s in steps]
+rows=[[f'{int(round((s-1)*100))} %',big(2e5*s**47),oct_(3.3*2e5*s**47),oct_(150*2e5*s**47)] for s in steps]
 page('tailles.html','Tailles',f'''
 <h1>Tailles</h1>
 <p class="chapeau">L’espace de Los Alamos chess est environ un million de fois plus grand que celui de Gardner. La preuve, elle, pourrait n’être que mille fois plus grande, dans le cas idéal.</p>
@@ -87,13 +89,13 @@ page('tailles.html','Tailles',f'''
 <h2>Résolution faible : l’hypothèse du facteur 1 000</h2>
 <p>Un oracle ne garde qu’un coup pour le camp qu’il défend. Dans le cas idéal, où le bon coup est choisi du premier coup, la preuve grandit comme la racine carrée de l’espace. Entre Gardner et Los Alamos, l’espace est multiplié par 550 000 à 2,8 millions, donc la preuve par 740 à 1 670.</p>
 {tab(['','Gardner, coups cités dans l’article','Cible Los Alamos (× 1 000)'],[['Oracle blanc','≈ 150','≈ 150 000 positions'],['Oracles noirs','≈ 2 000','≈ 2 millions'],['Total','≈ 2 200','<strong>≈ 2 millions</strong>']],(1,2))}
-<p><strong>Cette cible est un espoir, pas une prévision,</strong> et l’oracle blanc la dépasse déjà. Les deux preuves ne comptent pas la même chose : l’article juge certaines nulles à l’œil et écarte les coups déraisonnables, alors qu’ici tous les coups noirs sont développés. Une comparaison juste demanderait de refaire Gardner avec le même programme.</p>
+<p><strong>Cette cible est un espoir, pas une prévision,</strong> et l’oracle blanc la dépasse déjà. Les deux preuves ne comptent pas la même chose : l’article juge certaines nulles à l’œil et écarte les coups déraisonnables, alors qu’ici tous les coups noirs sont développés. Une comparaison juste demanderait de refaire Gardner avec le même programme. Deux autres jeux 5x5 ont été prouvés nuls par Michael Cunningham avec 15 et 18 millions de positions : la cible de 2 millions est sans doute beaucoup trop optimiste.</p>
 <h2>Tout dépend du facteur par étape</h2>
-<p>Il y a 47 étapes entre la position finale et le début de la chaîne. À chaque étape, l’oracle grandit d’un certain pourcentage, encore inconnu. Supposons que la première position se ferme à 500 000 positions :</p>
+<p>Il y a 47 étapes entre la position finale et le début de la chaîne. À chaque étape, l’oracle grandit d’un certain pourcentage. La première position s’est fermée à environ 200 000 positions :</p>
 {tab(['Croissance par étape','Oracle blanc final','Sur disque, compressé','Mémoire, programme actuel'],rows,(0,1,2,3))}
-<p class="note">Calcul : 500 000 × (1 + croissance)<sup>47</sup>. Disque : environ 5 octets par position, mesurés sur nos fichiers. Mémoire : environ 1 Go pour 700 000 positions, surtout pour les liens de retour en arrière.</p>
-<p><strong>Ce qu’on peut atteindre :</strong> l’ordinateur du projet a 30 Go de mémoire, soit environ 20 millions de positions. Il suffit si la croissance reste sous 8 % par étape. Avec des liens plus compacts ou une machine plus grosse, on peut viser 10 à 15 %. À 50 %, c’est hors de portée. Les oracles noirs s’ajoutent à ce total.</p>
-<p>La première vraie mesure viendra quand la position finale sera fermée et que la deuxième étape sera faite. D’ici là, ce tableau montre des scénarios, pas un résultat.</p>
+<p class="note">Calcul : 200 000 × (1 + croissance)<sup>47</sup>. Disque : environ 3,3 octets par position, mesurés sur nos fichiers. Mémoire : environ 25 octets par position prouvée, et 6 positions prouvées pour une gardée dans l’oracle.</p>
+<p><strong>Ce qu’on peut atteindre :</strong> l’ordinateur du projet a 30 Go de mémoire, soit environ 100 millions de positions d’oracle avec le nouveau prouveur. Il suffit si la croissance reste sous 14 % par étape environ. À 50 %, c’est hors de portée. Les oracles noirs s’ajoutent à ce total.</p>
+<p><strong>Première mesure :</strong> 6,7 % par étape en moyenne sur les 27 premières, avec des sauts. Rien ne garantit que ce rythme tienne quand les pièces reviennent sur l’échiquier : ce tableau montre des scénarios, pas une prévision.</p>
 <h2>Où va la place ?</h2>
 <p>Dans l’essai O, arrêté à {nb(1340342)} positions, 93 % ont 5 pièces ou moins. Les positions à 7 et 8 pièces ne sont que 112. C’est pourquoi les lemmes comptent autant : ces petites finales serviront à toutes les étapes.</p>
 {tab(['Pièces','Positions utiles dans O'],[['Lemme des cavaliers',nb(279526)],['3 ou 4',nb(212815)],['5',nb(753966)],['6',nb(93923)],['7 et 8','112']],(1,))}
@@ -129,7 +131,7 @@ for n,u,*_ in T:
     bars+=f'<div class="nom">{n}</div><div class="ligne" title="{n} : {nb(u)} positions utiles">{seg}<b>{nb(u)}</b></div>'
 page('essais.html','Essais et erreurs',f'''
 <h1>Essais et erreurs</h1>
-<p class="chapeau">Vingt-deux essais sur la même position, en deux jours. Aucun ne s’est fermé. Presque tous ont échoué pour une raison précise, souvent un seul mauvais choix ou une règle mal pensée.</p>
+<p class="chapeau">Vingt-deux essais sur la même position, en deux jours. Aucun ne s’est fermé. La position a été prouvée ensuite, par une autre méthode : voir la page <a href="calcul.html">Calcul</a>. Presque tous ont échoué pour une raison précise, souvent un seul mauvais choix ou une règle mal pensée.</p>
 <h2>Taille à l’arrêt</h2>
 <div class="barres">{bars}</div>
 <p class="legende"><span><i style="background:var(--serie2)"></i>lemme des cavaliers</span><span><i style="background:var(--serie)"></i>positions propres à l’essai</span></p>
@@ -151,3 +153,7 @@ page('essais.html','Essais et erreurs',f'''
 <h2>Refaire les calculs</h2>
 <p>Les journaux complets sont dans <code>oracle/journaux/</code>, les réglages dans <code>oracle/essais/*.options</code>. Le fichier <code>SPECS.md</code> décrit chaque option.</p>
 ''')
+
+import sys; sys.path.insert(0,'scripts')
+import site_calcul
+page('calcul.html','Calcul',site_calcul.corps(True,nb,tab))

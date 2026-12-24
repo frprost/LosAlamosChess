@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Method · Los Alamos chess</title><link rel="stylesheet" href="../style.css"><link rel="alternate" hreflang="fr" href="../methode.html"></head><body>
-<header><nav><span class="titre">Solving Los Alamos chess</span><a href="index.html">Home</a><a href="method.html" aria-current=page>Method</a><a href="sizes.html">Sizes</a><a href="trials.html">Trials and errors</a><a href="../methode.html" lang="fr">Français</a></nav></header>
+<header><nav><span class="titre">Solving Los Alamos chess</span><a href="index.html">Home</a><a href="method.html" aria-current=page>Method</a><a href="sizes.html">Sizes</a><a href="trials.html">Trials and errors</a><a href="compute.html">Compute</a><a href="../methode.html" lang="fr">Français</a></nav></header>
 <main>
 <h1>Method</h1>
+<p class="note">This page describes the first method. Since 24 December a new prover has replaced it: it no longer accepts any engine evaluation. Its results are on the <a href="compute.html">Compute</a> page.</p>
 <p class="chapeau">We do not look for the best move. We look for the one that finishes the proof soonest.</p>
 <h2>Solving without searching everything</h2>
 <p>A <em>strong</em> solution would give the value of every position. A <em>weak</em> solution gives only that of the starting position, with a strategy for each side. The second is the goal here, as in the paper by Mehdi Mhalla and Frédéric Prost, <a href="https://arxiv.org/abs/1307.7118">Gardner’s Minichess Variant is solved</a> (2013).</p>

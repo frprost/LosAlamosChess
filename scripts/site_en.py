@@ -1,7 +1,7 @@
 # English version of the site: python3 scripts/site.py && python3 scripts/site_en.py
 D='docs/en/'
-nav=[('index.html','Home'),('method.html','Method'),('sizes.html','Sizes'),('trials.html','Trials and errors')]
-FR={'index.html':'index.html','method.html':'methode.html','sizes.html':'tailles.html','trials.html':'essais.html'}
+nav=[('index.html','Home'),('method.html','Method'),('sizes.html','Sizes'),('trials.html','Trials and errors'),('compute.html','Compute')]
+FR={'index.html':'index.html','method.html':'methode.html','sizes.html':'tailles.html','trials.html':'essais.html','compute.html':'calcul.html'}
 def page(f,title,body):
     n="".join(f'<a href="{a}"{" aria-current=page" if a==f else ""}>{b}</a>' for a,b in nav)
     open(D+f,'w').write(f'''<!DOCTYPE html>
@@ -21,19 +21,21 @@ page('index.html','Home',f'''
 <h1>Can we prove that Los Alamos chess is a draw?</h1>
 <p class="chapeau">Los Alamos chess is played on a 6 by 6 board, without bishops. This project tries to prove that the game is a draw when both sides play well, using the method that solved Gardner’s 5x5 chess.</p>
 <div class="etat"><p><strong>The draw is not proved.</strong></p>
-<p>Closed and checked: two endgame lemmas, the larger with {nb(716058)} positions.</p>
-<p>In progress: the first of the 48 positions of a model game. It is not closed yet.</p></div>
+<p>Closed: 27 of the 48 positions of a model game, for White. The latest oracle has {nb(1056466)} positions.</p>
+<p>In progress: the 28th. The Black oracles will come after that.</p></div>
 <div class="plateaux">{fig('rnqknr/pppppp/6/6/PPPPPP/RNQKNR','Starting position. No castling, no double step, no en passant.')}{fig('n5/r5/4p1/k3P1/2RKN1/6','Final position of the model game, Black to move. The proof starts here and climbs back to the beginning.')}</div>
 <h2>The idea in brief</h2>
 <p>To prove that White at least draws, it is enough to give White <em>one</em> good answer to <em>every</em> Black move. This set of answers is called an oracle. If it leaves no Black move unanswered, it is closed, and the draw is proved for White. The same must then be done for Black.</p>
 <h2>Read on</h2>
 <ul><li><a href="method.html">Method</a>: the philosophy of the solution, and the order of the rules.</li>
 <li><a href="sizes.html">Sizes</a>: how many positions there are, and what can be hoped for on 6x6.</li>
-<li><a href="trials.html">Trials and errors</a>: what failed, why, and what each failure taught.</li></ul>
+<li><a href="trials.html">Trials and errors</a>: what failed, why, and what each failure taught.</li>
+<li><a href="compute.html">Compute</a>: time, positions studied and oracle size for each White move, next to Cunningham’s proofs.</li></ul>
 ''')
 
 page('method.html','Method',f'''
 <h1>Method</h1>
+<p class="note">This page describes the first method. Since 24 December a new prover has replaced it: it no longer accepts any engine evaluation. Its results are on the <a href="compute.html">Compute</a> page.</p>
 <p class="chapeau">We do not look for the best move. We look for the one that finishes the proof soonest.</p>
 <h2>Solving without searching everything</h2>
 <p>A <em>strong</em> solution would give the value of every position. A <em>weak</em> solution gives only that of the starting position, with a strategy for each side. The second is the goal here, as in the paper by Mehdi Mhalla and Frédéric Prost, <a href="https://arxiv.org/abs/1307.7118">Gardner’s Minichess Variant is solved</a> (2013).</p>
@@ -68,8 +70,8 @@ page('method.html','Method',f'''
 ''')
 
 def big(x): return nb(int(round(x,-5))) if x<1e7 else f'{x/1e6:.0f} million' if x<1e9 else f'{x/1e9:.1f} billion' if x<1e12 else f'{x/1e12:.0f} trillion'
-def size(x): return 'about 135,000 TB' if x>1e16 else f'{x/1e6:.0f} MB' if x<1e9 else f'{x/1e9:.1f} GB' if x<1e12 else f'{x/1e12:.1f} TB'
-rows=[[f'{round((s-1)*100)}%',big(5e5*s**47),size(5*5e5*s**47),size(5e5*s**47/7e5*1e9)] for s in (1.02,1.05,1.08,1.10,1.15,1.20,1.50)]
+def size(x): return 'about 135,000 TB' if x>=1e15 else f'{x/1e6:.0f} MB' if x<1e9 else f'{x/1e9:.1f} GB' if x<1e12 else f'{x/1e12:.1f} TB'
+rows=[[f'{round((s-1)*100)}%',big(2e5*s**47),size(3.3*2e5*s**47),size(150*2e5*s**47)] for s in (1.02,1.05,1.08,1.10,1.15,1.20,1.50)]
 page('sizes.html','Sizes',f'''
 <h1>Sizes</h1>
 <p class="chapeau">The space of Los Alamos chess is about a million times larger than Gardner’s. The proof might be only a thousand times larger, in the ideal case.</p>
@@ -82,13 +84,13 @@ page('sizes.html','Sizes',f'''
 <h2>Weak solution: the factor 1,000 hypothesis</h2>
 <p>An oracle keeps only one move for the side it defends. In the ideal case, where the right move is chosen at once, the proof grows like the square root of the space. From Gardner to Los Alamos, the space is multiplied by 550,000 to 2.8 million, so the proof by 740 to 1,670.</p>
 {tab(['','Gardner, moves quoted in the paper','Los Alamos target (× 1,000)'],[['White oracle','≈ 150','≈ 150,000 positions'],['Black oracles','≈ 2,000','≈ 2 million'],['Total','≈ 2,200','<strong>≈ 2 million</strong>']],(1,2))}
-<p><strong>This target is a hope, not a forecast,</strong> and the White oracle is already past it. The two proofs do not count the same thing: the paper judges some draws by eye and leaves out unreasonable moves, while here every Black move is expanded. A fair comparison would mean solving Gardner again with this program.</p>
+<p><strong>This target is a hope, not a forecast,</strong> and the White oracle is already past it. The two proofs do not count the same thing: the paper judges some draws by eye and leaves out unreasonable moves, while here every Black move is expanded. A fair comparison would mean solving Gardner again with this program. Michael Cunningham proved two other 5x5 games to be draws with 15 and 18 million positions: the target of 2 million is probably far too optimistic.</p>
 <h2>Everything depends on the growth per step</h2>
-<p>There are 47 steps between the final position and the start of the chain. At each step the oracle grows by some percentage, not known yet. Suppose that the first position closes at 500,000 positions:</p>
+<p>There are 47 steps between the final position and the start of the chain. At each step the oracle grows by some percentage. The first position closed at about 200,000 positions:</p>
 {tab(['Growth per step','Final White oracle','On disk, compressed','Memory, current program'],rows,(0,1,2,3))}
-<p class="note">Formula: 500,000 × (1 + growth)<sup>47</sup>. Disk: about 5 bytes per position, measured on our files. Memory: about 1 GB for 700,000 positions, mostly for the links used to go back.</p>
-<p><strong>What can be reached:</strong> the project’s computer has 30 GB of memory, or about 20 million positions. That is enough if the growth stays below 8% per step. With more compact links or a larger machine, 10 to 15% is a possible aim. At 50%, it is out of reach. The Black oracles come on top of this.</p>
-<p>The first real measure will come once the final position is closed and the second step is done. Until then, this table shows scenarios, not a result.</p>
+<p class="note">Formula: 200,000 × (1 + growth)<sup>47</sup>. Disk: about 3.3 bytes per position, measured on our files. Memory: about 25 bytes per proved position, with 6 proved positions for each one kept in the oracle.</p>
+<p><strong>What can be reached:</strong> the project’s computer has 30 GB of memory, or about 100 million oracle positions with the new prover. That is enough if the growth stays below about 14% per step. At 50%, it is out of reach. The Black oracles come on top of this.</p>
+<p><strong>First measure:</strong> 6.7% per step on average over the first 27, with jumps. Nothing guarantees that this pace will hold when pieces come back on the board: the table shows scenarios, not a forecast.</p>
 <h2>Where does the space go?</h2>
 <p>In trial O, stopped at {nb(1340342)} positions, 93% have 5 pieces or fewer. Only 112 positions have 7 or 8 pieces. This is why lemmas matter so much: these small endgames will serve at every step.</p>
 {tab(['Pieces','Useful positions in O'],[['Knight lemma',nb(279526)],['3 or 4',nb(212815)],['5',nb(753966)],['6',nb(93923)],['7 and 8','112']],(1,))}
@@ -145,3 +147,7 @@ page('trials.html','Trials and errors',f'''
 <h2>Running it again</h2>
 <p>The full logs are in <code>oracle/journaux/</code>, the settings in <code>oracle/essais/*.options</code>. <code>SPECS.en.md</code> describes the options.</p>
 ''')
+
+import sys; sys.path.insert(0,'scripts')
+import site_calcul
+page('compute.html','Compute',site_calcul.corps(False,nb,tab))
