@@ -26,6 +26,11 @@
 #include <numeric>
 #include <vector>
 
+#include <fcntl.h>
+#include <sys/mman.h>
+#include <sys/stat.h>
+#include <unistd.h>
+
 #include "memory.h"
 #include "misc.h"
 #include "thread.h"
@@ -177,8 +182,43 @@ static_assert(sizeof(Cluster) == 32, "Suboptimal Cluster size");
 // Sets the size of the transposition table, measured in megabytes.
 // Transposition table consists of clusters and each cluster consists
 // of ClusterSize number of TTEntry.
+void TranspositionTable::release() {
+    if (sharedBytes)
+        munmap(static_cast<void*>(table), sharedBytes);
+    else
+        aligned_large_pages_free(table);
+    table       = nullptr;
+    sharedBytes = 0;
+}
+
 void TranspositionTable::resize(usize mbSize, ThreadPool& threads) {
-    aligned_large_pages_free(table);
+    release();
+
+    // Several engine processes can share one table: the file named by LAF_SHARED_TT
+    // (in /dev/shm) is mapped as it is and never cleared. Its size is fixed by whoever
+    // creates it. Probes and stores already tolerate races between threads.
+    if (const char* path = std::getenv("LAF_SHARED_TT"))
+    {
+        struct stat st;
+        int         fd = open(path, O_RDWR);
+        if (fd < 0 || fstat(fd, &st) || st.st_size < 1 << 20)
+        {
+            std::cerr << "Cannot open shared transposition table " << path << std::endl;
+            exit(EXIT_FAILURE);
+        }
+        clusterCount = usize(st.st_size) / sizeof(Cluster);
+        sharedBytes  = clusterCount * sizeof(Cluster);
+        void* mem    = mmap(nullptr, sharedBytes, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);
+        close(fd);
+        if (mem == MAP_FAILED)
+        {
+            std::cerr << "Cannot map shared transposition table " << path << std::endl;
+            exit(EXIT_FAILURE);
+        }
+        table       = static_cast<Cluster*>(mem);
+        generation8 = 0;
+        return;
+    }
 
     clusterCount  = mbSize * 1024 * 1024 / sizeof(Cluster);
     usize ttBytes = clusterCount * sizeof(Cluster);
@@ -201,6 +241,8 @@ void TranspositionTable::resize(usize mbSize, ThreadPool& threads) {
 
 // Initializes the entire transposition table to zero, in a multi-threaded way
 void TranspositionTable::clear(ThreadPool& threads) {
+    if (sharedBytes)
+        return;
     generation8             = 0;
     const usize threadCount = threads.num_threads();
 
@@ -251,6 +293,9 @@ int TranspositionTable::hashfull(int maxAge) const {
 
 // Must be called at the beginning of each root search to track entry aging
 void TranspositionTable::new_search() {
+    // Processes sharing a table have no common clock: no aging, depth alone decides
+    if (sharedBytes)
+        return;
     ++generation8;
     // Don't overflow into the other bits of TTEntry::genBound8
     generation8 &= GENERATION_MASK;

@@ -42,7 +42,7 @@ cd oracle/fermes && xz -dk chaine-30.set.xz && ../../prouveur/prouveur verifie c
 ```
 
 `connues-27e` date de l'étape 27 : une partie des positions trouvées depuis pour l'étape 31 n'est pas dans le dépôt et sera à refaire.
-`prouveur/front.sh NOM BASE.set FEN [fils] [secondes]` étudie ensemble des positions qui dépendent les unes des autres (fichiers `NOM.front`, `.acquis`, `.bannies`, `.finales` ; relancer reprend où on en était). C'est la méthode en cours sur l'étape 31, pas encore fermée. Avec `COUPE="coupe 300"`, une position jugée à +3 ou plus par le moteur devient une feuille `F` à finir : le résultat est conditionnel, ce n'est pas une preuve.
+`prouveur/front.sh NOM BASE.set FEN [fils] [secondes]` étudie ensemble des positions qui dépendent les unes des autres (fichiers `NOM.front`, `.acquis`, `.bannies`, `.finales` ; relancer reprend où on en était). C'est la méthode en cours sur l'étape 31, pas encore fermée. Avec `COUPE="coupe 300"`, une position jugée à +3 ou plus par le moteur devient une feuille `F` à finir : le résultat est conditionnel, ce n'est pas une preuve. Tous les moteurs partagent une table de hachage dans `/dev/shm` (4 Go, `TABLE=2G` pour en changer) : il faut un moteur recompilé avec `./construire.sh`. `scripts/portes.py FICHIER.front FINALE` liste les entrées d'une finale.
 
 `prouveur/prouveur_par.cpp` est une version parallèle expérimentale (option `groupes G`) pour une machine à beaucoup de cœurs. Une version antérieure a été vérifiée sans erreur ; les derniers changements ont seulement été compilés.
 

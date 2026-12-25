@@ -4,9 +4,9 @@
 <header><nav><span class="titre">Solving Los Alamos chess</span><a href="index.html">Home</a><a href="method.html">Method</a><a href="sizes.html">Sizes</a><a href="trials.html">Trials and errors</a><a href="compute.html">Compute</a><a href="log.html" aria-current=page>Log</a><a href="../journal.html" lang="fr">Français</a></nav></header>
 <main>
 <h1>Log</h1>
-<p class="chapeau">What was done, in order, failures included. Last update: 25 December 2026, 11:45 am.</p>
+<p class="chapeau">What was done, in order, failures included. Last update: 25 December 2026, 8:45 pm.</p>
 <div class="etat"><p><strong>30 of 48 positions proved.</strong> The 31st is not closed.</p>
-<p>Proved outright: 11 of its 16 Black moves. Conditionally, see below: 15 of 16. The missing one is the knight move Nc6.</p></div>
+<p>Proved outright: 11 of its 16 Black moves. Conditionally, see below: 15 of 16. The missing one is the knight move Nc6, which will be settled together with position 32.</p></div>
 <h2>22 and 23 December: the first method</h2>
 <p>Twenty-two trials on the final position of the model game, and none of them closed. The engine decided which branches to drop. Details are on the <a href="trials.html">Trials and errors</a> page.</p>
 <h2>24 December: a new prover</h2>
@@ -36,7 +36,7 @@
 <p>The engine keeps its calculations in memory. The idea: let it think for 30 seconds about a position with many pieces, then ask it the short questions that follow from it. A test on 5 positions with 13 or 14 pieces, against a 5-second reference search:</p>
 <div class="defile"><table><thead><tr><th>Question asked</th><th>Engine</th><th class="n">Same first move</th><th class="n">Average score gap</th><th class="n">Depth</th></tr></thead><tbody><tr><td>One ply further</td><td>cold</td><td class="n">13 of 20</td><td class="n">77</td><td class="n">16.1</td></tr><tr><td></td><td>prepared</td><td class="n">16 of 20</td><td class="n">38</td><td class="n">17.9</td></tr><tr><td>Three plies further</td><td>cold</td><td class="n">10 of 20</td><td class="n">64</td><td class="n">15.6</td></tr><tr><td></td><td>prepared</td><td class="n">13 of 20</td><td class="n">43</td><td class="n">17.2</td></tr></tbody></table></div>
 <p class="note">Gap in hundredths of a pawn. The sample is small, and the prepared engine also had more memory (512 MB against 64), so part of the gain may come from that.</p>
-<p>The prover now lets the engine think for 5 seconds from 10 pieces up, and 30 seconds from 12 pieces up. The effect on total time is still to be measured.</p>
+<p>The prover was therefore meant to let the engine think for 5 seconds from 10 pieces up, and 30 seconds from 12 pieces up. In fact a flaw cancelled this: see the evening of 25 December.</p>
 <h2>25 December, 11:40 am: what each rule brings</h2>
 <h3>The costliest flaw: checkmates not recognised</h3>
 <p>When White gives mate, nothing is left to prove. The regular tidying of the list did not know that: it thought the position had no answer and reopened it, along with everything that relied on it. No proof was wrong, but the same work was done over and over. With the flaw fixed, on a copy, the list went from 1,045 to 278 open positions, and from 20,490 to 1,167 positions to keep track of.</p>
@@ -51,11 +51,25 @@
 <p>This is what empties the list best. Each time, the whole endgame hung on a few entry doors:</p>
 <div class="defile"><table><thead><tr><th>Forbidden endgame</th><th class="n">Doors</th><th class="n">Open before</th><th class="n">Open after</th></tr></thead><tbody><tr><td>Position 31: rook and two pawns against rook and knight</td><td class="n">10</td><td class="n">1,277</td><td class="n">65</td></tr><tr><td>Position 31: rook, knight and pawn each, and the same without the white pawn</td><td class="n">1</td><td class="n">478</td><td class="n">74</td></tr><tr><td>Position 32: rook and two pawns against rook and knight</td><td class="n">1</td><td class="n">171</td><td class="n">56</td></tr></tbody></table></div>
 <p>The second case is a balanced endgame. It was not bad for White, only too long to go through: 15,124 positions for a single entry move.</p>
-<h2>25 December, 11:41 am: where things stand</h2>
-<div class="defile"><table><thead><tr><th>Measure, at 11:41 am</th><th class="n">Value</th></tr></thead><tbody><tr><td>Positions proved and verified</td><td class="n">23,379,233</td></tr><tr><td>Positions settled since, to be verified again at the end</td><td class="n">about 5,173,000</td></tr><tr><td>Positions still open for position 31</td><td class="n">84, of which 65 have 10 to 14 pieces</td></tr><tr><td>F leaves in the conditional oracle, position 31</td><td class="n">399</td></tr></tbody></table></div>
-<p>The number of open positions rises and falls in waves: opening a large position brings up endgames, which then close. The 65 large positions are what measures the road left. There were 32 at 8:42 am: a position ruled out at 9:17 reopened several hundred, most of them settled since.</p>
+<h2>25 December, evening: a shortcut, and a table that kept being emptied</h2>
+<h3>One position to close instead of two</h3>
+<p>One answer was missing, to the Black move Nc6 in position 31. Almost two minutes of thinking gave six replies judged equal. One of them, Nc2, leads <strong>exactly to position 32</strong> of the model game. And if Black then plays Ne5, Nd4 leads back to position 31.</p>
+<p>So closing position 32 is enough: position 31 closes with it. The verifier confirmed it: out of 28.9 million positions, only 6 Black moves are still missing, all in position 32. An assumption made the night before was removed on the way, and nothing depends on it any more.</p>
+<h3>An endgame entered by mistake, through a single move</h3>
+<p>The list was stuck on endgames with 10 pieces. Tracing them back leads to a single move, played with 13 pieces on the board, that left White a pawn down. Three copies, four minutes each, from the same state:</p>
+<div class="defile"><table><thead><tr><th>Copy of position 32</th><th class="n">Open at the end</th><th class="n">of which 10 pieces or more</th></tr></thead><tbody><tr><td>No change</td><td class="n">107</td><td class="n">71</td></tr><tr><td>Without the 10-piece endgame</td><td class="n">57</td><td class="n">50</td></tr><tr><td><strong>Without the pawn-down endgame</strong></td><td class="n"><strong>39</strong></td><td class="n"><strong>36</strong></td></tr></tbody></table></div>
+<h3>The preparatory think was useless</h3>
+<p><strong>Correction to what is written above, at 9:30 am.</strong> The prover sent a setting to the engine before every question, and that setting emptied its table. The engine forgot everything it had just prepared. The morning’s test was right, but it did not go through the prover. After 10 seconds of preparation, a short question reaches depth 35 with this flaw, and 47 without it.</p>
+<p>The flaw is fixed, and the idea goes further:</p>
+<ul><li><strong>A shared table.</strong> All engines share one 4 GB table, kept for the whole step. What one computes helps the others.</li>
+<li><strong>A long think at the start of each step:</strong> two minutes on the position, then 20 seconds on each Black move still without an answer.</li>
+<li><strong>More time at the top of the tree:</strong> 4 seconds per question instead of 0.4 from 13 pieces up.</li></ul>
+<p class="note">Test on 15 questions: an engine that benefits from another’s work goes 2.5 levels deeper on average (20.2 against 17.7). Its first move does not match the reference more often: 9 times out of 15, against 11. The effect on total time is not known yet.</p>
+<h2>25 December, 8:41 pm: where things stand</h2>
+<div class="defile"><table><thead><tr><th>Measure, at 8:41 pm</th><th class="n">Value</th></tr></thead><tbody><tr><td>Positions proved and verified</td><td class="n">23,379,233</td></tr><tr><td>Positions settled since, to be verified again at the end</td><td class="n">about 11,262,000</td></tr><tr><td>Positions still open for position 32, which also closes 31</td><td class="n">179, of which 23 have 13 to 16 pieces</td></tr><tr><td>F leaves in the conditional base</td><td class="n">1,147 at most</td></tr></tbody></table></div>
+<p>The number of open positions rises and falls in waves: opening a large position brings up endgames, which then close. The 23 largest are what measures the road left, and they have not been studied yet. The computer was off from 12:20 to 6:25 pm: no result lost, but six hours of computing missed.</p>
 <h2>Next</h2>
-<ol><li>Empty the list, verify everything again and close position 31 conditionally.</li><li>Climb to the first move of the model game.</li><li>Prove the F leaves that were set aside.</li><li>Do the same work for Black, against each of White’s 10 first moves.</li></ol>
+<ol><li>Empty the list, verify everything again and close positions 31 and 32 conditionally.</li><li>Climb to the first move of the model game.</li><li>Prove the F leaves that were set aside.</li><li>Do the same work for Black, against each of White’s 10 first moves.</li></ol>
 </main>
 <footer>Status on 25 December 2026. Engine derived from Stockfish, GPL v3 licence. Sources and data: <a href="https://github.com/frprost/LosAlamosChess">project repository</a>.</footer>
 <script src="../plateau.js"></script></body></html>

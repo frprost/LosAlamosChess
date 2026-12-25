@@ -3,9 +3,9 @@ def corps(fr, nb, tab, fig):
     PORTE = '3r2/3n2/P3R1/1P2k1/1K3N/6'
     if fr: return f'''
 <h1>Journal</h1>
-<p class="chapeau">Ce qui a été fait, dans l’ordre, avec les échecs. Dernière mise à jour : 25 décembre 2026, 11 h 45.</p>
+<p class="chapeau">Ce qui a été fait, dans l’ordre, avec les échecs. Dernière mise à jour : 25 décembre 2026, 20 h 45.</p>
 <div class="etat"><p><strong>30 positions prouvées sur 48.</strong> La 31<sup>e</sup> n’est pas fermée.</p>
-<p>Prouvé pour de bon : 11 de ses 16 coups noirs. Sous condition, voir plus bas : 15 sur 16. Il manque le coup de cavalier Cc6.</p></div>
+<p>Prouvé pour de bon : 11 de ses 16 coups noirs. Sous condition, voir plus bas : 15 sur 16. Il manque le coup de cavalier Cc6, qui se réglera avec la position 32.</p></div>
 <h2>22 et 23 décembre : la première méthode</h2>
 <p>Vingt-deux essais sur la position finale de la partie modèle, sans en fermer un seul. Le moteur y décidait quelles branches abandonner. Le détail est sur la page <a href="essais.html">Essais et erreurs</a>.</p>
 <h2>24 décembre : un nouveau prouveur</h2>
@@ -40,7 +40,7 @@ def corps(fr, nb, tab, fig):
 <p>Le moteur garde ses calculs en mémoire. L’idée : le laisser réfléchir 30 secondes sur une position chargée, puis lui poser les questions courtes qui en découlent. Essai sur 5 positions de 13 ou 14 pièces, comparé à une réflexion de référence de 5 secondes :</p>
 {tab(['Question posée','Moteur','Même premier coup','Écart moyen de note','Profondeur'],[['Un demi-coup plus loin','à froid','13 sur 20','77','16,1'],['','préparé','16 sur 20','38','17,9'],['Trois demi-coups plus loin','à froid','10 sur 20','64','15,6'],['','préparé','13 sur 20','43','17,2']],(2,3,4))}
 <p class="note">Écart en centièmes de pion. L’échantillon est petit, et le moteur préparé avait aussi plus de mémoire (512 Mo contre 64) : une partie du gain peut venir de là.</p>
-<p>Le prouveur fait donc maintenant réfléchir le moteur 5 secondes à partir de 10 pièces, et 30 secondes à partir de 12. L’effet sur la durée totale reste à mesurer.</p>
+<p>Le prouveur devait donc faire réfléchir le moteur 5 secondes à partir de 10 pièces, et 30 secondes à partir de 12. En fait, un défaut annulait cet effet : voir le soir du 25 décembre.</p>
 <h2>25 décembre, 11 h 40 : ce que chaque règle fait gagner</h2>
 <h3>Le défaut le plus coûteux : des mats non reconnus</h3>
 <p>Quand les Blancs font mat, il n’y a plus rien à prouver. Le tri régulier de la liste l’ignorait : il croyait la position sans réponse, la rouvrait, et avec elle tout ce qui en dépendait. Aucune preuve n’était fausse, mais le même travail était refait sans fin. Une fois le défaut corrigé, sur une copie, la liste est passée de 1 045 à 278 positions ouvertes, et de 20 490 à 1 167 positions à suivre.</p>
@@ -55,21 +55,35 @@ def corps(fr, nb, tab, fig):
 <p>C’est ce qui vide le mieux la liste. À chaque fois, la finale entière dépendait de quelques portes d’entrée :</p>
 {tab(['Finale interdite','Portes','Ouvertes avant','Ouvertes après'],[['Position 31 : tour et deux pions contre tour et cavalier','10',nb(1277),'65'],['Position 31 : tour, cavalier et pion de chaque côté, et la même sans le pion blanc','1','478','74'],['Position 32 : tour et deux pions contre tour et cavalier','1','171','56']],(1,2,3))}
 <p>Le deuxième cas est une finale équilibrée. Elle n’était pas mauvaise pour les Blancs, seulement trop longue à parcourir : {nb(15124)} positions pour un seul coup d’entrée.</p>
-<h2>25 décembre à 11 h 41 : où on en est</h2>
-{tab(['Mesure, à 11 h 41','Valeur'],[
+<h2>25 décembre, le soir : un raccourci, et une table qui se vidait</h2>
+<h3>Une seule position à fermer pour deux</h3>
+<p>Il manquait une réponse au coup noir Cc6 dans la position 31. Près de deux minutes de réflexion ont donné six réponses jugées égales. L’une, Cc2, mène <strong>exactement à la position 32</strong> de la partie modèle. Et si les Noirs y jouent Ce5, Cd4 ramène à la position 31.</p>
+<p>Il suffit donc de fermer la position 32 : la 31 se ferme avec elle. Le vérificateur l’a confirmé : sur 28,9 millions de positions, il ne manque plus que 6 coups noirs, tous dans la position 32. Une supposition faite la nuit précédente a été retirée au passage, plus rien n’en dépend.</p>
+<h3>Une finale prise par erreur, un seul coup en cause</h3>
+<p>La liste stagnait sur des finales à 10 pièces. En remontant, on arrive à un seul coup, joué à 13 pièces, qui laissait les Blancs avec un pion de moins. Trois copies, quatre minutes chacune, depuis le même état :</p>
+{tab(['Copie de la position 32','Ouvertes à la fin','dont 10 pièces et plus'],[['Sans changement','107','71'],['Sans la finale à 10 pièces','57','50'],['<strong>Sans la finale à un pion de moins</strong>','<strong>39</strong>','<strong>36</strong>']],(1,2))}
+<h3>La réflexion préparatoire ne servait à rien</h3>
+<p><strong>Correction de ce qui est écrit plus haut, à 9 h 30.</strong> Le prouveur renvoyait un réglage au moteur avant chaque question, et ce réglage vidait sa table. Le moteur oubliait donc tout ce qu’il venait de préparer. L’essai du matin était juste, mais il n’utilisait pas le prouveur. Après 10 secondes de préparation, une question courte atteint la profondeur 35 avec ce défaut, et 47 sans.</p>
+<p>Le défaut est corrigé, et l’idée va plus loin :</p>
+<ul><li><strong>Une table commune.</strong> Tous les moteurs partagent la même table de 4 Go, gardée pendant toute l’étape. Ce que l’un calcule sert aux autres.</li>
+<li><strong>Une longue réflexion au début de chaque étape :</strong> deux minutes sur la position, puis 20 secondes sur chaque coup noir encore sans réponse.</li>
+<li><strong>Plus de temps en haut de l’arbre :</strong> 4 secondes par question au lieu de 0,4 à partir de 13 pièces.</li></ul>
+<p class="note">Essai sur 15 questions : un moteur qui profite du travail d’un autre va 2,5 niveaux plus profond en moyenne (20,2 contre 17,7). Son premier coup n’est pas plus souvent celui de la référence : 9 fois sur 15, contre 11. L’effet sur la durée totale n’est pas encore connu.</p>
+<h2>25 décembre à 20 h 41 : où on en est</h2>
+{tab(['Mesure, à 20 h 41','Valeur'],[
 ['Positions prouvées et vérifiées',nb(23379233)],
-['Positions acquises depuis, à revérifier à la fin','environ '+nb(5173000)],
-['Positions encore ouvertes pour la position 31','84, dont 65 de 10 à 14 pièces'],
-['Feuilles F de l’oracle sous condition, position 31','399']],(1,))}
-<p>Le nombre de positions ouvertes monte et descend par vagues : ouvrir une grosse position fait apparaître des finales, qui se ferment ensuite. Ce sont les 65 grosses positions qui mesurent le chemin restant. Elles étaient 32 à 8 h 42 : une position rayée à 9 h 17 en a rouvert plusieurs centaines, réglées depuis pour la plupart.</p>
+['Positions acquises depuis, à revérifier à la fin','environ '+nb(11262000)],
+['Positions encore ouvertes pour la position 32, qui ferme aussi la 31','179, dont 23 de 13 à 16 pièces'],
+['Feuilles F dans la base sous condition','1 147 au plus']],(1,))}
+<p>Le nombre de positions ouvertes monte et descend par vagues : ouvrir une grosse position fait apparaître des finales, qui se ferment ensuite. Ce sont les 23 plus grosses qui mesurent le chemin restant, et elles ne sont pas encore étudiées. L’ordinateur s’est arrêté de 12 h 20 à 18 h 25 : aucun résultat perdu, mais six heures de calcul en moins.</p>
 <h2>Ensuite</h2>
-<ol><li>Vider la liste, revérifier l’ensemble et fermer la position 31 sous condition.</li><li>Remonter jusqu’au premier coup de la partie modèle.</li><li>Prouver les feuilles F mises de côté.</li><li>Faire le même travail pour les Noirs, contre chacun des 10 premiers coups blancs.</li></ol>
+<ol><li>Vider la liste, revérifier l’ensemble et fermer les positions 31 et 32 sous condition.</li><li>Remonter jusqu’au premier coup de la partie modèle.</li><li>Prouver les feuilles F mises de côté.</li><li>Faire le même travail pour les Noirs, contre chacun des 10 premiers coups blancs.</li></ol>
 '''
     return f'''
 <h1>Log</h1>
-<p class="chapeau">What was done, in order, failures included. Last update: 25 December 2026, 11:45 am.</p>
+<p class="chapeau">What was done, in order, failures included. Last update: 25 December 2026, 8:45 pm.</p>
 <div class="etat"><p><strong>30 of 48 positions proved.</strong> The 31st is not closed.</p>
-<p>Proved outright: 11 of its 16 Black moves. Conditionally, see below: 15 of 16. The missing one is the knight move Nc6.</p></div>
+<p>Proved outright: 11 of its 16 Black moves. Conditionally, see below: 15 of 16. The missing one is the knight move Nc6, which will be settled together with position 32.</p></div>
 <h2>22 and 23 December: the first method</h2>
 <p>Twenty-two trials on the final position of the model game, and none of them closed. The engine decided which branches to drop. Details are on the <a href="trials.html">Trials and errors</a> page.</p>
 <h2>24 December: a new prover</h2>
@@ -104,7 +118,7 @@ def corps(fr, nb, tab, fig):
 <p>The engine keeps its calculations in memory. The idea: let it think for 30 seconds about a position with many pieces, then ask it the short questions that follow from it. A test on 5 positions with 13 or 14 pieces, against a 5-second reference search:</p>
 {tab(['Question asked','Engine','Same first move','Average score gap','Depth'],[['One ply further','cold','13 of 20','77','16.1'],['','prepared','16 of 20','38','17.9'],['Three plies further','cold','10 of 20','64','15.6'],['','prepared','13 of 20','43','17.2']],(2,3,4))}
 <p class="note">Gap in hundredths of a pawn. The sample is small, and the prepared engine also had more memory (512 MB against 64), so part of the gain may come from that.</p>
-<p>The prover now lets the engine think for 5 seconds from 10 pieces up, and 30 seconds from 12 pieces up. The effect on total time is still to be measured.</p>
+<p>The prover was therefore meant to let the engine think for 5 seconds from 10 pieces up, and 30 seconds from 12 pieces up. In fact a flaw cancelled this: see the evening of 25 December.</p>
 <h2>25 December, 11:40 am: what each rule brings</h2>
 <h3>The costliest flaw: checkmates not recognised</h3>
 <p>When White gives mate, nothing is left to prove. The regular tidying of the list did not know that: it thought the position had no answer and reopened it, along with everything that relied on it. No proof was wrong, but the same work was done over and over. With the flaw fixed, on a copy, the list went from 1,045 to 278 open positions, and from 20,490 to 1,167 positions to keep track of.</p>
@@ -119,13 +133,27 @@ def corps(fr, nb, tab, fig):
 <p>This is what empties the list best. Each time, the whole endgame hung on a few entry doors:</p>
 {tab(['Forbidden endgame','Doors','Open before','Open after'],[['Position 31: rook and two pawns against rook and knight','10',nb(1277),'65'],['Position 31: rook, knight and pawn each, and the same without the white pawn','1','478','74'],['Position 32: rook and two pawns against rook and knight','1','171','56']],(1,2,3))}
 <p>The second case is a balanced endgame. It was not bad for White, only too long to go through: {nb(15124)} positions for a single entry move.</p>
-<h2>25 December, 11:41 am: where things stand</h2>
-{tab(['Measure, at 11:41 am','Value'],[
+<h2>25 December, evening: a shortcut, and a table that kept being emptied</h2>
+<h3>One position to close instead of two</h3>
+<p>One answer was missing, to the Black move Nc6 in position 31. Almost two minutes of thinking gave six replies judged equal. One of them, Nc2, leads <strong>exactly to position 32</strong> of the model game. And if Black then plays Ne5, Nd4 leads back to position 31.</p>
+<p>So closing position 32 is enough: position 31 closes with it. The verifier confirmed it: out of 28.9 million positions, only 6 Black moves are still missing, all in position 32. An assumption made the night before was removed on the way, and nothing depends on it any more.</p>
+<h3>An endgame entered by mistake, through a single move</h3>
+<p>The list was stuck on endgames with 10 pieces. Tracing them back leads to a single move, played with 13 pieces on the board, that left White a pawn down. Three copies, four minutes each, from the same state:</p>
+{tab(['Copy of position 32','Open at the end','of which 10 pieces or more'],[['No change','107','71'],['Without the 10-piece endgame','57','50'],['<strong>Without the pawn-down endgame</strong>','<strong>39</strong>','<strong>36</strong>']],(1,2))}
+<h3>The preparatory think was useless</h3>
+<p><strong>Correction to what is written above, at 9:30 am.</strong> The prover sent a setting to the engine before every question, and that setting emptied its table. The engine forgot everything it had just prepared. The morning’s test was right, but it did not go through the prover. After 10 seconds of preparation, a short question reaches depth 35 with this flaw, and 47 without it.</p>
+<p>The flaw is fixed, and the idea goes further:</p>
+<ul><li><strong>A shared table.</strong> All engines share one 4 GB table, kept for the whole step. What one computes helps the others.</li>
+<li><strong>A long think at the start of each step:</strong> two minutes on the position, then 20 seconds on each Black move still without an answer.</li>
+<li><strong>More time at the top of the tree:</strong> 4 seconds per question instead of 0.4 from 13 pieces up.</li></ul>
+<p class="note">Test on 15 questions: an engine that benefits from another’s work goes 2.5 levels deeper on average (20.2 against 17.7). Its first move does not match the reference more often: 9 times out of 15, against 11. The effect on total time is not known yet.</p>
+<h2>25 December, 8:41 pm: where things stand</h2>
+{tab(['Measure, at 8:41 pm','Value'],[
 ['Positions proved and verified',nb(23379233)],
-['Positions settled since, to be verified again at the end','about '+nb(5173000)],
-['Positions still open for position 31','84, of which 65 have 10 to 14 pieces'],
-['F leaves in the conditional oracle, position 31','399']],(1,))}
-<p>The number of open positions rises and falls in waves: opening a large position brings up endgames, which then close. The 65 large positions are what measures the road left. There were 32 at 8:42 am: a position ruled out at 9:17 reopened several hundred, most of them settled since.</p>
+['Positions settled since, to be verified again at the end','about '+nb(11262000)],
+['Positions still open for position 32, which also closes 31','179, of which 23 have 13 to 16 pieces'],
+['F leaves in the conditional base','1,147 at most']],(1,))}
+<p>The number of open positions rises and falls in waves: opening a large position brings up endgames, which then close. The 23 largest are what measures the road left, and they have not been studied yet. The computer was off from 12:20 to 6:25 pm: no result lost, but six hours of computing missed.</p>
 <h2>Next</h2>
-<ol><li>Empty the list, verify everything again and close position 31 conditionally.</li><li>Climb to the first move of the model game.</li><li>Prove the F leaves that were set aside.</li><li>Do the same work for Black, against each of White’s 10 first moves.</li></ol>
+<ol><li>Empty the list, verify everything again and close positions 31 and 32 conditionally.</li><li>Climb to the first move of the model game.</li><li>Prove the F leaves that were set aside.</li><li>Do the same work for Black, against each of White’s 10 first moves.</li></ol>
 '''

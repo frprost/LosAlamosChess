@@ -541,7 +541,7 @@ static int split(Store& db, Work& tt, const Opt& o, const Board& b, u64& nodes, 
 }
 // AlamosFish en conseiller : il propose des coups blancs, il ne prouve jamais rien.
 struct Engine {
-    FILE *in, *out; pid_t pid;
+    FILE *in, *out; pid_t pid; int using_ = 0;          // nombre de fils déjà réglé : le renvoyer viderait la table du moteur
     explicit Engine(const string& path, int hash) {
         int a[2], b[2]; if (pipe(a) || pipe(b)) throw runtime_error("pipe");
         pid = fork();
@@ -550,7 +550,8 @@ struct Engine {
     }
     ~Engine() { fputs("quit\n", in); fclose(in); fclose(out); waitpid(pid, nullptr, 0); }
     vector<pair<int, string>> ask(const Board& b, int lines, int ms, int threads, int side = W) {
-        fprintf(in, "setoption name Threads value %d\nsetoption name MultiPV value %d\nposition fen %s\ngo movetime %d\n", threads, lines, b.fen(side).c_str(), ms); fflush(in);
+        if (threads != using_) { fprintf(in, "setoption name Threads value %d\n", threads); using_ = threads; }
+        fprintf(in, "setoption name MultiPV value %d\nposition fen %s\ngo movetime %d\n", lines, b.fen(side).c_str(), ms); fflush(in);
         vector<pair<int, string>> v(lines, {-99999, ""}); char l[8192];
         while (fgets(l, sizeof l, out)) {
             if (!strncmp(l, "bestmove", 8)) break;
@@ -790,6 +791,17 @@ static int front(Store& db, Work& tt, const Opt& o, Engine& e, const Board* root
     auto keep = [&] { { ofstream g(out + ".tmp"); db.each([&](const Key& k) { if (k.side() == B && !base.has(k)) put(g, k); }); } rename((out + ".tmp").c_str(), (out + ".front").c_str()); };
     vector<unique_ptr<Engine>> team; for (int i = 0; i < o.threads; i++) team.emplace_back(new Engine(o.engine, 256));
     double t0 = now(), told = t0, saved = t0; u64 n = 0, done = 0, asked = 0; int ret = 0;
+    // Début d'étape : avec une table commune à tous les moteurs, une longue réflexion sur la racine et sur ses réponses ouvertes sert à toute la suite.
+    if (root && getenv("LAF_DEPART") && pieces(*root) >= 13 && !todo.empty()) {
+        e.ask(*root, 1, 120000, o.threads, B); Move l[256], w[256]; int c = root->gen(B, l), k = 0;
+        for (int i = 0; i < c; i++) {
+            Board y = root->play(B, l[i]); int m = y.gen(W, w); bool ok = harmless(y) || (!m && !y.check(W));
+            for (int j = 0; j < m && !ok; j++) { Board z = y.play(W, w[j]); ok = harmless(z) || base.has(z.key(B)) || over(z); }
+            if (ok) continue;
+            auto a = e.ask(y, 6, 20000, o.threads); k++; cout << "  depart " << name(l[i]) << " :"; for (auto& [v, x] : a) cout << " " << x << " " << v; cout << endl;
+        }
+        cout << "  reflexion de depart : " << k << " reponses, " << int(now() - t0) << " s" << endl; told = now();
+    }
     while (!todo.empty()) {
         if (now() - t0 > o.guide) { ret = 1; break; }
         // Un lot de positions : le prouveur d'abord, puis tous les avis demandés ensemble, un moteur à un fil par question.
@@ -824,8 +836,9 @@ static int front(Store& db, Work& tt, const Opt& o, Engine& e, const Board* root
           auto loaded = [&](size_t j) { return pieces(Board::from(lot[j])) >= 10; };
           for (auto& x : team) th.emplace_back([&, g = x.get()] { for (size_t j; (j = next++) < lot.size();) {
               if (!loaded(j) || none_of(asks.begin(), asks.end(), [&](const Ask& a) { return a.at == j; })) continue;
-              Board b = Board::from(lot[j]); g->ask(b, 1, pieces(b) >= 12 ? 30000 : 5000, 1, B);
-              for (auto& a : asks) if (a.at == j) a.tips = g->ask(a.y, o.branch, o.think, 1); } });
+              Board b = Board::from(lot[j]); int big = pieces(b);
+              g->ask(b, 1, big >= 13 ? 60000 : big >= 12 ? 30000 : 5000, 1, B);
+              for (auto& a : asks) if (a.at == j) a.tips = big >= 13 ? g->ask(a.y, 10, 10 * o.think, 1) : g->ask(a.y, o.branch, o.think, 1); } });   // en haut de l'arbre, un bon choix évite des milliers de positions
           for (auto& x : th) x.join();
           th.clear(); next = 0;
           for (auto& x : team) th.emplace_back([&, g = x.get()] { for (size_t i; (i = next++) < asks.size();) if (!loaded(asks[i].at)) asks[i].tips = g->ask(asks[i].y, asks[i].y.men() <= 9 ? 2 * o.branch : o.branch, o.think, 1); });

@@ -83,7 +83,7 @@ struct TTWriter {
 class TranspositionTable {
 
    public:
-    ~TranspositionTable() { aligned_large_pages_free(table); }
+    ~TranspositionTable() { release(); }
 
     // Set TT size in MiB
     void resize(usize mbSize, ThreadPool& threads);
@@ -114,6 +114,9 @@ class TranspositionTable {
    private:
     friend struct TTEntry;
 
+    void release();
+
+    usize    sharedBytes = 0;  // non-zero: table mapped from the file named by LAF_SHARED_TT
     usize    clusterCount;
     Cluster* table = nullptr;
 
