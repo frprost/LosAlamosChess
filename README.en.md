@@ -42,6 +42,8 @@ cd oracle/fermes && xz -dk chaine-30.set.xz && ../../prouveur/prouveur verifie c
 ```
 
 `connues-27e` dates from step 27: some positions found since then for step 31 are not in the repository and will have to be redone.
+`prouveur/front.sh NAME BASE.set FEN [threads] [seconds]` studies together positions that depend on one another (files `NAME.front`, `.acquis`, `.bannies`, `.finales`; running it again resumes). This is the method in use on step 31, which is not closed yet. With `COUPE="coupe 300"`, a position the engine scores at +3 or more becomes an `F` leaf to be finished later: the result is conditional, not a proof.
+
 `prouveur/prouveur_par.cpp` is an experimental parallel version (option `groupes G`) for a machine with many cores. An earlier build was verified without errors; the latest changes have only been compiled.
 
 About 2 GB of memory is needed. Stopping during a step loses the work on that step since the last copy (`chaine.prouve`).

@@ -6,9 +6,15 @@
 //   prouveur chaine PREFIXE   [option valeur]... positions FICHIER   une position apres l'autre, en gardant tout
 //   prouveur reduit SORTIE.set [passes N] entree A.set [entree B.set]... fen FEN
 //   prouveur verifie A.set [fen FEN]
+//   prouveur front  NOM       [option valeur]... lemme BASE.set fen FEN
+//       étudie ensemble toutes les positions qui dépendent les unes des autres ; état dans NOM.front, .acquis, .bannies, .finales
+//   option coupe N : une position jugée à +N centipions ou plus par le moteur devient une feuille « F » à finir.
+//       Le résultat est alors conditionnel, ce n'est pas une preuve ; sans l'option, une base contenant des F est refusée.
 //   prouveur cles A.set                                        contrôle du codage des positions
 // Mémoire : bits N (table de 2^N cases au plus, 16 octets par case ; elle grandit selon le besoin),
 //   menage P (nettoyage au-delà de P % quand la table ne peut plus grandir), garde N (finales de N pièces ou moins).
+#include <map>
+#include <queue>
 #include "echecs.h"
 #include <atomic>
 #include <chrono>
@@ -27,6 +33,7 @@
 #include <memory>
 #include <mutex>
 #include <pthread.h>
+#include <thread>
 #include <unordered_map>
 #include <unordered_set>
 #include <vector>
@@ -117,12 +124,25 @@ struct Work {
         __atomic_store_n(&t[best].v, w, __ATOMIC_RELAXED); __atomic_store_n(&t[best].h, h ^ w, __ATOMIC_RELAXED);
     }
 };
+// Feuilles « à finir » : positions trait aux Noirs admises sur l'avis du moteur (option coupe), PAS prouvées.
+// Écrites « F fen score ». Un fichier qui en contient n'est lu qu'en mode coupe ou par verifie.
+static unordered_map<Key, int, KeyHash> leaves;
+static bool leavesAllowed = false;
+static void put(ostream& f, const Key& k) {
+    auto it = leaves.find(k); f << (it == leaves.end() ? "P " : "F ") << Board::from(k).fen(B);
+    if (it != leaves.end()) f << " ; " << it->second;
+    f << "\n";
+}
 static size_t load(Store& s, const string& file) {
     ifstream f(file); if (!f) throw runtime_error("illisible : " + file);
     string l; size_t n = 0;
     while (getline(f, l)) {
-        if (l.size() < 3 || l[0] != 'P') continue;
-        int side; Board b = Board::parse(l.substr(2), side);
+        if (l.size() < 3 || (l[0] != 'P' && l[0] != 'F')) continue;
+        int side; Board b = Board::parse(l.substr(2, l.find(" ;") - 2), side);
+        if (l[0] == 'F') {
+            if (!leavesAllowed) throw runtime_error("oracle sous condition refuse en mode preuve : " + file);
+            size_t at = l.find("; "); leaves[b.key(B)] = at == string::npos ? 0 : stoi(l.substr(at + 2));
+        }
         if (!side) throw runtime_error("trait aux Blancs : " + l);
         n += s.add(b.key(B)); if (s.full) s.fit(s.bits + 1);
     }
@@ -131,7 +151,7 @@ static size_t load(Store& s, const string& file) {
 static const int val[6] = {1, 3, 5, 9, 0, 0};
 static int material(const Board& b, int u) { int v = 0; for (int p = 0; p < 4; p++) v += val[p] * cnt(b.of(u, p)); return v; }
 
-struct Opt { int threads = 4, seconds = 300, bits = 28, tt = 26, depth = 1500, loss = 3, heavy = 1, passes = 20; u64 nodes = ~0ULL; vector<string> lemma, in; string fen, chain; int wide = 3; double slot = 60; int tries = 2; string out; int hash = 1024, prelude = 30000; int leaf = 20, guide = 7200, branch = 3, levels = 4, think = 2000; string engine; int from = 1, keep = 5, clean = 50, slice = 0, vary = 0, noise = 3, seed = 1; };
+struct Opt { int threads = 4, seconds = 300, bits = 28, tt = 26, depth = 1500, loss = 3, heavy = 1, passes = 20; u64 nodes = ~0ULL; vector<string> lemma, in; string fen, chain; int wide = 3; double slot = 60; int tries = 2; string out; int hash = 1024, prelude = 30000, cut = 0; int leaf = 20, guide = 7200, branch = 3, levels = 4, think = 2000; string engine; int from = 1, keep = 5, clean = 50, slice = 0, vary = 0, noise = 3, seed = 1; };
 
 // Positions admises provisoirement par le mode guidé : celles en cours d'étude (étage i, valeur i) et celles
 // qui en dépendent (valeur : le plus haut étage dont elles dépendent). Lecture seule pendant une recherche.
@@ -337,6 +357,7 @@ struct Policy {
         // Les choix forcés ou gratuits d'abord, les choix libres seulement quand il ne reste qu'eux.
         while (!todo.empty() || !later.empty()) {
             if (!todo.empty()) {
+                if (!leaves.empty() && leaves.count(todo.back())) { todo.pop_back(); continue; }   // feuille à finir : on s'arrête là
                 Board b = Board::from(todo.back()); todo.pop_back();
                 if (harmless(b)) continue;
                 Move l[256]; int n = b.gen(B, l); replies += n;
@@ -366,6 +387,7 @@ struct Policy {
                     }
                     c += 100.0 * fresh + 20 * cnt(z.c[B]) + 2 * nr;
                 }
+                if (!leaves.empty() && leaves.count(k)) c += 3000;     // une position prouvée vaut mieux qu'une feuille
                 c += (rng() % 1000) * (seed ? 0.004 : 0.0005);
                 if (c < cost) { cost = c; pk = k; found = true; }
             }
@@ -375,12 +397,13 @@ struct Policy {
         }
         return true;
     }
-    void save(const string& file) { ofstream f(file); for (auto& k : in.key) f << "P " << Board::from(k).fen(B) << "\n"; }
+    void save(const string& file) { ofstream f(file); for (auto& k : in.key) put(f, k); }
 };
 static bool verify(Store& s, const vector<Key>& keys, const Board* root) {
     u64 bad = 0, replies = 0;
     if (root && !s.has(root->key(B))) { cout << "racine absente" << endl; return false; }
     for (auto& k : keys) {
+        if (!leaves.empty() && leaves.count(k)) continue;
         Board b = Board::from(k); Move l[256], w[256]; int n = b.gen(B, l);
         for (int i = 0; i < n; i++) {
             Board y = b.play(B, l[i]); replies++;
@@ -390,6 +413,7 @@ static bool verify(Store& s, const vector<Key>& keys, const Board* root) {
             if (!ok && bad++ < 5) cout << "NON COUVERT " << b.fen(B) << " " << name(l[i]) << endl;
         }
     }
+    if (!leaves.empty()) cout << "SOUS CONDITION : " << leaves.size() << " feuilles a finir" << endl;
     cout << "verifie " << keys.size() << " positions " << replies << " coups noirs " << bad << " erreurs" << endl;
     return !bad;
 }
@@ -408,7 +432,7 @@ static Index reduce(Store& db, const Roots& roots, int passes, bool talk) {
     }
     return best;
 }
-static void save(const Index& x, const string& file) { ofstream f(file); for (auto& k : x.key) f << "P " << Board::from(k).fen(B) << "\n"; }
+static void save(const Index& x, const string& file) { ofstream f(file); for (auto& k : x.key) put(f, k); }
 // Ménage : on garde l'oracle des racines et toutes les petites finales prouvées. Les deux ensembles sont
 // fermés (une réponse n'augmente jamais le nombre de pièces), donc rien de gardé ne perd sa preuve.
 // Les positions trait aux Blancs se retrouvent en un coup : elles ne sont pas gardées.
@@ -455,7 +479,7 @@ static int prove(Store& db, Work& tt, Opt o, const Board& b, int side, u64& node
     }
 }
 static void dump(Store& db, const string& out) {
-    { ofstream g(out + ".tmp"); db.each([&](const Key& k) { if (k.side() == B) g << "P " << Board::from(k).fen(B) << "\n"; }); }
+    { ofstream g(out + ".tmp"); db.each([&](const Key& k) { if (k.side() == B) put(g, k); }); }
     rename((out + ".tmp").c_str(), (out + ".prouve").c_str());
 }
 // Chaque fil prend un coup noir différent, par tranches de temps doublées à chaque tour.
@@ -524,8 +548,8 @@ struct Engine {
         close(a[0]); close(b[1]); in = fdopen(a[1], "w"); out = fdopen(b[0], "r"); fprintf(in, "setoption name Hash value %d\n", hash); fflush(in);
     }
     ~Engine() { fputs("quit\n", in); fclose(in); fclose(out); waitpid(pid, nullptr, 0); }
-    vector<pair<int, string>> ask(const Board& b, int lines, int ms, int threads) {
-        fprintf(in, "setoption name Threads value %d\nsetoption name MultiPV value %d\nposition fen %s\ngo movetime %d\n", threads, lines, b.fen(W).c_str(), ms); fflush(in);
+    vector<pair<int, string>> ask(const Board& b, int lines, int ms, int threads, int side = W) {
+        fprintf(in, "setoption name Threads value %d\nsetoption name MultiPV value %d\nposition fen %s\ngo movetime %d\n", threads, lines, b.fen(side).c_str(), ms); fflush(in);
         vector<pair<int, string>> v(lines, {-99999, ""}); char l[8192];
         while (fgets(l, sizeof l, out)) {
             if (!strncmp(l, "bestmove", 8)) break;
@@ -617,16 +641,26 @@ static int guided(Store& db, Work& tt, const Opt& o, Engine& e, const Board& b, 
             Board z = y.play(W, l[i]);
             if (auto it = loan.low.find(z.key(B)); harmless(z) || db.has(z.key(B))) got = INT_MAX; else if (it != loan.low.end()) got = max(got, it->second);
         }
-        if (got < 0) for (auto& [score, m] : e.ask(y, o.branch, level ? o.think : max(o.think, o.prelude), o.threads))
+        vector<pair<int, string>> tips;
+        auto cut = [&] {                                // gain net selon le moteur : feuille à finir plus tard
+            if (!o.cut || tips.empty() || tips[0].first < o.cut) return;
+            for (int i = 0; i < c && got < 0; i++) if (name(l[i]) == tips[0].second) {
+                Key z = y.play(W, l[i]).key(B); leaves[z] = tips[0].first; db.add(z); got = INT_MAX;
+                cout << pad << "  FEUILLE " << tips[0].second << " (" << tips[0].first << ") " << y.fen(W) << endl;
+            }
+        };
+        if (got < 0) { tips = e.ask(y, o.branch, o.think, o.threads); cut(); }
+        if (got < 0 && !level && o.prelude > o.think) { tips = e.ask(y, o.branch, o.prelude, o.threads); cut(); }
+        if (got < 0) for (auto& [score, m] : tips)
             for (int i = 0; i < c; i++) if (score >= -150 && name(l[i]) == m) {
-                Board z = y.play(W, l[i]); int u = uncovered(db, z); cs.push_back({3 * u - min(score, 900) / (score >= 150 ? 20 : 100), score, u, m, z});
+                Board z = y.play(W, l[i]); int u = uncovered(db, z); cs.push_back({o.cut ? u - score / 5 : 3 * u - min(score, 900) / (score >= 150 ? 20 : 100), score, u, m, z});
             }
         stable_sort(cs.begin(), cs.end(), [](const Cand& a, const Cand& b) { return a.cost < b.cost; });
         if (!level && (int)cs.size() > o.tries) cs.erase(cs.begin() + o.tries, cs.end());
         for (auto& x : cs) {
             cout << pad << "  conseil " << x.m << " (" << x.score << ", cout " << x.cost << ")" << endl;
             // Temps partagé : à la racine une part fixe par coup, plus bas la moitié du temps restant, sauf pour le dernier coup.
-            double t = now(), stop = !level ? min(end, t + o.slot * (x.open <= 1 ? 4 : x.open <= 3 ? 2 : 1)) : &x == &cs.back() ? end : t + (end - t) * (x.open <= 1 ? 0.9 : x.open <= 3 ? 0.75 : 0.5);
+            double t = now(), stop = !level ? min(end, t + o.slot * (x.open <= 1 ? 4 : x.open <= 3 ? 2 : 1)) : &x == &cs.back() ? end : t + (end - t) * (x.open <= 1 ? 0.9 : x.open <= 3 || (o.cut && x.score >= 100) ? 0.75 : o.cut ? 0.4 : 0.5);
             got = guided(db, tt, o, e, x.z, loan, nodes, stop);
             if (got >= 0 || now() > end) break;
         }
@@ -643,6 +677,149 @@ static int guided(Store& db, Work& tt, const Opt& o, Engine& e, const Board& b, 
     }
     loan.add(k, need); for (size_t i = mark; i < loan.stack.size(); i++) loan.low[loan.stack[i]] = need;
     cout << pad << "etage " << level << " ferme sous reserve de l'etage " << need << endl; return need;
+}
+// Mode front : un ensemble de positions supposées (feuilles, trait aux Noirs), étudiées ensemble. Chacune reçoit une réponse blanche
+// à chaque coup noir, prise dans la table ou ajoutée comme nouvelle supposition. Quand il n'en reste aucune, chaque position a une
+// réponse à tout dans l'ensemble : les Blancs ne perdent jamais, cycles compris. verifie contrôle exactement cela.
+// Une supposition que le moteur juge perdue est bannie (SORTIE.bannies) ; au redémarrage, ce qui s'appuyait dessus redevient ouvert.
+static int front(Store& db, Work& tt, const Opt& o, Engine& e, const Board* root, const string& out) {
+    Store base(20); db.each([&](const Key& k) { if (k.side() == B) { base.add(k); if (base.full) base.fit(base.bits + 1); } });
+    unordered_set<Key, KeyHash> banned; string l; int sd;
+    // SORTIE.finales : finales entières interdites aux Blancs, par exemple « KRPPvkq ».
+    unordered_set<string> classes; { ifstream f(out + ".finales"); while (getline(f, l)) classes.insert(l); }
+    auto ending = [](const Key& k) {
+        string f = Board::from(k).fen(B), x; f = f.substr(0, f.find(' '));
+        for (char c : string("KQRNPvkqrnp")) if (c == 'v') x += 'v'; else for (char d : f) if (d == c) x += c;
+        return x;
+    };
+    auto barred = [&](const Key& k) { return banned.count(k) || (!classes.empty() && classes.count(ending(k))); };
+    { ifstream f(out + ".bannies"); while (getline(f, l)) if (l.size() > 9) banned.insert(Board::parse(l, sd).key(B)); }
+    size_t sure = 0; { ifstream f(out + ".acquis"); while (getline(f, l)) if (l.size() > 9) { Key k = Board::parse(l.substr(2), sd).key(B); sure += base.add(k); if (base.full) base.fit(base.bits + 1); db.add(k); if (db.full) db.fit(db.bits + 1); } }
+    vector<Key> got; size_t undone = 0;
+    { ifstream f(out + ".front"); while (getline(f, l)) if (l.size() > 9) {
+        Key k = Board::parse(l.substr(2, l.find(" ;") - 2), sd).key(B); if ((l[0] == 'F' && barred(k)) || base.has(k)) continue;
+        got.push_back(k); db.add(k); if (db.full) db.fit(db.bits + 1); if (l[0] == 'F') leaves[k] = 0; } }
+    for (auto& k : got) if (!leaves.count(k) && uncovered(db, Board::from(k))) { leaves[k] = 0; undone++; }
+    auto pieces = [](const Board& b) { return cnt(b.c[W] | b.c[B]); };
+    using Item = pair<pair<int, long>, Key>; auto after = [](const Item& a, const Item& b) { return a.first > b.first; };
+    priority_queue<Item, vector<Item>, decltype(after)> todo(after); long seq = 0;
+    auto push = [&](const Key& k) { Board b = Board::from(k); todo.push({{3 * pieces(b) + uncovered(db, b), --seq}, k}); };
+    if (root && !db.has(root->key(B))) { Key k = root->key(B); db.add(k); leaves[k] = 0; }
+    // Mise au net. 1) Ce qui a réponse à tout sans passer par une supposition ouverte est acquis pour de bon (cycles compris).
+    // 2) Du reste, on ne garde que ce qui sert à la racine ; une position gardée à laquelle il manque une réponse est ouverte.
+    function<void()> settle = [&] {
+        double t = now(); unordered_set<Key, KeyHash> own, s, aside; db.each([&](const Key& x) { if (x.side() == B && !base.has(x)) { if (!barred(x)) own.insert(x); else if (!leaves.count(x)) aside.insert(x); } });
+        // Interdire une finale empêche d'y ajouter des suppositions ; ce que le prouveur y a prouvé reste bon à prendre.
+        for (auto& x : own) if (!leaves.count(x)) s.insert(x);
+        s.insert(aside.begin(), aside.end());
+        auto covers = [&](const Board& b, auto has) {
+            Move l[256], w[256]; int c = b.gen(B, l);
+            for (int i = 0; i < c; i++) {
+                Board y = b.play(B, l[i]); if (harmless(y)) continue;
+                int m = y.gen(W, w); bool ok = !m && !y.check(W);
+                for (int j = 0; j < m && !ok; j++) { Board z = y.play(W, w[j]); ok = harmless(z) || has(z.key(B)); }
+                if (!ok) return false;
+            }
+            return true;
+        };
+        for (bool go = true; go;) {
+            vector<Key> v(s.begin(), s.end()); vector<char> bad(v.size()); vector<thread> th;
+            for (int i = 0; i < o.threads; i++) th.emplace_back([&, i] { for (size_t j = i; j < v.size(); j += o.threads) bad[j] = !covers(Board::from(v[j]), [&](const Key& x) { return base.has(x) || s.count(x); }); });
+            for (auto& x : th) x.join();
+            go = false; for (size_t j = 0; j < v.size(); j++) if (bad[j]) { s.erase(v[j]); go = true; }
+        }
+        { ofstream f(out + ".acquis", ios::app); for (auto& x : s) { f << "P " << Board::from(x).fen(B) << "\n"; base.add(x); if (base.full) base.fit(base.bits + 1); } }
+        sure += s.size();
+        size_t saved = 0, kept = 0; for (auto& x : s) (own.count(x) ? kept : saved)++;
+        for (auto it = leaves.begin(); it != leaves.end();) if (own.count(it->first) || !base.has(it->first)) it = leaves.erase(it); else ++it;
+        db.reset({}, max(db.bits, base.bits)); base.each([&](const Key& x) { db.add(x); });
+        vector<Key> need; unordered_set<Key, KeyHash> in; size_t opened = 0;
+        auto want = [&](const Key& x) { if (in.insert(x).second) need.push_back(x); };
+        if (root && !base.has(root->key(B))) want(root->key(B));
+        while (!todo.empty()) todo.pop();
+        for (size_t i = 0; i < need.size(); i++) {
+            Board b = Board::from(need[i]); Move l[256], w[256]; int c = b.gen(B, l); bool miss = false;
+            for (int j = 0; j < c; j++) {
+                Board y = b.play(B, l[j]); if (harmless(y)) continue;
+                int m = y.gen(W, w), best = !m && !y.check(W) ? 9 : 0; Key pick{};
+                for (int q = 0; q < m && best < 9; q++) {
+                    Board z = y.play(W, w[q]); Key x = z.key(B);
+                    int v = harmless(z) || base.has(x) || in.count(x) ? 9 : own.count(x) ? 1 : 0;
+                    if (v > best) { best = v; pick = x; }
+                }
+                if (!best) miss = true; else if (best == 1) want(pick);
+            }
+            if (miss) { leaves[need[i]] = 0; opened++; }
+        }
+        // Une finale où les Blancs ont au moins 2 points de moins et qui prolifère est interdite : ils doivent passer ailleurs.
+        { map<string, int> many; for (auto& x : need) { Board b = Board::from(x); if (material(b, B) - material(b, W) >= 2) many[ending(x)]++; }
+          bool more = false; for (auto& [f, c] : many) if (c > 800) { classes.insert(f); ofstream(out + ".finales", ios::app) << f << "\n"; cout << "  finale interdite " << f << " (" << c << ")" << endl; more = true; }
+          if (more) { for (auto& x : own) db.add(x); for (auto& x : need) if (leaves.count(x)) db.add(x); settle(); return; } }
+        for (auto& x : need) db.add(x);
+        for (auto& x : need) if (leaves.count(x)) push(x);
+        cout << "  mise au net : acquises " << s.size() << " (total " << sure << "), utiles " << need.size() << " sur " << own.size() - kept << ", finales interdites " << saved << " gardees sur " << aside.size() << ", ouvertes " << opened << ", " << now() - t << " s" << endl;
+    };
+    settle();
+    cout << "front : repris " << got.size() << ", rouverts " << undone << ", bannies " << banned.size() << ", a traiter " << todo.size() << endl;
+    auto keep = [&] { { ofstream g(out + ".tmp"); db.each([&](const Key& k) { if (k.side() == B && !base.has(k)) put(g, k); }); } rename((out + ".tmp").c_str(), (out + ".front").c_str()); };
+    vector<unique_ptr<Engine>> team; for (int i = 0; i < o.threads; i++) team.emplace_back(new Engine(o.engine, 64));
+    double t0 = now(), told = t0, saved = t0; u64 n = 0, done = 0, asked = 0; int ret = 0;
+    while (!todo.empty()) {
+        if (now() - t0 > o.guide) { ret = 1; break; }
+        // Un lot de positions : le prouveur d'abord, puis tous les avis demandés ensemble, un moteur à un fil par question.
+        struct Ask { size_t at; Board y; vector<pair<int, string>> tips; }; vector<Key> lot; vector<Ask> asks;
+        while (!todo.empty() && lot.size() < team.size()) { Key k = todo.top().second; todo.pop(); if (leaves.count(k) && find(lot.begin(), lot.end(), k) == lot.end()) lot.push_back(k); }
+        auto free1 = [&](const Board& y) {
+            Move w[256]; int c = y.gen(W, w); bool ok = harmless(y) || (!c && !y.check(W));
+            for (int i = 0; i < c && !ok; i++) { Board z = y.play(W, w[i]); ok = harmless(z) || db.has(z.key(B)); }
+            return ok;
+        };
+        // Les Blancs ont moins de matériel : le moteur juge d'abord la position elle-même, trait aux Noirs. Perdue, elle est bannie sans étude.
+        vector<char> bad(lot.size());
+        { atomic<size_t> next{0}; vector<thread> th;
+          for (auto& x : team) th.emplace_back([&, g = x.get()] { for (size_t j; (j = next++) < lot.size();) {
+              Board b = Board::from(lot[j]); if (material(b, B) <= material(b, W)) continue;
+              auto a = g->ask(b, 1, 2 * o.think, 1, B); if (!a.empty() && a[0].first >= 70) bad[j] = 1; } });
+          for (auto& x : th) x.join(); }
+        for (size_t j = 0; j < lot.size(); j++) {
+            Board b = Board::from(lot[j]); if (bad[j] || !uncovered(db, b)) continue;
+            Opt q = o; q.seed = int(now() * 1000) & 0xffffff; vector<Board> open; split(db, tt, q, b, n, {}, &open, nullptr);
+            Move l[256]; int c = b.gen(B, l); for (int i = 0; i < c; i++) { Board y = b.play(B, l[i]); if (!free1(y)) asks.push_back({j, y, {}}); }
+        }
+        { atomic<size_t> next{0}; vector<thread> th;
+          for (auto& x : team) th.emplace_back([&, g = x.get()] { for (size_t i; (i = next++) < asks.size();) asks[i].tips = g->ask(asks[i].y, o.branch, o.think, 1); });
+          for (auto& x : th) x.join(); }
+        asked += asks.size();
+        for (auto& x : asks) {
+            const Board& y = x.y; if (bad[x.at] || free1(y)) continue;
+            Move w[256]; int c = y.gen(W, w), best = INT_MAX; Key pick{};
+            for (int again = 0; again < 2 && best == INT_MAX; again++) {          // avant de bannir, une réflexion bien plus longue
+                if (again) { x.tips = e.ask(y, o.branch, 8 * o.think, o.threads); asked++; }
+                for (auto& [score, m] : x.tips) for (int i = 0; i < c; i++) if (score >= -40 && name(w[i]) == m) {
+                    Board z = y.play(W, w[i]); Key k = z.key(B); if (barred(k)) continue;
+                    int cost = 3 * uncovered(db, z) + 4 * pieces(z) - min(score, 900) / (score >= 150 ? 20 : 100) + max(0, -score) / 3 + 6 * max(0, material(z, B) - material(z, W));
+                    if (cost < best) { best = cost; pick = k; }
+                }
+            }
+            if (best == INT_MAX) { cout << "sans issue (" << (x.tips.empty() ? -9999 : x.tips[0].first) << ") " << y.fen(W) << endl; bad[x.at] = 1; continue; }
+            db.add(pick); if (db.full) db.fit(db.bits + 1);
+            leaves[pick] = 0; push(pick);
+        }
+        bool any = false;
+        for (size_t j = 0; j < lot.size(); j++) {
+            Board b = Board::from(lot[j]);
+            if (bad[j]) {
+                if (root && lot[j] == root->key(B)) { cout << "racine sans issue" << endl; keep(); return 2; }
+                ofstream(out + ".bannies", ios::app) << b.fen(B) << "\n"; cout << "bannie " << b.fen(B) << endl; banned.insert(lot[j]); any = true;
+            } else if (uncovered(db, b)) push(lot[j]); else { leaves.erase(lot[j]); done++; }
+        }
+        if (any) settle();
+        if (now() - told > 60) { told = now(); map<int, int> by; for (auto& x : leaves) if (!base.has(x.first)) by[pieces(Board::from(x.first))]++;
+            cout << int(told - t0) << " s : traitees " << done << ", ouvertes " << leaves.size() << ", conseils " << asked << ", table " << db.n[B] << ", par pieces"; for (auto& [p, c] : by) cout << " " << p << ":" << c; cout << endl; }
+        if (now() - saved > 600) { settle(); keep(); saved = now(); }
+    }
+    keep(); cout << (ret ? ret == 3 ? "a reprendre" : "arret" : "FRONT FERME") << " traitees " << done << " ouvertes " << leaves.size() << " noeuds " << n << " secondes " << now() - t0 << endl;
+    return ret;
 }
 static u64 perft(const Board& b, int u, int d) {
     Move l[256]; int n = b.gen(u, l); if (d == 1) return n;
@@ -668,10 +845,11 @@ int main(int c, char** v) {
             else if (k == "bits") o.bits = stoi(x); else if (k == "tt") o.tt = stoi(x); else if (k == "prof") o.depth = stoi(x);
             else if (k == "perte") o.loss = stoi(x); else if (k == "poids") o.heavy = stoi(x);
             else if (k == "passes") o.passes = stoi(x); else if (k == "noeuds") o.nodes = stoull(x);
-            else if (k == "positions") o.chain = x; else if (k == "tranche") o.slice = stoi(x); else if (k == "varie") o.vary = stoi(x); else if (k == "graine") o.seed = stoi(x); else if (k == "garde") o.keep = stoi(x); else if (k == "menage") o.clean = stoi(x); else if (k == "moteur") o.engine = x; else if (k == "feuille") o.leaf = stoi(x); else if (k == "guide") o.guide = stoi(x); else if (k == "largeur") o.branch = stoi(x); else if (k == "hash") o.hash = stoi(x); else if (k == "prelude") o.prelude = stoi(x); else if (k == "ouvertes") o.wide = stoi(x); else if (k == "part") o.slot = stod(x); else if (k == "etages") o.levels = stoi(x); else if (k == "reflexion") o.think = stoi(x); else if (k == "debut") o.from = stoi(x); else if (k == "lemme") o.lemma.push_back(x); else if (k == "entree") o.in.push_back(x);
+            else if (k == "positions") o.chain = x; else if (k == "tranche") o.slice = stoi(x); else if (k == "varie") o.vary = stoi(x); else if (k == "graine") o.seed = stoi(x); else if (k == "garde") o.keep = stoi(x); else if (k == "menage") o.clean = stoi(x); else if (k == "moteur") o.engine = x; else if (k == "feuille") o.leaf = stoi(x); else if (k == "guide") o.guide = stoi(x); else if (k == "largeur") o.branch = stoi(x); else if (k == "coupe") o.cut = stoi(x); else if (k == "hash") o.hash = stoi(x); else if (k == "prelude") o.prelude = stoi(x); else if (k == "ouvertes") o.wide = stoi(x); else if (k == "part") o.slot = stod(x); else if (k == "etages") o.levels = stoi(x); else if (k == "reflexion") o.think = stoi(x); else if (k == "debut") o.from = stoi(x); else if (k == "lemme") o.lemma.push_back(x); else if (k == "entree") o.in.push_back(x);
             else throw runtime_error("option " + k);
         }
         int side = 1; Board root{}; if (!o.fen.empty()) root = Board::parse(o.fen, side);
+        leavesAllowed = o.cut > 0 || op == "verifie";   // le front part toujours d'une base prouvée
         if (op == "verifie") { Store s(20); load(s, out); return !verify(s, keysOf(out), o.fen.empty() ? nullptr : &root); }
         Store db(20);
         for (auto& f : o.lemma) cout << "lemme " << f << " : " << load(db, f) << endl;
@@ -702,6 +880,7 @@ int main(int c, char** v) {
             cout << (ok ? "PROUVE" : "non resolu") << " noeuds " << n << " secondes " << now() - t << " prouvees " << db.n[B] << endl;
             dump(db, out); return !ok;
         }
+        if (op == "front") { Engine e(o.engine, o.hash); return front(db, tt, o, e, side == B && !o.fen.empty() ? &root : nullptr, out); }
         if (op == "coups") {
             Move l[256]; int n = root.gen(B, l), good = 0;
             for (int i = 0; i < n; i++) good += run(root.play(B, l[i]), W, name(l[i])) == 1;
@@ -720,7 +899,7 @@ int main(int c, char** v) {
                     dump(db, out); Opt q = o; q.seconds = o.leaf; q.slice = max(1, o.leaf / 4); u64 n = 0; double t = now(), end = t + o.guide;
                     // Chaque passage repart de tout ce qui vient d'être prouvé.
                     q.wide = o.wide; q.out = out; lastDump = now();
-                    do { cout << i << " passage guide, largeur " << q.wide << endl; Loan loan; got = guided(db, tt, q, *adviser, b, loan, n, end) == INT_MAX ? 1 : -1; dump(db, out); q.wide += 4; q.slot *= 1.5; q.tries++; q.seconds += 5; } while (got < 0 && now() < end);
+                    do { cout << i << " passage guide, largeur " << q.wide << endl; Loan loan; got = guided(db, tt, q, *adviser, b, loan, n, end) == INT_MAX ? 1 : -1; dump(db, out); q.wide += 4; q.slot *= 1.5; q.tries++; q.seconds += o.cut ? 1 : 5; } while (got < 0 && now() < end);
                     cout << i << (got == 1 ? " PROUVE avec conseils" : " non resolu") << " noeuds " << n << " secondes " << now() - t << " prouvees N " << db.n[B] << endl;
                 }
                 if (got != 1) { dump(db, out); break; }
@@ -728,6 +907,7 @@ int main(int c, char** v) {
                 string file = out + "-" + (i < 10 ? "0" : "") + to_string(i) + ".set"; save(p, file);
                 kept = {b.key(sd)}; size_t size = p.size(); { Index none; swap(p, none); }
                 malloc_trim(0);
+                size_t cut = 0; if (o.cut) { ifstream g(file); string x; while (getline(g, x)) cut += x[0] == 'F'; cout << "    feuilles a finir : " << cut << " dans l'oracle, " << leaves.size() << " en tout" << endl; }
                 cout << "    reduit a " << size << " en " << now() - t0 << " s, memoire " << resident() << " Go" << endl;
                 dump(db, out);
                 if (db.bits >= o.bits && db.size() > (db.mask + 1) / 100 * o.clean) clean(db, kept, o);
