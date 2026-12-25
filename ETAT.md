@@ -60,24 +60,29 @@ Placements comptés exactement, puis tirage au hasard et filtres de légalité (
 |---|---|---|---|
 | Placements bruts, x 2 pour le trait | 1,5e24 | 2,0e30 | 4,8e49 |
 | Après le filtre des échecs aux rois | 2,1e23 | 2,7e29 | 8,2e48 |
-| Après le filtre pions et promotions | 1,08e22 (± 0,4 %) | 5,95e27 (± 0,7 %) | 9,8e44 (± 2 %) |
-| **Estimation corrigée** | **≈ 5e21** | **≈ 3e27** | **≈ 4,8e44** (Tromp) |
+| Après le filtre pions et promotions | 1,07e22 (± 0,3 %) | 5,97e27 (± 0,5 %) | 9,9e44 (± 2,5 %) |
+| Après le filtre du dernier coup légal | 6,42e21 (± 0,4 %) | 3,77e27 (± 0,6 %) | 6,9e44 (± 3 %) |
+| **Estimation corrigée** | **≈ 4,5e21** | **≈ 2,6e27** | **≈ 4,8e44** (Tromp) |
 | Sans promotion, avant filtres | 2,0e18 | 5,7e24 | 1,4e41 |
 
-- Les filtres sont nécessaires mais pas suffisants : la troisième ligne est plutôt un majorant.
-- Correction : en 8x8, le filtre donne environ 2 fois la valeur de Tromp, (4,79 ± 0,04)e44. Le même
-  facteur 2 est appliqué en 5x5 et 6x6. C'est une extrapolation : seul l'ordre de grandeur est solide.
+- Les filtres sont nécessaires mais pas suffisants : la ligne du dernier coup est un majorant.
+- Correction : en 8x8, il reste 70 % de positions légales d'après la valeur de Tromp, (4,82 ± 0,03)e44. Les
+  mêmes 70 % sont appliqués en 5x5 et 6x6. C'est une extrapolation : seul l'ordre de grandeur est solide.
 - L'article sur Gardner (Mhalla et Prost, 2013, arXiv 1307.7118) annonce environ 9e18, soit 500 fois moins.
   Écart non expliqué, peut-être dû aux promotions multiples, toutes comptées ici.
+- Contrôle : `./positions 6 controle` joue des parties au hasard ; aucune position atteinte n'est rejetée.
+- Sayle (ICGA Journal, 2023) donne environ 4e29 avec un programme de Tromp modifié. Nos portages
+  (`scripts/borne_tromp.py`, exacts en 8x8) donnent 7,1e28 et 4,0e28, qui sont des majorants. Écart non expliqué,
+  article non lu en entier. 5,5 % (part légale en 8x8) de 4,0e28 font 2,2e27, en accord avec 2,6e27.
 - Les promotions dominent le total : l'espace des parties réalistes est bien plus petit.
-- **Rapport Los Alamos / Gardner : environ un million.** Environ 550 000 avec promotions, après filtres ;
-  environ 2,8 millions sans promotion, avant filtres. La correction d'un facteur 2 disparaît dans le rapport.
-  Ne pas comparer 3e27 aux 9e18 de l'article : les deux chiffres ne semblent pas compter la même chose.
+- **Rapport Los Alamos / Gardner : environ un million.** Environ 590 000 avec promotions, après filtres ;
+  environ 2,8 millions sans promotion, avant filtres. La correction de 70 % disparaît dans le rapport.
+  Ne pas comparer 2,6e27 aux 9e18 de l'article : les deux chiffres ne semblent pas compter la même chose.
 
 ### Cible pour la taille de la preuve : facteur 1 000 par rapport à Gardner
 
-Hypothèse de travail, pas une prévision : la preuve grandit comme la racine carrée de l'espace, soit 740
-(avec promotions) à 1 670 (sans). C'est le cas idéal, où le bon coup est choisi du premier coup. Les retours
+Hypothèse de travail, pas une prévision : la preuve grandit comme la racine carrée de l'espace, soit 770
+(avec promotions) à 1 680 (sans). C'est le cas idéal, où le bon coup est choisi du premier coup. Les retours
 en arrière et des pions qui se bloquent moins vite peuvent faire bien pire.
 
 | | Gardner : coups cités dans l'article | Cible Los Alamos (x 1 000) |
