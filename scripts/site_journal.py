@@ -3,7 +3,7 @@ def corps(fr, nb, tab, fig):
     PORTE = '3r2/3n2/P3R1/1P2k1/1K3N/6'
     if fr: return f'''
 <h1>Journal</h1>
-<p class="chapeau">Ce qui a été fait, dans l’ordre, avec les échecs. Dernière mise à jour : 25 décembre 2026, 22 h 45.</p>
+<p class="chapeau">Ce qui a été fait, dans l’ordre, avec les échecs. Dernière mise à jour : 26 décembre 2026, 0 h 52.</p>
 <div class="etat"><p><strong>30 positions prouvées sur 48.</strong> La 31<sup>e</sup> n’est pas fermée.</p>
 <p>Prouvé pour de bon : 11 de ses 16 coups noirs. Sous condition, voir plus bas : 15 sur 16. Il manque le coup de cavalier Cc6, qui se réglera avec la position 32.</p></div>
 <h2>22 et 23 décembre : la première méthode</h2>
@@ -79,19 +79,28 @@ def corps(fr, nb, tab, fig):
 <p>Correction aussi sur les finales interdites. Celle de tour et cavalier contre tour, cavalier et pion était fermée parce que les Blancs y ont un pion de moins. Le moteur la juge pourtant nulle, et l’interdire a fait rayer environ 60 positions en un quart d’heure. Elle est rouverte. Le matériel seul est un mauvais critère.</p>
 <h3>Un second avis sur la partie modèle</h3>
 <p>Un autre moteur, Fairy-Stockfish, a relu les 23 premiers coups de la partie modèle, 10 secondes par position. Aucune de ses notes n’est en faveur des Noirs, et il donne 0,00 autour des positions 31 et 32. Il aurait joué le même coup 36 fois sur 46. C’est un avis, pas une preuve. Le détail est dans le <a href="https://github.com/frprost/LosAlamosChess/blob/master/parties/analyse-fairy-partie-modele.md">dépôt</a>.</p>
-<h2>25 décembre à 22 h 45 : où on en est</h2>
-{tab(['Mesure, à 22 h 45','Valeur'],[
-['Positions prouvées et vérifiées',nb(23379233)],
-['Positions acquises depuis, à revérifier à la fin','environ '+nb(13990000)],
+<h2>Nuit du 25 au 26 décembre : prouver les positions gagnantes au lieu de les mettre de côté</h2>
+<h3>Trois idées de recherche essayées, aucune gardée</h3>
+<p>Elles viennent d’une comparaison avec le programme de Cunningham. Essai sur les mêmes 113 positions ouvertes, 3 secondes chacune, deux tirages :</p>
+{tab(['Recherche','Fermées, tirage 1','Fermées, tirage 2','Au moins une fois'],[['<strong>Actuelle</strong>','<strong>23</strong>','<strong>26</strong>','<strong>27</strong>'],['Avec une petite recherche tactique','20','25','25'],['Par rang, comme Cunningham','21','22','23'],['Avec un compte exact des réponses déjà connues','11','non refait','—']],(1,2,3))}
+<p>La dernière est neuf fois plus lente en positions visitées par seconde. Avec 3 secondes par position, la recherche actuelle reste donc la meilleure ici. Cela ne dit rien des échecs 5x6, ni de temps plus longs.</p>
+<h3>Les feuilles F étaient souvent faciles à prouver</h3>
+<p>Une position à +3 était mise de côté sans que le prouveur essaie de la fermer. Essai sur 120 de ces positions, à partir d’une base sans aucune feuille F :</p>
+{tab(['Avis du moteur','Prouvées en 1 s','en 3 s','en 10 s'],[['Mat annoncé','37 sur 40','38 sur 40','39 sur 40'],['+9 ou plus','14 sur 40','23 sur 40','28 sur 40'],['De +3 à +9','3 sur 40','7 sur 40','11 sur 40']],(1,2,3))}
+<p>Le prouveur essaie maintenant une seconde avant de créer une feuille F. Et les 2 517 feuilles existantes ont été reprises, 6 secondes chacune : <strong>964 sont prouvées</strong>. Le vérificateur a relu les 26 811 204 positions de cette base sans feuille F, et n’a trouvé aucune erreur. Un passage plus long est en cours sur les 1 553 autres.</p>
+<h2>26 décembre à 0 h 52 : où on en est</h2>
+{tab(['Mesure, à 0 h 52','Valeur'],[
+['Positions prouvées et vérifiées',nb(26811204)],
+['Positions acquises depuis, à revérifier à la fin','environ '+nb(18907000)],
 ['Coups noirs réglés dans la position 32, qui ferme aussi la 31','9 sur 15, dont 3 à +3 près'],
-['Feuilles F dans la base sous condition',nb(2112)+' au plus, dont beaucoup ne serviront pas']],(1,))}
-<p>Le nombre de positions ouvertes monte et descend par vagues : ouvrir une grosse position fait apparaître des finales, qui se ferment ensuite. Le nombre de coups noirs réglés dit mieux le chemin parcouru. L’ordinateur s’est arrêté de 12 h 20 à 18 h 25 : aucun résultat perdu, mais six heures de calcul en moins.</p>
+['Feuilles F encore à prouver',nb(1628)+' au plus, dont beaucoup ne serviront pas']],(1,))}
+<p>Le nombre de positions ouvertes monte et descend par vagues : ouvrir une grosse position fait apparaître des finales, qui se ferment ensuite. Le nombre de coups noirs réglés dit mieux le chemin parcouru. L’ordinateur s’est arrêté le 25 de 12 h 20 à 18 h 25 : aucun résultat perdu, mais six heures de calcul en moins.</p>
 <h2>Ensuite</h2>
 <ol><li>Vider la liste, revérifier l’ensemble et fermer les positions 31 et 32 sous condition.</li><li>Remonter jusqu’au premier coup de la partie modèle.</li><li>Prouver les feuilles F mises de côté.</li><li>Faire le même travail pour les Noirs, contre chacun des 10 premiers coups blancs.</li></ol>
 '''
     return f'''
 <h1>Log</h1>
-<p class="chapeau">What was done, in order, failures included. Last update: 25 December 2026, 10:45 pm.</p>
+<p class="chapeau">What was done, in order, failures included. Last update: 26 December 2026, 12:52 am.</p>
 <div class="etat"><p><strong>30 of 48 positions proved.</strong> The 31st is not closed.</p>
 <p>Proved outright: 11 of its 16 Black moves. Conditionally, see below: 15 of 16. The missing one is the knight move Nc6, which will be settled together with position 32.</p></div>
 <h2>22 and 23 December: the first method</h2>
@@ -167,13 +176,22 @@ def corps(fr, nb, tab, fig):
 <p>A correction on forbidden endgames too. Rook and knight against rook, knight and pawn was closed because White is a pawn down. Yet the engine judges it a draw, and forbidding it ruled out about 60 positions in a quarter of an hour. It is open again. Material alone is a poor criterion.</p>
 <h3>A second opinion on the model game</h3>
 <p>Another engine, Fairy-Stockfish, reviewed the first 23 moves of the model game, 10 seconds per position. None of its scores favours Black, and it gives 0.00 around positions 31 and 32. It would have played the same move 36 times out of 46. This is an opinion, not a proof. The details, in French, are in the <a href="https://github.com/frprost/LosAlamosChess/blob/master/parties/analyse-fairy-partie-modele.md">repository</a>.</p>
-<h2>25 December, 10:45 pm: where things stand</h2>
-{tab(['Measure, at 10:45 pm','Value'],[
-['Positions proved and verified',nb(23379233)],
-['Positions settled since, to be verified again at the end','about '+nb(13990000)],
+<h2>Night of 25 to 26 December: proving winning positions instead of setting them aside</h2>
+<h3>Three search ideas tried, none kept</h3>
+<p>They come from a comparison with Cunningham’s program. Test on the same 113 open positions, 3 seconds each, two random draws:</p>
+{tab(['Search','Closed, draw 1','Closed, draw 2','At least once'],[['<strong>Current</strong>','<strong>23</strong>','<strong>26</strong>','<strong>27</strong>'],['With a small tactical search','20','25','25'],['By rank, as Cunningham does','21','22','23'],['With an exact count of replies already known','11','not repeated','—']],(1,2,3))}
+<p>The last one visits nine times fewer positions per second. With 3 seconds per position, the current search is therefore still the best here. This says nothing about 5x6 chess, or about longer times.</p>
+<h3>F leaves were often easy to prove</h3>
+<p>A position at +3 was set aside without the prover trying to close it. Test on 120 of these positions, from a base with no F leaf at all:</p>
+{tab(['Engine’s opinion','Proved in 1 s','in 3 s','in 10 s'],[['Mate announced','37 of 40','38 of 40','39 of 40'],['+9 or more','14 of 40','23 of 40','28 of 40'],['+3 to +9','3 of 40','7 of 40','11 of 40']],(1,2,3))}
+<p>The prover now tries for one second before creating an F leaf. And the 2,517 existing leaves were tried again, 6 seconds each: <strong>964 are proved</strong>. The verifier read the 26,811,204 positions of this base, which has no F leaf, and found no error. A longer pass is running on the other 1,553.</p>
+<h2>26 December, 12:52 am: where things stand</h2>
+{tab(['Measure, at 12:52 am','Value'],[
+['Positions proved and verified',nb(26811204)],
+['Positions settled since, to be verified again at the end','about '+nb(18907000)],
 ['Black moves settled in position 32, which also closes 31','9 of 15, 3 of them with the +3 cut'],
-['F leaves in the conditional base',nb(2112)+' at most, many of which will not be needed']],(1,))}
-<p>The number of open positions rises and falls in waves: opening a large position brings up endgames, which then close. The number of Black moves settled is a better measure of progress. The computer was off from 12:20 to 6:25 pm: no result lost, but six hours of computing missed.</p>
+['F leaves still to be proved',nb(1628)+' at most, many of which will not be needed']],(1,))}
+<p>The number of open positions rises and falls in waves: opening a large position brings up endgames, which then close. The number of Black moves settled is a better measure of progress. The computer was off on the 25th from 12:20 to 6:25 pm: no result lost, but six hours of computing missed.</p>
 <h2>Next</h2>
 <ol><li>Empty the list, verify everything again and close positions 31 and 32 conditionally.</li><li>Climb to the first move of the model game.</li><li>Prove the F leaves that were set aside.</li><li>Do the same work for Black, against each of White’s 10 first moves.</li></ol>
 '''

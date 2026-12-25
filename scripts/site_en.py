@@ -12,7 +12,7 @@ def page(f,title,body):
 <title>{title} · Los Alamos chess</title><link rel="stylesheet" href="../style.css"><link rel="alternate" hreflang="fr" href="../{FR[f]}"></head><body>
 <header><nav><span class="titre">Solving Los Alamos chess</span>{n}<a href="../{FR[f]}" lang="fr">Français</a></nav></header>
 <main>{body}</main>
-<footer>Status on 25 December 2026. Engine derived from Stockfish, GPL v3 licence. Sources and data: <a href="https://github.com/frprost/LosAlamosChess">project repository</a>.</footer>
+<footer>Status on 26 December 2026. Engine derived from Stockfish, GPL v3 licence. Sources and data: <a href="https://github.com/frprost/LosAlamosChess">project repository</a>.</footer>
 <script src="../plateau.js"></script></body></html>''')
 def tab(h,rows,num=()):
     c=lambda i:' class="n"' if i in num else ''
@@ -39,7 +39,7 @@ page('index.html','Home',f'''
 
 page('method.html','Method',f'''
 <h1>Method</h1>
-<p class="note">Updated on 25 December 2026. The principle has not changed since the start, but the rules have: the old ones are kept at the bottom of the page, with what remains of them. The results are on the <a href="compute.html">Compute</a> page.</p>
+<p class="note">Updated on 26 December 2026. The principle has not changed since the start, but the rules have: the old ones are kept at the bottom of the page, with what remains of them. The results are on the <a href="compute.html">Compute</a> page.</p>
 <p class="chapeau">We do not look for the best move. We look for the one that finishes the proof soonest.</p>
 <h2>Solving without searching everything</h2>
 <p>A <em>strong</em> solution would give the value of every position. A <em>weak</em> solution gives only that of the starting position, with a strategy for each side. The second is the goal here, as in the paper by Mehdi Mhalla and Frédéric Prost, <a href="https://arxiv.org/abs/1307.7118">Gardner’s Minichess Variant is solved</a> (2013).</p>
@@ -48,7 +48,7 @@ page('method.html','Method',f'''
 <li><strong>White moves:</strong> one is enough. The engine suggests it, but proves nothing.</li></ul>
 <h2>When is an oracle closed?</h2>
 <p>Only positions with Black to move are kept. The oracle is closed if, after every legal Black move, some White move leads back into the oracle or ends the game without White being mated. Cycles are allowed: going round for ever inside the set is a draw.</p>
-{tab(['State','Meaning','Proof?'],[['Expanded','Every Black move has an answer in the oracle','Yes, if the oracle is closed and has no leaf to finish'],['Leaf to finish (<code>F</code>)','The engine puts White at least three points ahead (+3): the branch is set aside','<strong>No.</strong> It must be replaced by a real proof'],['Open','Still to be processed','No'],['Rejected','No acceptable White answer: the previous choice is made again','No, only a help for the search']])}
+{tab(['State','Meaning','Proof?'],[['Expanded','Every Black move has an answer in the oracle','Yes, if the oracle is closed and has no leaf to finish'],['Leaf to finish (<code>F</code>)','The engine puts White at least three points ahead (+3) and the prover does not close it within one second: the branch is set aside','<strong>No.</strong> It must be replaced by a real proof'],['Open','Still to be processed','No'],['Rejected','No acceptable White answer: the previous choice is made again','No, only a help for the search']])}
 <h2>Starting from the end</h2>
 <p>The engine first plays a good game against itself: 56 moves, evaluated at 0.00 from Black’s 8th move on. The oracle of its final position is closed first, then we climb back one Black move at a time. Each step reuses everything already closed. There are 48 positions to climb, not 56, because <a href="compute.html">eight moves give back a position already seen</a>. The Black oracles come next, one for each of White’s 10 first moves.</p>
 <h2>The current rules for White</h2>
