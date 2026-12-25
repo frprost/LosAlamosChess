@@ -3,7 +3,7 @@ def corps(fr, nb, tab, fig):
     PORTE = '3r2/3n2/P3R1/1P2k1/1K3N/6'
     if fr: return f'''
 <h1>Journal</h1>
-<p class="chapeau">Ce qui a été fait, dans l’ordre, avec les échecs. Dernière mise à jour : 25 décembre 2026, 21 h 50.</p>
+<p class="chapeau">Ce qui a été fait, dans l’ordre, avec les échecs. Dernière mise à jour : 25 décembre 2026, 22 h 45.</p>
 <div class="etat"><p><strong>30 positions prouvées sur 48.</strong> La 31<sup>e</sup> n’est pas fermée.</p>
 <p>Prouvé pour de bon : 11 de ses 16 coups noirs. Sous condition, voir plus bas : 15 sur 16. Il manque le coup de cavalier Cc6, qui se réglera avec la position 32.</p></div>
 <h2>22 et 23 décembre : la première méthode</h2>
@@ -73,19 +73,25 @@ def corps(fr, nb, tab, fig):
 <p>Le mode qui étudie plusieurs positions ensemble relisait les feuilles F, mais n’en créait pas. Il cherchait donc à prouver jusqu’au bout des positions déjà gagnantes. Une fois la coupe appliquée, 520 des 867 positions suivies ont été mises de côté, et la liste est passée de 127 à 13 positions ouvertes. Elle remonte depuis, car les plus grosses positions sont enfin étudiées. Aucune preuve n’était fausse.</p>
 <p>Avec cette coupe, certaines finales interdites ne se justifiaient plus. Cinq ont été rouvertes, celles où les Blancs ont au moins autant de matériel. Sur 1 039 positions rayées, le moteur en juge 765 tenables : elles sont de nouveau permises.</p>
 <p>Ajouté aussi : <a href="calcul.html">pourquoi 48 étapes pour 56 coups</a>.</p>
-<h2>25 décembre à 20 h 41 : où on en est</h2>
-{tab(['Mesure, à 20 h 41','Valeur'],[
+<h3>22 h 35 : un coup noir à la fois</h3>
+<p>Faire passer les plus grosses positions en premier a échoué. En dix minutes, la liste est montée de 136 à 398 positions ouvertes : les six coups noirs restants avançaient tous ensemble, sans qu’aucun se ferme.</p>
+<p>Ils sont maintenant traités l’un après l’autre, 40 minutes au plus par passage. Pour le premier, b4, il n’y avait que 9 positions ouvertes au départ. Ce qu’il prouve sert aux cinq autres.</p>
+<p>Correction aussi sur les finales interdites. Celle de tour et cavalier contre tour, cavalier et pion était fermée parce que les Blancs y ont un pion de moins. Le moteur la juge pourtant nulle, et l’interdire a fait rayer environ 60 positions en un quart d’heure. Elle est rouverte. Le matériel seul est un mauvais critère.</p>
+<h3>Un second avis sur la partie modèle</h3>
+<p>Un autre moteur, Fairy-Stockfish, a relu les 23 premiers coups de la partie modèle, 10 secondes par position. Aucune de ses notes n’est en faveur des Noirs, et il donne 0,00 autour des positions 31 et 32. Il aurait joué le même coup 36 fois sur 46. C’est un avis, pas une preuve. Le détail est dans le <a href="https://github.com/frprost/LosAlamosChess/blob/master/parties/analyse-fairy-partie-modele.md">dépôt</a>.</p>
+<h2>25 décembre à 22 h 45 : où on en est</h2>
+{tab(['Mesure, à 22 h 45','Valeur'],[
 ['Positions prouvées et vérifiées',nb(23379233)],
-['Positions acquises depuis, à revérifier à la fin','environ '+nb(11262000)],
-['Positions encore ouvertes pour la position 32, qui ferme aussi la 31','179, dont 23 de 13 à 16 pièces'],
-['Feuilles F dans la base sous condition','1 147 au plus']],(1,))}
-<p>Le nombre de positions ouvertes monte et descend par vagues : ouvrir une grosse position fait apparaître des finales, qui se ferment ensuite. Ce sont les 23 plus grosses qui mesurent le chemin restant, et elles ne sont pas encore étudiées. L’ordinateur s’est arrêté de 12 h 20 à 18 h 25 : aucun résultat perdu, mais six heures de calcul en moins.</p>
+['Positions acquises depuis, à revérifier à la fin','environ '+nb(13990000)],
+['Coups noirs réglés dans la position 32, qui ferme aussi la 31','9 sur 15, dont 3 à +3 près'],
+['Feuilles F dans la base sous condition',nb(2112)+' au plus, dont beaucoup ne serviront pas']],(1,))}
+<p>Le nombre de positions ouvertes monte et descend par vagues : ouvrir une grosse position fait apparaître des finales, qui se ferment ensuite. Le nombre de coups noirs réglés dit mieux le chemin parcouru. L’ordinateur s’est arrêté de 12 h 20 à 18 h 25 : aucun résultat perdu, mais six heures de calcul en moins.</p>
 <h2>Ensuite</h2>
 <ol><li>Vider la liste, revérifier l’ensemble et fermer les positions 31 et 32 sous condition.</li><li>Remonter jusqu’au premier coup de la partie modèle.</li><li>Prouver les feuilles F mises de côté.</li><li>Faire le même travail pour les Noirs, contre chacun des 10 premiers coups blancs.</li></ol>
 '''
     return f'''
 <h1>Log</h1>
-<p class="chapeau">What was done, in order, failures included. Last update: 25 December 2026, 9:50 pm.</p>
+<p class="chapeau">What was done, in order, failures included. Last update: 25 December 2026, 10:45 pm.</p>
 <div class="etat"><p><strong>30 of 48 positions proved.</strong> The 31st is not closed.</p>
 <p>Proved outright: 11 of its 16 Black moves. Conditionally, see below: 15 of 16. The missing one is the knight move Nc6, which will be settled together with position 32.</p></div>
 <h2>22 and 23 December: the first method</h2>
@@ -155,13 +161,19 @@ def corps(fr, nb, tab, fig):
 <p>The mode that studies several positions together read existing F leaves but never created any. So it tried to prove already winning positions all the way down. Once the cut was applied, 520 of the 867 positions being followed were set aside, and the list went from 127 open positions to 13. It has grown again since, because the largest positions are finally being studied. No proof was wrong.</p>
 <p>With this cut, some forbidden endgames were no longer justified. Five were reopened, those where White has at least as much material. Of 1,039 positions ruled out, the engine judges 765 tenable: they are allowed again.</p>
 <p>Also added: <a href="compute.html">why there are 48 steps for 56 moves</a>.</p>
-<h2>25 December, 8:41 pm: where things stand</h2>
-{tab(['Measure, at 8:41 pm','Value'],[
+<h3>10:35 pm: one Black move at a time</h3>
+<p>Putting the largest positions first failed. In ten minutes the list went from 136 to 398 open positions: the six remaining Black moves all moved forward together, and none of them closed.</p>
+<p>They are now handled one after another, 40 minutes at most per turn. The first one, b4, had only 9 open positions at the start. What it proves helps the other five.</p>
+<p>A correction on forbidden endgames too. Rook and knight against rook, knight and pawn was closed because White is a pawn down. Yet the engine judges it a draw, and forbidding it ruled out about 60 positions in a quarter of an hour. It is open again. Material alone is a poor criterion.</p>
+<h3>A second opinion on the model game</h3>
+<p>Another engine, Fairy-Stockfish, reviewed the first 23 moves of the model game, 10 seconds per position. None of its scores favours Black, and it gives 0.00 around positions 31 and 32. It would have played the same move 36 times out of 46. This is an opinion, not a proof. The details, in French, are in the <a href="https://github.com/frprost/LosAlamosChess/blob/master/parties/analyse-fairy-partie-modele.md">repository</a>.</p>
+<h2>25 December, 10:45 pm: where things stand</h2>
+{tab(['Measure, at 10:45 pm','Value'],[
 ['Positions proved and verified',nb(23379233)],
-['Positions settled since, to be verified again at the end','about '+nb(11262000)],
-['Positions still open for position 32, which also closes 31','179, of which 23 have 13 to 16 pieces'],
-['F leaves in the conditional base','1,147 at most']],(1,))}
-<p>The number of open positions rises and falls in waves: opening a large position brings up endgames, which then close. The 23 largest are what measures the road left, and they have not been studied yet. The computer was off from 12:20 to 6:25 pm: no result lost, but six hours of computing missed.</p>
+['Positions settled since, to be verified again at the end','about '+nb(13990000)],
+['Black moves settled in position 32, which also closes 31','9 of 15, 3 of them with the +3 cut'],
+['F leaves in the conditional base',nb(2112)+' at most, many of which will not be needed']],(1,))}
+<p>The number of open positions rises and falls in waves: opening a large position brings up endgames, which then close. The number of Black moves settled is a better measure of progress. The computer was off from 12:20 to 6:25 pm: no result lost, but six hours of computing missed.</p>
 <h2>Next</h2>
 <ol><li>Empty the list, verify everything again and close positions 31 and 32 conditionally.</li><li>Climb to the first move of the model game.</li><li>Prove the F leaves that were set aside.</li><li>Do the same work for Black, against each of White’s 10 first moves.</li></ol>
 '''

@@ -4,7 +4,7 @@
 <header><nav><span class="titre">Résoudre Los Alamos chess</span><a href="index.html">Accueil</a><a href="methode.html">Méthode</a><a href="tailles.html">Tailles</a><a href="essais.html">Essais et erreurs</a><a href="calcul.html">Calcul</a><a href="journal.html" aria-current=page>Journal</a><a href="en/log.html" lang="en">English</a></nav></header>
 <main>
 <h1>Journal</h1>
-<p class="chapeau">Ce qui a été fait, dans l’ordre, avec les échecs. Dernière mise à jour : 25 décembre 2026, 21 h 50.</p>
+<p class="chapeau">Ce qui a été fait, dans l’ordre, avec les échecs. Dernière mise à jour : 25 décembre 2026, 22 h 45.</p>
 <div class="etat"><p><strong>30 positions prouvées sur 48.</strong> La 31<sup>e</sup> n’est pas fermée.</p>
 <p>Prouvé pour de bon : 11 de ses 16 coups noirs. Sous condition, voir plus bas : 15 sur 16. Il manque le coup de cavalier Cc6, qui se réglera avec la position 32.</p></div>
 <h2>22 et 23 décembre : la première méthode</h2>
@@ -69,9 +69,15 @@
 <p>Le mode qui étudie plusieurs positions ensemble relisait les feuilles F, mais n’en créait pas. Il cherchait donc à prouver jusqu’au bout des positions déjà gagnantes. Une fois la coupe appliquée, 520 des 867 positions suivies ont été mises de côté, et la liste est passée de 127 à 13 positions ouvertes. Elle remonte depuis, car les plus grosses positions sont enfin étudiées. Aucune preuve n’était fausse.</p>
 <p>Avec cette coupe, certaines finales interdites ne se justifiaient plus. Cinq ont été rouvertes, celles où les Blancs ont au moins autant de matériel. Sur 1 039 positions rayées, le moteur en juge 765 tenables : elles sont de nouveau permises.</p>
 <p>Ajouté aussi : <a href="calcul.html">pourquoi 48 étapes pour 56 coups</a>.</p>
-<h2>25 décembre à 20 h 41 : où on en est</h2>
-<div class="defile"><table><thead><tr><th>Mesure, à 20 h 41</th><th class="n">Valeur</th></tr></thead><tbody><tr><td>Positions prouvées et vérifiées</td><td class="n">23 379 233</td></tr><tr><td>Positions acquises depuis, à revérifier à la fin</td><td class="n">environ 11 262 000</td></tr><tr><td>Positions encore ouvertes pour la position 32, qui ferme aussi la 31</td><td class="n">179, dont 23 de 13 à 16 pièces</td></tr><tr><td>Feuilles F dans la base sous condition</td><td class="n">1 147 au plus</td></tr></tbody></table></div>
-<p>Le nombre de positions ouvertes monte et descend par vagues : ouvrir une grosse position fait apparaître des finales, qui se ferment ensuite. Ce sont les 23 plus grosses qui mesurent le chemin restant, et elles ne sont pas encore étudiées. L’ordinateur s’est arrêté de 12 h 20 à 18 h 25 : aucun résultat perdu, mais six heures de calcul en moins.</p>
+<h3>22 h 35 : un coup noir à la fois</h3>
+<p>Faire passer les plus grosses positions en premier a échoué. En dix minutes, la liste est montée de 136 à 398 positions ouvertes : les six coups noirs restants avançaient tous ensemble, sans qu’aucun se ferme.</p>
+<p>Ils sont maintenant traités l’un après l’autre, 40 minutes au plus par passage. Pour le premier, b4, il n’y avait que 9 positions ouvertes au départ. Ce qu’il prouve sert aux cinq autres.</p>
+<p>Correction aussi sur les finales interdites. Celle de tour et cavalier contre tour, cavalier et pion était fermée parce que les Blancs y ont un pion de moins. Le moteur la juge pourtant nulle, et l’interdire a fait rayer environ 60 positions en un quart d’heure. Elle est rouverte. Le matériel seul est un mauvais critère.</p>
+<h3>Un second avis sur la partie modèle</h3>
+<p>Un autre moteur, Fairy-Stockfish, a relu les 23 premiers coups de la partie modèle, 10 secondes par position. Aucune de ses notes n’est en faveur des Noirs, et il donne 0,00 autour des positions 31 et 32. Il aurait joué le même coup 36 fois sur 46. C’est un avis, pas une preuve. Le détail est dans le <a href="https://github.com/frprost/LosAlamosChess/blob/master/parties/analyse-fairy-partie-modele.md">dépôt</a>.</p>
+<h2>25 décembre à 22 h 45 : où on en est</h2>
+<div class="defile"><table><thead><tr><th>Mesure, à 22 h 45</th><th class="n">Valeur</th></tr></thead><tbody><tr><td>Positions prouvées et vérifiées</td><td class="n">23 379 233</td></tr><tr><td>Positions acquises depuis, à revérifier à la fin</td><td class="n">environ 13 990 000</td></tr><tr><td>Coups noirs réglés dans la position 32, qui ferme aussi la 31</td><td class="n">9 sur 15, dont 3 à +3 près</td></tr><tr><td>Feuilles F dans la base sous condition</td><td class="n">2 112 au plus, dont beaucoup ne serviront pas</td></tr></tbody></table></div>
+<p>Le nombre de positions ouvertes monte et descend par vagues : ouvrir une grosse position fait apparaître des finales, qui se ferment ensuite. Le nombre de coups noirs réglés dit mieux le chemin parcouru. L’ordinateur s’est arrêté de 12 h 20 à 18 h 25 : aucun résultat perdu, mais six heures de calcul en moins.</p>
 <h2>Ensuite</h2>
 <ol><li>Vider la liste, revérifier l’ensemble et fermer les positions 31 et 32 sous condition.</li><li>Remonter jusqu’au premier coup de la partie modèle.</li><li>Prouver les feuilles F mises de côté.</li><li>Faire le même travail pour les Noirs, contre chacun des 10 premiers coups blancs.</li></ol>
 </main>
