@@ -1,8 +1,8 @@
 import re
 D='docs/'
 def lier(t): return re.sub(r'(?<=\d) (?=\d{3}(?!\d))','\u202f',t)
-nav=[('index.html','Accueil'),('methode.html','Méthode'),('tailles.html','Tailles'),('essais.html','Essais et erreurs'),('calcul.html','Calcul')]
-EN={'index.html':'index.html','methode.html':'method.html','tailles.html':'sizes.html','essais.html':'trials.html','calcul.html':'compute.html'}
+nav=[('index.html','Accueil'),('methode.html','Méthode'),('tailles.html','Tailles'),('essais.html','Essais et erreurs'),('calcul.html','Calcul'),('journal.html','Journal')]
+EN={'index.html':'index.html','methode.html':'method.html','tailles.html':'sizes.html','essais.html':'trials.html','calcul.html':'compute.html','journal.html':'log.html'}
 def page(f,titre,corps):
     n="".join(f'<a href="{a}"{" aria-current=page" if a==f else ""}>{b}</a>' for a,b in nav)
     open(D+f,'w').write(f'''<!DOCTYPE html>
@@ -10,7 +10,7 @@ def page(f,titre,corps):
 <title>{titre} · Los Alamos chess</title><link rel="stylesheet" href="style.css"><link rel="alternate" hreflang="en" href="en/{EN[f]}"></head><body>
 <header><nav><span class="titre">Résoudre Los Alamos chess</span>{n}<a href="en/{EN[f]}" lang="en">English</a></nav></header>
 <main>{lier(corps)}</main>
-<footer>État au 24 décembre 2026. Moteur dérivé de Stockfish, licence GPL v3. Sources et données : <a href="https://github.com/frprost/LosAlamosChess">dépôt du projet</a>.</footer>
+<footer>État au 25 décembre 2026. Moteur dérivé de Stockfish, licence GPL v3. Sources et données : <a href="https://github.com/frprost/LosAlamosChess">dépôt du projet</a>.</footer>
 <script src="plateau.js"></script></body></html>''')
 def tab(h,rows,num=()):
     c=lambda i:' class="n"' if i in num else ''
@@ -23,7 +23,7 @@ page('index.html','Accueil',f'''
 <p class="chapeau">Los Alamos chess se joue sur un échiquier de 6 cases sur 6, sans fous. Ce projet cherche à prouver que la partie est nulle si les deux camps jouent bien, avec la méthode qui a résolu les échecs 5x5 de Gardner.</p>
 <div class="etat"><p><strong>La nulle n’est pas prouvée.</strong></p>
 <p>Fermées : 30 des 48 positions d’une partie modèle, pour les Blancs. Le dernier oracle a {nb(1986700)} positions.</p>
-<p>En cours : la 28<sup>e</sup>. Il restera ensuite les oracles des Noirs.</p></div>
+<p>En cours : la 31<sup>e</sup>, avec 16 pièces. Le <a href="journal.html">journal</a> raconte la suite. Il restera ensuite les oracles des Noirs.</p></div>
 <div class="plateaux">{fig('rnqknr/pppppp/6/6/PPPPPP/RNQKNR','Position de départ. Pas de roque, pas de double pas, pas de prise en passant.')}{fig('n5/r5/4p1/k3P1/2RKN1/6','Position finale de la partie modèle, trait aux Noirs. La preuve part d’ici et remonte vers le début.')}</div>
 <h2>L’idée en bref</h2>
 <p>Pour prouver que les Blancs font au moins nulle, il suffit de leur donner <em>une</em> bonne réponse à <em>chaque</em> coup noir. L’ensemble de ces réponses s’appelle un oracle. S’il ne laisse aucun coup noir sans réponse, il est fermé, et la nulle est prouvée pour les Blancs. Il faut ensuite faire de même pour les Noirs.</p>
@@ -31,7 +31,8 @@ page('index.html','Accueil',f'''
 <ul><li><a href="methode.html">Méthode</a> : la philosophie de la résolution et l’ordre des règles.</li>
 <li><a href="tailles.html">Tailles</a> : combien de positions, et ce qu’on peut espérer atteindre en 6x6.</li>
 <li><a href="essais.html">Essais et erreurs</a> : ce qui a échoué, pourquoi, et ce que chaque échec a appris.</li>
-<li><a href="calcul.html">Calcul</a> : le temps, les positions étudiées et la taille de l’oracle pour chaque coup blanc.</li></ul>
+<li><a href="calcul.html">Calcul</a> : le temps, les positions étudiées et la taille de l’oracle pour chaque coup blanc.</li>
+<li><a href="journal.html">Journal</a> : ce qui a été fait, jour par jour.</li></ul>
 ''')
 
 page('methode.html','Méthode',f'''
@@ -157,3 +158,6 @@ page('essais.html','Essais et erreurs',f'''
 import sys; sys.path.insert(0,'scripts')
 import site_calcul
 page('calcul.html','Calcul',site_calcul.corps(True,nb,tab))
+
+import site_journal
+page('journal.html','Journal',site_journal.corps(True,nb,tab,fig))

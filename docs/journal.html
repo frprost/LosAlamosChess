@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Journal · Los Alamos chess</title><link rel="stylesheet" href="style.css"><link rel="alternate" hreflang="en" href="en/log.html"></head><body>
+<header><nav><span class="titre">Résoudre Los Alamos chess</span><a href="index.html">Accueil</a><a href="methode.html">Méthode</a><a href="tailles.html">Tailles</a><a href="essais.html">Essais et erreurs</a><a href="calcul.html">Calcul</a><a href="journal.html" aria-current=page>Journal</a><a href="en/log.html" lang="en">English</a></nav></header>
+<main>
+<h1>Journal</h1>
+<p class="chapeau">Ce qui a été fait, dans l’ordre, avec les échecs. Dernière mise à jour : 25 décembre 2026, 8 h 45.</p>
+<div class="etat"><p><strong>30 positions prouvées sur 48.</strong> La 31<sup>e</sup> n’est pas fermée.</p>
+<p>Prouvé pour de bon : 11 de ses 16 coups noirs. Sous condition, voir plus bas : 15 sur 16. Il manque le coup de cavalier Cc6.</p></div>
+<h2>22 et 23 décembre : la première méthode</h2>
+<p>Vingt-deux essais sur la position finale de la partie modèle, sans en fermer un seul. Le moteur y décidait quelles branches abandonner. Le détail est sur la page <a href="essais.html">Essais et erreurs</a>.</p>
+<h2>24 décembre : un nouveau prouveur</h2>
+<p>Après avoir étudié le programme de Cunningham pour les échecs 5x6, nous en avons écrit un nouveau. Il n’accepte plus aucune évaluation : chaque coup noir doit avoir une réponse, jusqu’au bout. La position finale s’est fermée en quelques minutes, puis la remontée a atteint la position 30 dans la journée. Les chiffres sont sur la page <a href="calcul.html">Calcul</a>.</p>
+<p>La position 31 a 16 pièces. Prouvée branche par branche, elle a résisté.</p>
+<h2>24 décembre, le soir : la coupe à +3</h2>
+<p>Certaines branches donnent aux Blancs trois points d’avance ou plus selon le moteur. Les fermer prend du temps pour un résultat peu douteux. On les met donc de côté, marquées « F », à finir plus tard.</p>
+<p><strong>Ce n’est pas une preuve.</strong> C’est un résultat sous condition : il sera valable quand chaque F aura été prouvé. Les deux sortes de résultats sont gardées dans des fichiers séparés, et le mode preuve refuse un fichier qui contient des F. L’oracle sous condition de la position 31 en compte 399.</p>
+<h2>Nuit du 24 au 25 décembre : prouver ensemble ce qui dépend l’un de l’autre</h2>
+<h3>Le problème</h3>
+<p>Dans le dernier coup noir de la position 31, les positions se renvoient les unes aux autres par interversion de coups. En les prenant une par une, le programme n’en a fermé aucune sur 9 en une heure.</p>
+<h3>L’idée</h3>
+<p>Travailler plusieurs positions à la fois, y compris celles du coup d’avant, pour que l’une aide à fermer l’autre. Le programme garde une liste de positions supposées tenables. Il cherche pour chacune une réponse à tous les coups noirs, quitte à supposer une nouvelle position. Quand la liste est vide, tout est prouvé d’un coup.</p>
+<p>Tourner en rond n’est alors pas un défaut : si les Blancs ont toujours une réponse dans l’ensemble, la partie ne finit jamais mal pour eux.</p>
+<h3>Ce qui a bloqué, et ce qui a été changé</h3>
+<div class="defile"><table><thead><tr><th>Blocage</th><th>Changement</th><th>Effet</th></tr></thead><tbody><tr><td>Des finales perdues étaient éliminées une position à la fois</td><td>Interdire toute la finale quand les Blancs y ont au moins deux points de moins et qu’elle grossit</td><td>Fait maintenant sans intervention</td></tr><tr><td>Une position jugée perdue rouvrait des centaines d’autres</td><td>Garder pour toujours ce qui est prouvé sans supposition</td><td>Rien d’acquis n’est refait</td></tr><tr><td>Le moteur était interrogé une question à la fois</td><td>Poser les questions en parallèle</td><td>Environ 3 fois plus rapide lors d’un essai</td></tr><tr><td>Le programme jetait ce qu’il avait prouvé dans une finale interdite, puis le refaisait</td><td>Garder ces positions</td><td>De 8 600 positions ouvertes à moins de 2 400</td></tr><tr><td>Enlisement dans tour et deux pions contre tour et cavalier : 5 921 positions</td><td>Interdire cette finale</td><td>De 1 277 positions ouvertes à 65 en sept minutes, sur une copie</td></tr></tbody></table></div>
+<h3>Dix portes pour 5 921 positions</h3>
+<p>Le dernier cas est le plus parlant. Les Blancs n’entraient dans cette finale que par 10 positions, chaque fois en laissant prendre leur cavalier. Fermer ces portes a suffi.</p>
+<div class="plateaux"><figure><div class="plateau" data-fen="3r2/3n2/P3R1/1P2k1/1K3N/6"></div><figcaption>Une des dix portes, trait aux Noirs. Le roi noir prend le cavalier en f2.</figcaption></figure></div>
+<p>La leçon corrige celle des premiers essais. Interdire une finale peut seulement déplacer le problème, mais pas toujours : il faut d’abord compter les portes.</p>
+<h2>25 décembre au matin : où on en est</h2>
+<div class="defile"><table><thead><tr><th>Mesure, à 8 h 42</th><th class="n">Valeur</th></tr></thead><tbody><tr><td>Positions prouvées et vérifiées</td><td class="n">23 379 233</td></tr><tr><td>Positions acquises depuis, à revérifier à la fin</td><td class="n">environ 2 584 000</td></tr><tr><td>Positions encore ouvertes pour la position 31</td><td class="n">237, dont 32 de 10 à 14 pièces</td></tr><tr><td>Feuilles F de l’oracle sous condition, position 31</td><td class="n">399</td></tr></tbody></table></div>
+<p>Le nombre de positions ouvertes monte et descend par vagues : ouvrir une grosse position fait apparaître des finales, qui se ferment ensuite. Ce sont les 32 grosses positions qui mesurent le chemin restant.</p>
+<h2>Ensuite</h2>
+<ol><li>Vider la liste, revérifier l’ensemble et fermer la position 31 sous condition.</li><li>Remonter jusqu’au premier coup de la partie modèle.</li><li>Prouver les feuilles F mises de côté.</li><li>Faire le même travail pour les Noirs, contre chacun des 10 premiers coups blancs.</li></ol>
+</main>
+<footer>État au 25 décembre 2026. Moteur dérivé de Stockfish, licence GPL v3. Sources et données : <a href="https://github.com/frprost/LosAlamosChess">dépôt du projet</a>.</footer>
+<script src="plateau.js"></script></body></html>
