@@ -2,7 +2,10 @@
 D='docs/en/'
 nav=[('index.html','Home'),('method.html','Method'),('sizes.html','Sizes'),('trials.html','Trials and errors'),('compute.html','Compute'),('log.html','Log')]
 FR={'index.html':'index.html','method.html':'methode.html','sizes.html':'tailles.html','trials.html':'essais.html','compute.html':'calcul.html','log.html':'journal.html'}
+# Pages edited by hand since 25 December: do not regenerate them.
+MAIN=('index.html','sizes.html')
 def page(f,title,body):
+    if f in MAIN: return
     n="".join(f'<a href="{a}"{" aria-current=page" if a==f else ""}>{b}</a>' for a,b in nav)
     open(D+f,'w').write(f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">

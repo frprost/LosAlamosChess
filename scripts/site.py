@@ -3,7 +3,10 @@ D='docs/'
 def lier(t): return re.sub(r'(?<=\d) (?=\d{3}(?!\d))','\u202f',t)
 nav=[('index.html','Accueil'),('methode.html','Méthode'),('tailles.html','Tailles'),('essais.html','Essais et erreurs'),('calcul.html','Calcul'),('journal.html','Journal')]
 EN={'index.html':'index.html','methode.html':'method.html','tailles.html':'sizes.html','essais.html':'trials.html','calcul.html':'compute.html','journal.html':'log.html'}
+# Pages modifiées à la main depuis le 25 décembre : ne pas les régénérer.
+MAIN=('index.html','tailles.html')
 def page(f,titre,corps):
+    if f in MAIN: return
     n="".join(f'<a href="{a}"{" aria-current=page" if a==f else ""}>{b}</a>' for a,b in nav)
     open(D+f,'w').write(f'''<!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">

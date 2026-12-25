@@ -4,7 +4,7 @@
 <header><nav><span class="titre">Solving Los Alamos chess</span><a href="index.html">Home</a><a href="method.html">Method</a><a href="sizes.html">Sizes</a><a href="trials.html">Trials and errors</a><a href="compute.html">Compute</a><a href="log.html" aria-current=page>Log</a><a href="../journal.html" lang="fr">Français</a></nav></header>
 <main>
 <h1>Log</h1>
-<p class="chapeau">What was done, in order, failures included. Last update: 25 December 2026, 8:45 am.</p>
+<p class="chapeau">What was done, in order, failures included. Last update: 25 December 2026, 9:40 am.</p>
 <div class="etat"><p><strong>30 of 48 positions proved.</strong> The 31st is not closed.</p>
 <p>Proved outright: 11 of its 16 Black moves. Conditionally, see below: 15 of 16. The missing one is the knight move Nc6.</p></div>
 <h2>22 and 23 December: the first method</h2>
@@ -27,7 +27,17 @@
 <p>The last case is the most telling. White entered this endgame through only 10 positions, each time by letting the knight be taken. Closing those doors was enough.</p>
 <div class="plateaux"><figure><div class="plateau" data-fen="3r2/3n2/P3R1/1P2k1/1K3N/6"></div><figcaption>One of the ten doors, Black to move. The black king takes the knight on f2.</figcaption></figure></div>
 <p>This corrects a lesson from the first trials. Forbidding an endgame can merely move the problem elsewhere, but not always: count the doors first.</p>
-<h2>25 December, morning: where things stand</h2>
+<h2>25 December, 9:30 am: two questions, two fixes</h2>
+<h3>Checkmates ruled out by mistake</h3>
+<p>When a position is judged bad, the program rules it out and must redo everything that relied on it. Should the engine think longer before that happens? Looking for the answer, we found a flaw: the program was refusing White winning moves, sometimes mate in one, because they led to a forbidden endgame.</p>
+<div class="defile"><table><thead><tr><th>Why a position was ruled out, position 31</th><th class="n">Count</th></tr></thead><tbody><tr><td>Bad for White according to the engine</td><td class="n">249</td></tr><tr><td>Holdable, but only through a forbidden endgame</td><td class="n">113</td></tr><tr><td><strong>Winning for White, ruled out by mistake</strong></td><td class="n"><strong>55</strong></td></tr><tr><td>Judged at first sight</td><td class="n">2</td></tr><tr><td>Total</td><td class="n">419</td></tr></tbody></table></div>
+<p>A forbidden endgame is now allowed when White is winning in it. The engine also thinks for up to 12 seconds, instead of 3, before a position with 8 pieces or more is ruled out. The mistake did not make any proof wrong: it forced detours.</p>
+<h3>Letting the engine think before asking it questions</h3>
+<p>The engine keeps its calculations in memory. The idea: let it think for 30 seconds about a position with many pieces, then ask it the short questions that follow from it. A test on 5 positions with 13 or 14 pieces, against a 5-second reference search:</p>
+<div class="defile"><table><thead><tr><th>Question asked</th><th>Engine</th><th class="n">Same first move</th><th class="n">Average score gap</th><th class="n">Depth</th></tr></thead><tbody><tr><td>One ply further</td><td>cold</td><td class="n">13 of 20</td><td class="n">77</td><td class="n">16.1</td></tr><tr><td></td><td>prepared</td><td class="n">16 of 20</td><td class="n">38</td><td class="n">17.9</td></tr><tr><td>Three plies further</td><td>cold</td><td class="n">10 of 20</td><td class="n">64</td><td class="n">15.6</td></tr><tr><td></td><td>prepared</td><td class="n">13 of 20</td><td class="n">43</td><td class="n">17.2</td></tr></tbody></table></div>
+<p class="note">Gap in hundredths of a pawn. The sample is small, and the prepared engine also had more memory (512 MB against 64), so part of the gain may come from that.</p>
+<p>The prover now lets the engine think for 5 seconds from 10 pieces up, and 30 seconds from 12 pieces up. The effect on total time is still to be measured.</p>
+<h2>25 December, 8:42 am: where things stand</h2>
 <div class="defile"><table><thead><tr><th>Measure, at 8:42 am</th><th class="n">Value</th></tr></thead><tbody><tr><td>Positions proved and verified</td><td class="n">23,379,233</td></tr><tr><td>Positions settled since, to be verified again at the end</td><td class="n">about 2,584,000</td></tr><tr><td>Positions still open for position 31</td><td class="n">237, of which 32 have 10 to 14 pieces</td></tr><tr><td>F leaves in the conditional oracle, position 31</td><td class="n">399</td></tr></tbody></table></div>
 <p>The number of open positions rises and falls in waves: opening a large position brings up endgames, which then close. The 32 large positions are what measures the road left.</p>
 <h2>Next</h2>

@@ -692,7 +692,9 @@ static int front(Store& db, Work& tt, const Opt& o, Engine& e, const Board* root
         for (char c : string("KQRNPvkqrnp")) if (c == 'v') x += 'v'; else for (char d : f) if (d == c) x += c;
         return x;
     };
-    auto barred = [&](const Key& k) { return banned.count(k) || (!classes.empty() && classes.count(ending(k))); };
+    // SORTIE.gains : positions d'une finale interdite où les Blancs gagnent (ou qui sont déjà réglées) ; elles restent permises.
+    unordered_set<Key, KeyHash> fine; { ifstream f(out + ".gains"); while (getline(f, l)) if (l.size() > 9) fine.insert(Board::parse(l, sd).key(B)); }
+    auto barred = [&](const Key& k) { return banned.count(k) || (!classes.empty() && !fine.count(k) && classes.count(ending(k))); };
     { ifstream f(out + ".bannies"); while (getline(f, l)) if (l.size() > 9) banned.insert(Board::parse(l, sd).key(B)); }
     size_t sure = 0; { ifstream f(out + ".acquis"); while (getline(f, l)) if (l.size() > 9) { Key k = Board::parse(l.substr(2), sd).key(B); sure += base.add(k); if (base.full) base.fit(base.bits + 1); db.add(k); if (db.full) db.fit(db.bits + 1); } }
     vector<Key> got; size_t undone = 0;
@@ -753,7 +755,7 @@ static int front(Store& db, Work& tt, const Opt& o, Engine& e, const Board* root
         }
         // Une finale où les Blancs ont au moins 2 points de moins et qui prolifère est interdite : ils doivent passer ailleurs.
         { map<string, int> many; for (auto& x : need) { Board b = Board::from(x); if (material(b, B) - material(b, W) >= 2) many[ending(x)]++; }
-          bool more = false; for (auto& [f, c] : many) if (c > 800) { classes.insert(f); ofstream(out + ".finales", ios::app) << f << "\n"; cout << "  finale interdite " << f << " (" << c << ")" << endl; more = true; }
+          bool more = false; for (auto& [f, c] : many) if (c > 800 && classes.insert(f).second) { ofstream(out + ".finales", ios::app) << f << "\n"; cout << "  finale interdite " << f << " (" << c << ")" << endl; more = true; }
           if (more) { for (auto& x : own) db.add(x); for (auto& x : need) if (leaves.count(x)) db.add(x); settle(); return; } }
         for (auto& x : need) db.add(x);
         for (auto& x : need) if (leaves.count(x)) push(x);
@@ -762,7 +764,7 @@ static int front(Store& db, Work& tt, const Opt& o, Engine& e, const Board* root
     settle();
     cout << "front : repris " << got.size() << ", rouverts " << undone << ", bannies " << banned.size() << ", a traiter " << todo.size() << endl;
     auto keep = [&] { { ofstream g(out + ".tmp"); db.each([&](const Key& k) { if (k.side() == B && !base.has(k)) put(g, k); }); } rename((out + ".tmp").c_str(), (out + ".front").c_str()); };
-    vector<unique_ptr<Engine>> team; for (int i = 0; i < o.threads; i++) team.emplace_back(new Engine(o.engine, 64));
+    vector<unique_ptr<Engine>> team; for (int i = 0; i < o.threads; i++) team.emplace_back(new Engine(o.engine, 256));
     double t0 = now(), told = t0, saved = t0; u64 n = 0, done = 0, asked = 0; int ret = 0;
     while (!todo.empty()) {
         if (now() - t0 > o.guide) { ret = 1; break; }
@@ -779,7 +781,8 @@ static int front(Store& db, Work& tt, const Opt& o, Engine& e, const Board* root
         { atomic<size_t> next{0}; vector<thread> th;
           for (auto& x : team) th.emplace_back([&, g = x.get()] { for (size_t j; (j = next++) < lot.size();) {
               Board b = Board::from(lot[j]); if (material(b, B) <= material(b, W)) continue;
-              auto a = g->ask(b, 1, 2 * o.think, 1, B); if (!a.empty() && a[0].first >= 70) bad[j] = 1; } });
+              auto a = g->ask(b, 1, 2 * o.think, 1, B); if (a.empty() || a[0].first < 70) continue;
+              a = g->ask(b, 1, 10 * o.think, 1, B); if (!a.empty() && a[0].first >= 70) bad[j] = 1; } });
           for (auto& x : th) x.join(); }
         for (size_t j = 0; j < lot.size(); j++) {
             Board b = Board::from(lot[j]); if (bad[j] || !uncovered(db, b)) continue;
@@ -787,16 +790,27 @@ static int front(Store& db, Work& tt, const Opt& o, Engine& e, const Board* root
             Move l[256]; int c = b.gen(B, l); for (int i = 0; i < c; i++) { Board y = b.play(B, l[i]); if (!free1(y)) asks.push_back({j, y, {}}); }
         }
         { atomic<size_t> next{0}; vector<thread> th;
-          for (auto& x : team) th.emplace_back([&, g = x.get()] { for (size_t i; (i = next++) < asks.size();) asks[i].tips = g->ask(asks[i].y, o.branch, o.think, 1); });
+          // Position chargée : un même moteur y réfléchit longuement, puis répond à toutes ses questions avec sa table déjà remplie.
+          auto loaded = [&](size_t j) { return pieces(Board::from(lot[j])) >= 10; };
+          for (auto& x : team) th.emplace_back([&, g = x.get()] { for (size_t j; (j = next++) < lot.size();) {
+              if (!loaded(j) || none_of(asks.begin(), asks.end(), [&](const Ask& a) { return a.at == j; })) continue;
+              Board b = Board::from(lot[j]); g->ask(b, 1, pieces(b) >= 12 ? 30000 : 5000, 1, B);
+              for (auto& a : asks) if (a.at == j) a.tips = g->ask(a.y, o.branch, o.think, 1); } });
+          for (auto& x : th) x.join();
+          th.clear(); next = 0;
+          for (auto& x : team) th.emplace_back([&, g = x.get()] { for (size_t i; (i = next++) < asks.size();) if (!loaded(asks[i].at)) asks[i].tips = g->ask(asks[i].y, o.branch, o.think, 1); });
           for (auto& x : th) x.join(); }
         asked += asks.size();
         for (auto& x : asks) {
             const Board& y = x.y; if (bad[x.at] || free1(y)) continue;
             Move w[256]; int c = y.gen(W, w), best = INT_MAX; Key pick{};
             for (int again = 0; again < 2 && best == INT_MAX; again++) {          // avant de bannir, une réflexion bien plus longue
-                if (again) { x.tips = e.ask(y, o.branch, 8 * o.think, o.threads); asked++; }
+                if (again) { x.tips = e.ask(y, o.branch, (pieces(y) >= 8 ? 30 : 8) * o.think, o.threads); asked++; }  // rayer une position chargée coûte cher
                 for (auto& [score, m] : x.tips) for (int i = 0; i < c; i++) if (score >= -40 && name(w[i]) == m) {
-                    Board z = y.play(W, w[i]); Key k = z.key(B); if (barred(k)) continue;
+                    Board z = y.play(W, w[i]); Key k = z.key(B); if (barred(k)) {
+                        if (banned.count(k) || (score < 300 && uncovered(db, z))) continue;
+                        fine.insert(k); ofstream(out + ".gains", ios::app) << z.fen(B) << "\n";
+                    }
                     int cost = 3 * uncovered(db, z) + 4 * pieces(z) - min(score, 900) / (score >= 150 ? 20 : 100) + max(0, -score) / 3 + 6 * max(0, material(z, B) - material(z, W));
                     if (cost < best) { best = cost; pick = k; }
                 }

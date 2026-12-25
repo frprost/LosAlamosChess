@@ -3,7 +3,7 @@ def corps(fr, nb, tab, fig):
     PORTE = '3r2/3n2/P3R1/1P2k1/1K3N/6'
     if fr: return f'''
 <h1>Journal</h1>
-<p class="chapeau">Ce qui a été fait, dans l’ordre, avec les échecs. Dernière mise à jour : 25 décembre 2026, 8 h 45.</p>
+<p class="chapeau">Ce qui a été fait, dans l’ordre, avec les échecs. Dernière mise à jour : 25 décembre 2026, 9 h 40.</p>
 <div class="etat"><p><strong>30 positions prouvées sur 48.</strong> La 31<sup>e</sup> n’est pas fermée.</p>
 <p>Prouvé pour de bon : 11 de ses 16 coups noirs. Sous condition, voir plus bas : 15 sur 16. Il manque le coup de cavalier Cc6.</p></div>
 <h2>22 et 23 décembre : la première méthode</h2>
@@ -31,7 +31,17 @@ def corps(fr, nb, tab, fig):
 <p>Le dernier cas est le plus parlant. Les Blancs n’entraient dans cette finale que par 10 positions, chaque fois en laissant prendre leur cavalier. Fermer ces portes a suffi.</p>
 <div class="plateaux">{fig(PORTE,'Une des dix portes, trait aux Noirs. Le roi noir prend le cavalier en f2.')}</div>
 <p>La leçon corrige celle des premiers essais. Interdire une finale peut seulement déplacer le problème, mais pas toujours : il faut d’abord compter les portes.</p>
-<h2>25 décembre au matin : où on en est</h2>
+<h2>25 décembre, 9 h 30 : deux questions, deux corrections</h2>
+<h3>Des mats rayés par erreur</h3>
+<p>Quand une position est jugée mauvaise, le programme la raye et doit refaire tout ce qui s’appuyait dessus. Faut-il laisser le moteur réfléchir plus longtemps avant de rayer ? En cherchant la réponse, nous avons trouvé un défaut : le programme refusait aux Blancs des coups gagnants, parfois un mat en un coup, parce qu’ils menaient à une finale interdite.</p>
+{tab(['Raison d’une position rayée, position 31','Nombre'],[['Mauvaise pour les Blancs selon le moteur','249'],['Tenable, mais seulement par une finale interdite','113'],['<strong>Gagnante pour les Blancs, rayée à tort</strong>','<strong>55</strong>'],['Jugée d’emblée','2'],['Total','419']],(1,))}
+<p>Une finale interdite reste maintenant permise quand les Blancs y gagnent. Et le moteur réfléchit jusqu’à 12 secondes, au lieu de 3, avant de rayer une position d’au moins 8 pièces. L’erreur ne faussait aucune preuve : elle imposait des détours.</p>
+<h3>Faire réfléchir le moteur avant de l’interroger</h3>
+<p>Le moteur garde ses calculs en mémoire. L’idée : le laisser réfléchir 30 secondes sur une position chargée, puis lui poser les questions courtes qui en découlent. Essai sur 5 positions de 13 ou 14 pièces, comparé à une réflexion de référence de 5 secondes :</p>
+{tab(['Question posée','Moteur','Même premier coup','Écart moyen de note','Profondeur'],[['Un demi-coup plus loin','à froid','13 sur 20','77','16,1'],['','préparé','16 sur 20','38','17,9'],['Trois demi-coups plus loin','à froid','10 sur 20','64','15,6'],['','préparé','13 sur 20','43','17,2']],(2,3,4))}
+<p class="note">Écart en centièmes de pion. L’échantillon est petit, et le moteur préparé avait aussi plus de mémoire (512 Mo contre 64) : une partie du gain peut venir de là.</p>
+<p>Le prouveur fait donc maintenant réfléchir le moteur 5 secondes à partir de 10 pièces, et 30 secondes à partir de 12. L’effet sur la durée totale reste à mesurer.</p>
+<h2>25 décembre à 8 h 42 : où on en est</h2>
 {tab(['Mesure, à 8 h 42','Valeur'],[
 ['Positions prouvées et vérifiées',nb(23379233)],
 ['Positions acquises depuis, à revérifier à la fin','environ '+nb(2584000)],
@@ -43,7 +53,7 @@ def corps(fr, nb, tab, fig):
 '''
     return f'''
 <h1>Log</h1>
-<p class="chapeau">What was done, in order, failures included. Last update: 25 December 2026, 8:45 am.</p>
+<p class="chapeau">What was done, in order, failures included. Last update: 25 December 2026, 9:40 am.</p>
 <div class="etat"><p><strong>30 of 48 positions proved.</strong> The 31st is not closed.</p>
 <p>Proved outright: 11 of its 16 Black moves. Conditionally, see below: 15 of 16. The missing one is the knight move Nc6.</p></div>
 <h2>22 and 23 December: the first method</h2>
@@ -71,7 +81,17 @@ def corps(fr, nb, tab, fig):
 <p>The last case is the most telling. White entered this endgame through only 10 positions, each time by letting the knight be taken. Closing those doors was enough.</p>
 <div class="plateaux">{fig(PORTE,'One of the ten doors, Black to move. The black king takes the knight on f2.')}</div>
 <p>This corrects a lesson from the first trials. Forbidding an endgame can merely move the problem elsewhere, but not always: count the doors first.</p>
-<h2>25 December, morning: where things stand</h2>
+<h2>25 December, 9:30 am: two questions, two fixes</h2>
+<h3>Checkmates ruled out by mistake</h3>
+<p>When a position is judged bad, the program rules it out and must redo everything that relied on it. Should the engine think longer before that happens? Looking for the answer, we found a flaw: the program was refusing White winning moves, sometimes mate in one, because they led to a forbidden endgame.</p>
+{tab(['Why a position was ruled out, position 31','Count'],[['Bad for White according to the engine','249'],['Holdable, but only through a forbidden endgame','113'],['<strong>Winning for White, ruled out by mistake</strong>','<strong>55</strong>'],['Judged at first sight','2'],['Total','419']],(1,))}
+<p>A forbidden endgame is now allowed when White is winning in it. The engine also thinks for up to 12 seconds, instead of 3, before a position with 8 pieces or more is ruled out. The mistake did not make any proof wrong: it forced detours.</p>
+<h3>Letting the engine think before asking it questions</h3>
+<p>The engine keeps its calculations in memory. The idea: let it think for 30 seconds about a position with many pieces, then ask it the short questions that follow from it. A test on 5 positions with 13 or 14 pieces, against a 5-second reference search:</p>
+{tab(['Question asked','Engine','Same first move','Average score gap','Depth'],[['One ply further','cold','13 of 20','77','16.1'],['','prepared','16 of 20','38','17.9'],['Three plies further','cold','10 of 20','64','15.6'],['','prepared','13 of 20','43','17.2']],(2,3,4))}
+<p class="note">Gap in hundredths of a pawn. The sample is small, and the prepared engine also had more memory (512 MB against 64), so part of the gain may come from that.</p>
+<p>The prover now lets the engine think for 5 seconds from 10 pieces up, and 30 seconds from 12 pieces up. The effect on total time is still to be measured.</p>
+<h2>25 December, 8:42 am: where things stand</h2>
 {tab(['Measure, at 8:42 am','Value'],[
 ['Positions proved and verified',nb(23379233)],
 ['Positions settled since, to be verified again at the end','about '+nb(2584000)],
