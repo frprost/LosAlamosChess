@@ -9,6 +9,14 @@
 <p>Closed: 30 of the 48 positions of a model game, for White. The latest oracle has 1,986,700 positions.</p>
 <p>In progress: the 31st, with 16 pieces. The <a href="log.html">log</a> tells the story. The Black oracles will come after that.</p></div>
 <div class="plateaux"><figure><div class="plateau" data-fen="rnqknr/pppppp/6/6/PPPPPP/RNQKNR"></div><figcaption>Starting position. No castling, no double step, no en passant.</figcaption></figure><figure><div class="plateau" data-fen="n5/r5/4p1/k3P1/2RKN1/6"></div><figcaption>Final position of the model game, Black to move. The proof starts here and climbs back to the beginning.</figcaption></figure></div>
+<h2>The first chess game on a computer</h2>
+<p><a href="https://en.wikipedia.org/wiki/Los_Alamos_chess">Los Alamos chess</a> is the first chess variant ever played by a computer program. Paul Stein and Mark Wells wrote the program in 1956 for the <a href="https://en.wikipedia.org/wiki/MANIAC_I">MANIAC I</a>, at the <a href="https://en.wikipedia.org/wiki/Los_Alamos_National_Laboratory">Los Alamos laboratory</a>, which gave the game its name.</p>
+<p>The machine was too limited for full chess, so the authors cut the board down to 6 by 6 and removed the bishops. The program had about 600 instructions. It searched four plies deep, using the <a href="https://en.wikipedia.org/wiki/Minimax">minimax algorithm</a>, and took about 20 minutes per move.</p>
+<p>It played three games:</p>
+<ul><li>the first against itself;</li>
+<li>the second against a strong player, <a href="https://en.wikipedia.org/wiki/Martin_David_Kruskal">Martin Kruskal</a>, who played without a queen and won;</li>
+<li>the third against a member of the laboratory who had learned the rules the week before. The program won. It was the first time a computer beat a human at a chess-like game.</li></ul>
+<p class="note">Source: Wikipedia, <a href="https://en.wikipedia.org/wiki/Los_Alamos_chess">Los Alamos chess</a>. See also <a href="https://en.wikipedia.org/wiki/Minichess">minichess</a>, the family of variants on small boards.</p>
 <h2>The idea in brief</h2>
 <p>To prove that White at least draws, it is enough to give White <em>one</em> good answer to <em>every</em> Black move. This set of answers is called an oracle. If it leaves no Black move unanswered, it is closed, and the draw is proved for White. The same must then be done for Black.</p>
 <h2>Read on</h2>
