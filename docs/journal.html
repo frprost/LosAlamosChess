@@ -4,7 +4,7 @@
 <header><nav><span class="titre">Résoudre Los Alamos chess</span><a href="index.html">Accueil</a><a href="methode.html">Méthode</a><a href="tailles.html">Tailles</a><a href="essais.html">Essais et erreurs</a><a href="calcul.html">Calcul</a><a href="journal.html" aria-current=page>Journal</a><a href="en/log.html" lang="en">English</a></nav></header>
 <main>
 <h1>Journal</h1>
-<p class="chapeau">Ce qui a été fait, dans l’ordre, avec les échecs. Dernière mise à jour : 25 décembre 2026, 9 h 40.</p>
+<p class="chapeau">Ce qui a été fait, dans l’ordre, avec les échecs. Dernière mise à jour : 25 décembre 2026, 11 h 45.</p>
 <div class="etat"><p><strong>30 positions prouvées sur 48.</strong> La 31<sup>e</sup> n’est pas fermée.</p>
 <p>Prouvé pour de bon : 11 de ses 16 coups noirs. Sous condition, voir plus bas : 15 sur 16. Il manque le coup de cavalier Cc6.</p></div>
 <h2>22 et 23 décembre : la première méthode</h2>
@@ -37,9 +37,23 @@
 <div class="defile"><table><thead><tr><th>Question posée</th><th>Moteur</th><th class="n">Même premier coup</th><th class="n">Écart moyen de note</th><th class="n">Profondeur</th></tr></thead><tbody><tr><td>Un demi-coup plus loin</td><td>à froid</td><td class="n">13 sur 20</td><td class="n">77</td><td class="n">16,1</td></tr><tr><td></td><td>préparé</td><td class="n">16 sur 20</td><td class="n">38</td><td class="n">17,9</td></tr><tr><td>Trois demi-coups plus loin</td><td>à froid</td><td class="n">10 sur 20</td><td class="n">64</td><td class="n">15,6</td></tr><tr><td></td><td>préparé</td><td class="n">13 sur 20</td><td class="n">43</td><td class="n">17,2</td></tr></tbody></table></div>
 <p class="note">Écart en centièmes de pion. L’échantillon est petit, et le moteur préparé avait aussi plus de mémoire (512 Mo contre 64) : une partie du gain peut venir de là.</p>
 <p>Le prouveur fait donc maintenant réfléchir le moteur 5 secondes à partir de 10 pièces, et 30 secondes à partir de 12. L’effet sur la durée totale reste à mesurer.</p>
-<h2>25 décembre à 8 h 42 : où on en est</h2>
-<div class="defile"><table><thead><tr><th>Mesure, à 8 h 42</th><th class="n">Valeur</th></tr></thead><tbody><tr><td>Positions prouvées et vérifiées</td><td class="n">23 379 233</td></tr><tr><td>Positions acquises depuis, à revérifier à la fin</td><td class="n">environ 2 584 000</td></tr><tr><td>Positions encore ouvertes pour la position 31</td><td class="n">237, dont 32 de 10 à 14 pièces</td></tr><tr><td>Feuilles F de l’oracle sous condition, position 31</td><td class="n">399</td></tr></tbody></table></div>
-<p>Le nombre de positions ouvertes monte et descend par vagues : ouvrir une grosse position fait apparaître des finales, qui se ferment ensuite. Ce sont les 32 grosses positions qui mesurent le chemin restant.</p>
+<h2>25 décembre, 11 h 40 : ce que chaque règle fait gagner</h2>
+<h3>Le défaut le plus coûteux : des mats non reconnus</h3>
+<p>Quand les Blancs font mat, il n’y a plus rien à prouver. Le tri régulier de la liste l’ignorait : il croyait la position sans réponse, la rouvrait, et avec elle tout ce qui en dépendait. Aucune preuve n’était fausse, mais le même travail était refait sans fin. Une fois le défaut corrigé, sur une copie, la liste est passée de 1 045 à 278 positions ouvertes, et de 20 490 à 1 167 positions à suivre.</p>
+<h3>Une règle retirée à la fois</h3>
+<p>Quatre essais d’environ quatre minutes, partis du même état de la position 31 (267 positions ouvertes) :</p>
+<div class="defile"><table><thead><tr><th>Essai</th><th class="n">Positions étudiées</th><th class="n">Positions acquises</th><th class="n">Acquises par minute</th><th class="n">Ouvertes à la fin</th></tr></thead><tbody><tr><td>Toutes les règles</td><td class="n">172</td><td class="n">75 077</td><td class="n">17 700</td><td class="n">309</td></tr><tr><td>Sans la préférence pour les finales simples</td><td class="n">189</td><td class="n">59 946</td><td class="n">14 900</td><td class="n">307</td></tr><tr><td>Sans le travail par lots</td><td class="n">64</td><td class="n">70 469</td><td class="n">15 900</td><td class="n">282</td></tr><tr><td>Sans reconnaître les mats</td><td class="n">671</td><td class="n">31 611</td><td class="n">7 900</td><td class="n">390</td></tr></tbody></table></div>
+<ul><li><strong>Reconnaître les mats :</strong> 2,2 fois plus de positions acquises par minute. C’est le seul écart net. Sans cette règle, 267 positions déjà réglées sont rouvertes dès le départ.</li>
+<li><strong>Travailler par lots</strong> (une position par fil, au lieu de tous les fils sur une seule) : 2,8 fois plus de positions étudiées par minute, mais seulement 11 % d’acquises en plus.</li>
+<li><strong>Préférer les finales simples</strong> (éliminer les derniers pions, échanger les tours) : 19 % d’acquises en plus, mais la liste ne descend pas plus vite.</li></ul>
+<p class="note">Un seul essai court par règle, sur un ordinateur qui calculait aussi autre chose. Les écarts de 10 à 20 % peuvent être dus au hasard.</p>
+<h3>Interdire une finale trop vaste</h3>
+<p>C’est ce qui vide le mieux la liste. À chaque fois, la finale entière dépendait de quelques portes d’entrée :</p>
+<div class="defile"><table><thead><tr><th>Finale interdite</th><th class="n">Portes</th><th class="n">Ouvertes avant</th><th class="n">Ouvertes après</th></tr></thead><tbody><tr><td>Position 31 : tour et deux pions contre tour et cavalier</td><td class="n">10</td><td class="n">1 277</td><td class="n">65</td></tr><tr><td>Position 31 : tour, cavalier et pion de chaque côté, et la même sans le pion blanc</td><td class="n">1</td><td class="n">478</td><td class="n">74</td></tr><tr><td>Position 32 : tour et deux pions contre tour et cavalier</td><td class="n">1</td><td class="n">171</td><td class="n">56</td></tr></tbody></table></div>
+<p>Le deuxième cas est une finale équilibrée. Elle n’était pas mauvaise pour les Blancs, seulement trop longue à parcourir : 15 124 positions pour un seul coup d’entrée.</p>
+<h2>25 décembre à 11 h 41 : où on en est</h2>
+<div class="defile"><table><thead><tr><th>Mesure, à 11 h 41</th><th class="n">Valeur</th></tr></thead><tbody><tr><td>Positions prouvées et vérifiées</td><td class="n">23 379 233</td></tr><tr><td>Positions acquises depuis, à revérifier à la fin</td><td class="n">environ 5 173 000</td></tr><tr><td>Positions encore ouvertes pour la position 31</td><td class="n">84, dont 65 de 10 à 14 pièces</td></tr><tr><td>Feuilles F de l’oracle sous condition, position 31</td><td class="n">399</td></tr></tbody></table></div>
+<p>Le nombre de positions ouvertes monte et descend par vagues : ouvrir une grosse position fait apparaître des finales, qui se ferment ensuite. Ce sont les 65 grosses positions qui mesurent le chemin restant. Elles étaient 32 à 8 h 42 : une position rayée à 9 h 17 en a rouvert plusieurs centaines, réglées depuis pour la plupart.</p>
 <h2>Ensuite</h2>
 <ol><li>Vider la liste, revérifier l’ensemble et fermer la position 31 sous condition.</li><li>Remonter jusqu’au premier coup de la partie modèle.</li><li>Prouver les feuilles F mises de côté.</li><li>Faire le même travail pour les Noirs, contre chacun des 10 premiers coups blancs.</li></ol>
 </main>

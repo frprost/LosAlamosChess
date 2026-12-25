@@ -4,7 +4,7 @@
 <header><nav><span class="titre">Solving Los Alamos chess</span><a href="index.html">Home</a><a href="method.html">Method</a><a href="sizes.html">Sizes</a><a href="trials.html">Trials and errors</a><a href="compute.html">Compute</a><a href="log.html" aria-current=page>Log</a><a href="../journal.html" lang="fr">Français</a></nav></header>
 <main>
 <h1>Log</h1>
-<p class="chapeau">What was done, in order, failures included. Last update: 25 December 2026, 9:40 am.</p>
+<p class="chapeau">What was done, in order, failures included. Last update: 25 December 2026, 11:45 am.</p>
 <div class="etat"><p><strong>30 of 48 positions proved.</strong> The 31st is not closed.</p>
 <p>Proved outright: 11 of its 16 Black moves. Conditionally, see below: 15 of 16. The missing one is the knight move Nc6.</p></div>
 <h2>22 and 23 December: the first method</h2>
@@ -37,9 +37,23 @@
 <div class="defile"><table><thead><tr><th>Question asked</th><th>Engine</th><th class="n">Same first move</th><th class="n">Average score gap</th><th class="n">Depth</th></tr></thead><tbody><tr><td>One ply further</td><td>cold</td><td class="n">13 of 20</td><td class="n">77</td><td class="n">16.1</td></tr><tr><td></td><td>prepared</td><td class="n">16 of 20</td><td class="n">38</td><td class="n">17.9</td></tr><tr><td>Three plies further</td><td>cold</td><td class="n">10 of 20</td><td class="n">64</td><td class="n">15.6</td></tr><tr><td></td><td>prepared</td><td class="n">13 of 20</td><td class="n">43</td><td class="n">17.2</td></tr></tbody></table></div>
 <p class="note">Gap in hundredths of a pawn. The sample is small, and the prepared engine also had more memory (512 MB against 64), so part of the gain may come from that.</p>
 <p>The prover now lets the engine think for 5 seconds from 10 pieces up, and 30 seconds from 12 pieces up. The effect on total time is still to be measured.</p>
-<h2>25 December, 8:42 am: where things stand</h2>
-<div class="defile"><table><thead><tr><th>Measure, at 8:42 am</th><th class="n">Value</th></tr></thead><tbody><tr><td>Positions proved and verified</td><td class="n">23,379,233</td></tr><tr><td>Positions settled since, to be verified again at the end</td><td class="n">about 2,584,000</td></tr><tr><td>Positions still open for position 31</td><td class="n">237, of which 32 have 10 to 14 pieces</td></tr><tr><td>F leaves in the conditional oracle, position 31</td><td class="n">399</td></tr></tbody></table></div>
-<p>The number of open positions rises and falls in waves: opening a large position brings up endgames, which then close. The 32 large positions are what measures the road left.</p>
+<h2>25 December, 11:40 am: what each rule brings</h2>
+<h3>The costliest flaw: checkmates not recognised</h3>
+<p>When White gives mate, nothing is left to prove. The regular tidying of the list did not know that: it thought the position had no answer and reopened it, along with everything that relied on it. No proof was wrong, but the same work was done over and over. With the flaw fixed, on a copy, the list went from 1,045 to 278 open positions, and from 20,490 to 1,167 positions to keep track of.</p>
+<h3>Removing one rule at a time</h3>
+<p>Four trials of about four minutes, from the same state of position 31 (267 open positions):</p>
+<div class="defile"><table><thead><tr><th>Trial</th><th class="n">Positions studied</th><th class="n">Positions settled</th><th class="n">Settled per minute</th><th class="n">Open at the end</th></tr></thead><tbody><tr><td>All rules</td><td class="n">172</td><td class="n">75,077</td><td class="n">17,700</td><td class="n">309</td></tr><tr><td>Without the preference for simple endgames</td><td class="n">189</td><td class="n">59,946</td><td class="n">14,900</td><td class="n">307</td></tr><tr><td>Without batches</td><td class="n">64</td><td class="n">70,469</td><td class="n">15,900</td><td class="n">282</td></tr><tr><td>Without recognising mates</td><td class="n">671</td><td class="n">31,611</td><td class="n">7,900</td><td class="n">390</td></tr></tbody></table></div>
+<ul><li><strong>Recognising mates:</strong> 2.2 times more positions settled per minute. This is the only clear difference. Without this rule, 267 positions already settled are reopened at the start.</li>
+<li><strong>Working in batches</strong> (one position per thread, instead of all threads on one): 2.8 times more positions studied per minute, but only 11% more settled.</li>
+<li><strong>Preferring simple endgames</strong> (removing the last pawns, exchanging rooks): 19% more settled, but the list does not shrink any faster.</li></ul>
+<p class="note">One short trial per rule, on a computer that was also running other work. Differences of 10 to 20% may be due to chance.</p>
+<h3>Forbidding an oversized endgame</h3>
+<p>This is what empties the list best. Each time, the whole endgame hung on a few entry doors:</p>
+<div class="defile"><table><thead><tr><th>Forbidden endgame</th><th class="n">Doors</th><th class="n">Open before</th><th class="n">Open after</th></tr></thead><tbody><tr><td>Position 31: rook and two pawns against rook and knight</td><td class="n">10</td><td class="n">1,277</td><td class="n">65</td></tr><tr><td>Position 31: rook, knight and pawn each, and the same without the white pawn</td><td class="n">1</td><td class="n">478</td><td class="n">74</td></tr><tr><td>Position 32: rook and two pawns against rook and knight</td><td class="n">1</td><td class="n">171</td><td class="n">56</td></tr></tbody></table></div>
+<p>The second case is a balanced endgame. It was not bad for White, only too long to go through: 15,124 positions for a single entry move.</p>
+<h2>25 December, 11:41 am: where things stand</h2>
+<div class="defile"><table><thead><tr><th>Measure, at 11:41 am</th><th class="n">Value</th></tr></thead><tbody><tr><td>Positions proved and verified</td><td class="n">23,379,233</td></tr><tr><td>Positions settled since, to be verified again at the end</td><td class="n">about 5,173,000</td></tr><tr><td>Positions still open for position 31</td><td class="n">84, of which 65 have 10 to 14 pieces</td></tr><tr><td>F leaves in the conditional oracle, position 31</td><td class="n">399</td></tr></tbody></table></div>
+<p>The number of open positions rises and falls in waves: opening a large position brings up endgames, which then close. The 65 large positions are what measures the road left. There were 32 at 8:42 am: a position ruled out at 9:17 reopened several hundred, most of them settled since.</p>
 <h2>Next</h2>
 <ol><li>Empty the list, verify everything again and close position 31 conditionally.</li><li>Climb to the first move of the model game.</li><li>Prove the F leaves that were set aside.</li><li>Do the same work for Black, against each of White’s 10 first moves.</li></ol>
 </main>

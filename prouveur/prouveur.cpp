@@ -151,7 +151,8 @@ static size_t load(Store& s, const string& file) {
 static const int val[6] = {1, 3, 5, 9, 0, 0};
 static int material(const Board& b, int u) { int v = 0; for (int p = 0; p < 4; p++) v += val[p] * cnt(b.of(u, p)); return v; }
 
-struct Opt { int threads = 4, seconds = 300, bits = 28, tt = 26, depth = 1500, loss = 3, heavy = 1, passes = 20; u64 nodes = ~0ULL; vector<string> lemma, in; string fen, chain; int wide = 3; double slot = 60; int tries = 2; string out; int hash = 1024, prelude = 30000, cut = 0; int leaf = 20, guide = 7200, branch = 3, levels = 4, think = 2000; string engine; int from = 1, keep = 5, clean = 50, slice = 0, vary = 0, noise = 3, seed = 1; };
+// quiet : plusieurs recherches en même temps, donc pas d'affichage et pas de changement de taille de la table.
+struct Opt { bool quiet = false; int threads = 4, seconds = 300, bits = 28, tt = 26, depth = 1500, loss = 3, heavy = 1, passes = 20; u64 nodes = ~0ULL; vector<string> lemma, in; string fen, chain; int wide = 3; double slot = 60; int tries = 2; string out; int hash = 1024, prelude = 30000, cut = 0; int leaf = 20, guide = 7200, branch = 3, levels = 4, think = 2000; string engine; int from = 1, keep = 5, clean = 50, slice = 0, vary = 0, noise = 3, seed = 1; };
 
 // Positions admises provisoirement par le mode guidé : celles en cours d'étude (étage i, valeur i) et celles
 // qui en dépendent (valeur : le plus haut étage dont elles dépendent). Lecture seule pendant une recherche.
@@ -514,16 +515,16 @@ static int split(Store& db, Work& tt, const Opt& o, const Board& b, u64& nodes, 
                 if (r == 1 && !jobs[j].done) {
                     jobs[j].done = true; jobs[j].need = p.need; if (p.need != INT_MAX) jobs[j].pend = p.pend;
                     int left = 0; for (auto& x : jobs) left += !x.done;
-                    cout << "      " << jobs[j].n << " prouve en " << now() - t << " s, reste " << left << " sur " << n << endl;
+                    if (!o.quiet) cout << "      " << jobs[j].n << " prouve en " << now() - t << " s, reste " << left << " sur " << n << endl;
                     if (!left) stop = true;
                 }
-                if (r == 0) { cout << "      " << jobs[j].n << " REFUTE" << endl; lost = true; stop = true; }
+                if (r == 0) { if (!o.quiet) cout << "      " << jobs[j].n << " REFUTE" << endl; lost = true; stop = true; }
             }
         };
         pthread_create(&th[i], &at, [](void* x) -> void* { ((Arg*)x)->f(); return nullptr; }, &args[i]);
     }
     for (auto t : th) pthread_join(t, nullptr);
-    if (!db.full || stop || lost || now() > end) break;
+    if (!db.full || stop || lost || now() > end || o.quiet) break;
     Roots r = kept; for (auto& x : jobs) if (x.done && x.need == INT_MAX && !harmless(x.z)) r.push_back(x.z.raw(W));
     if (!room(db, r, o)) { cout << "      memoire insuffisante" << endl; break; }
     }
@@ -534,7 +535,7 @@ static int split(Store& db, Work& tt, const Opt& o, const Board& b, u64& nodes, 
         for (auto& x : jobs) if (x.done) { loan->need = min(loan->need, x.need); if (x.need != INT_MAX) for (auto& k : x.pend) loan->add(k, x.need); }
     }
     if (open) for (auto& x : jobs) if (!x.done) open->push_back(x.z);
-    if (!left.empty()) { cout << "      reste :" << left << endl; return -1; }
+    if (!left.empty()) { if (!o.quiet) cout << "      reste :" << left << endl; return -1; }
     if (!loan) db.add(b.key(B));
     return 1;
 }
@@ -567,12 +568,14 @@ struct Engine {
 };
 // Prouve b (trait aux Noirs) ; chaque coup noir qui résiste est repris après les coups blancs conseillés.
 // Réponses noires encore sans réponse blanche prouvée.
+// Les Noirs n'ont plus aucun coup : mat ou pat. Rien à prouver après, et le prouveur ne range pas ces positions dans la table.
+static bool over(const Board& z) { Move l[256]; return !z.gen(B, l); }
 static int uncovered(const Store& db, const Board& b) {
     Move l[256], w[256]; int n = b.gen(B, l), open = 0;
     for (int i = 0; i < n; i++) {
         Board y = b.play(B, l[i]); if (harmless(y)) continue;
         int m = y.gen(W, w); bool ok = !m && !y.check(W);
-        for (int j = 0; j < m && !ok; j++) { Board z = y.play(W, w[j]); ok = harmless(z) || db.has(z.key(B)); }
+        for (int j = 0; j < m && !ok; j++) { Board z = y.play(W, w[j]); ok = harmless(z) || db.has(z.key(B)) || over(z); }
         open += !ok;
     }
     return open;
@@ -678,6 +681,17 @@ static int guided(Store& db, Work& tt, const Opt& o, Engine& e, const Board& b, 
     loan.add(k, need); for (size_t i = mark; i < loan.stack.size(); i++) loan.low[loan.stack[i]] = need;
     cout << pad << "etage " << level << " ferme sous reserve de l'etage " << need << endl; return need;
 }
+// Dans les finales, les Blancs cherchent à couper l'oracle : éliminer les pions noirs, les attaquer, échanger les tours.
+// Sans pion ni tour, un cavalier seul ne mate pas. y : avant le coup blanc, z : après.
+static int simplify(const Board& y, const Board& z) {
+    if (z.men() > 10) return 0;
+    u64 p = z.of(B, P), o = z.occ(), heavy = z.of(B, R) | z.of(B, Q); int before = cnt(y.of(B, P)), v = 0;
+    if (cnt(p) < before) v += p ? 8 : 16;
+    if (y.of(B, R) | y.of(B, Q)) v += heavy ? 0 : 12;
+    for (u64 s = p; s;) if (z.attacked(W, pop(s), o)) v += cnt(p) == 1 ? 8 : 3;
+    for (u64 s = z.of(W, R); s;) { int f = pop(s); if ((rookA(f, o) & z.of(B, R)) && z.attacked(W, f, o ^ bit(f))) { v += 8; break; } }
+    return v;
+}
 // Mode front : un ensemble de positions supposées (feuilles, trait aux Noirs), étudiées ensemble. Chacune reçoit une réponse blanche
 // à chaque coup noir, prise dans la table ou ajoutée comme nouvelle supposition. Quand il n'en reste aucune, chaque position a une
 // réponse à tout dans l'ensemble : les Blancs ne perdent jamais, cycles compris. verifie contrôle exactement cela.
@@ -713,13 +727,13 @@ static int front(Store& db, Work& tt, const Opt& o, Engine& e, const Board* root
         double t = now(); unordered_set<Key, KeyHash> own, s, aside; db.each([&](const Key& x) { if (x.side() == B && !base.has(x)) { if (!barred(x)) own.insert(x); else if (!leaves.count(x)) aside.insert(x); } });
         // Interdire une finale empêche d'y ajouter des suppositions ; ce que le prouveur y a prouvé reste bon à prendre.
         for (auto& x : own) if (!leaves.count(x)) s.insert(x);
-        s.insert(aside.begin(), aside.end());
+        s.insert(aside.begin(), aside.end()); const size_t asideSize = aside.size();
         auto covers = [&](const Board& b, auto has) {
             Move l[256], w[256]; int c = b.gen(B, l);
             for (int i = 0; i < c; i++) {
                 Board y = b.play(B, l[i]); if (harmless(y)) continue;
                 int m = y.gen(W, w); bool ok = !m && !y.check(W);
-                for (int j = 0; j < m && !ok; j++) { Board z = y.play(W, w[j]); ok = harmless(z) || has(z.key(B)); }
+                for (int j = 0; j < m && !ok; j++) { Board z = y.play(W, w[j]); ok = harmless(z) || has(z.key(B)) || over(z); }
                 if (!ok) return false;
             }
             return true;
@@ -734,6 +748,16 @@ static int front(Store& db, Work& tt, const Opt& o, Engine& e, const Board* root
         sure += s.size();
         size_t saved = 0, kept = 0; for (auto& x : s) (own.count(x) ? kept : saved)++;
         for (auto it = leaves.begin(); it != leaves.end();) if (own.count(it->first) || !base.has(it->first)) it = leaves.erase(it); else ++it;
+        // Prouvé dans une finale interdite, mais en s'appuyant sur une supposition permise : on le garde sous la même réserve, sans rien y supposer de plus.
+        size_t lent = 0;
+        for (auto it = aside.begin(); it != aside.end();) if (base.has(*it) || banned.count(*it)) it = aside.erase(it); else ++it;
+        for (bool go = !aside.empty(); go;) {
+            vector<Key> v(aside.begin(), aside.end()); vector<char> bad(v.size()); vector<thread> th;
+            for (int i = 0; i < o.threads; i++) th.emplace_back([&, i] { for (size_t j = i; j < v.size(); j += o.threads) bad[j] = !covers(Board::from(v[j]), [&](const Key& x) { return base.has(x) || own.count(x) || aside.count(x); }); });
+            for (auto& x : th) x.join();
+            go = false; for (size_t j = 0; j < v.size(); j++) if (bad[j]) { aside.erase(v[j]); go = true; }
+        }
+        for (auto& x : aside) lent += own.insert(x).second;
         db.reset({}, max(db.bits, base.bits)); base.each([&](const Key& x) { db.add(x); });
         vector<Key> need; unordered_set<Key, KeyHash> in; size_t opened = 0;
         auto want = [&](const Key& x) { if (in.insert(x).second) need.push_back(x); };
@@ -746,7 +770,7 @@ static int front(Store& db, Work& tt, const Opt& o, Engine& e, const Board* root
                 int m = y.gen(W, w), best = !m && !y.check(W) ? 9 : 0; Key pick{};
                 for (int q = 0; q < m && best < 9; q++) {
                     Board z = y.play(W, w[q]); Key x = z.key(B);
-                    int v = harmless(z) || base.has(x) || in.count(x) ? 9 : own.count(x) ? 1 : 0;
+                    int v = harmless(z) || base.has(x) || in.count(x) || over(z) ? 9 : own.count(x) ? 1 : 0;
                     if (v > best) { best = v; pick = x; }
                 }
                 if (!best) miss = true; else if (best == 1) want(pick);
@@ -755,11 +779,11 @@ static int front(Store& db, Work& tt, const Opt& o, Engine& e, const Board* root
         }
         // Une finale où les Blancs ont au moins 2 points de moins et qui prolifère est interdite : ils doivent passer ailleurs.
         { map<string, int> many; for (auto& x : need) { Board b = Board::from(x); if (material(b, B) - material(b, W) >= 2) many[ending(x)]++; }
-          bool more = false; for (auto& [f, c] : many) if (c > 800 && classes.insert(f).second) { ofstream(out + ".finales", ios::app) << f << "\n"; cout << "  finale interdite " << f << " (" << c << ")" << endl; more = true; }
+          bool more = false; for (auto& [f, c] : many) if (c > 200 && classes.insert(f).second) { ofstream(out + ".finales", ios::app) << f << "\n"; cout << "  finale interdite " << f << " (" << c << ")" << endl; more = true; }
           if (more) { for (auto& x : own) db.add(x); for (auto& x : need) if (leaves.count(x)) db.add(x); settle(); return; } }
         for (auto& x : need) db.add(x);
         for (auto& x : need) if (leaves.count(x)) push(x);
-        cout << "  mise au net : acquises " << s.size() << " (total " << sure << "), utiles " << need.size() << " sur " << own.size() - kept << ", finales interdites " << saved << " gardees sur " << aside.size() << ", ouvertes " << opened << ", " << now() - t << " s" << endl;
+        cout << "  mise au net : acquises " << s.size() << " (total " << sure << "), utiles " << need.size() << " sur " << own.size() - kept - lent << ", finales interdites " << saved << " gardees, " << lent << " sous reserve sur " << asideSize << ", ouvertes " << opened << ", " << now() - t << " s" << endl;
     };
     settle();
     cout << "front : repris " << got.size() << ", rouverts " << undone << ", bannies " << banned.size() << ", a traiter " << todo.size() << endl;
@@ -773,7 +797,7 @@ static int front(Store& db, Work& tt, const Opt& o, Engine& e, const Board* root
         while (!todo.empty() && lot.size() < team.size()) { Key k = todo.top().second; todo.pop(); if (leaves.count(k) && find(lot.begin(), lot.end(), k) == lot.end()) lot.push_back(k); }
         auto free1 = [&](const Board& y) {
             Move w[256]; int c = y.gen(W, w); bool ok = harmless(y) || (!c && !y.check(W));
-            for (int i = 0; i < c && !ok; i++) { Board z = y.play(W, w[i]); ok = harmless(z) || db.has(z.key(B)); }
+            for (int i = 0; i < c && !ok; i++) { Board z = y.play(W, w[i]); ok = harmless(z) || db.has(z.key(B)) || over(z); }
             return ok;
         };
         // Les Blancs ont moins de matériel : le moteur juge d'abord la position elle-même, trait aux Noirs. Perdue, elle est bannie sans étude.
@@ -784,9 +808,15 @@ static int front(Store& db, Work& tt, const Opt& o, Engine& e, const Board* root
               auto a = g->ask(b, 1, 2 * o.think, 1, B); if (a.empty() || a[0].first < 70) continue;
               a = g->ask(b, 1, 10 * o.think, 1, B); if (!a.empty() && a[0].first >= 70) bad[j] = 1; } });
           for (auto& x : th) x.join(); }
+        // Le prouveur travaille sur tout le lot à la fois, un fil par position.
+        { atomic<size_t> next{0}; vector<thread> th; atomic<u64> sum{0};
+          for (size_t i = 0; i < team.size(); i++) th.emplace_back([&, i] { for (size_t j; (j = next++) < lot.size();) {
+              Board b = Board::from(lot[j]); if (bad[j] || !uncovered(db, b)) continue;
+              Opt q = o; q.quiet = true; q.threads = 1; q.seed = (int(now() * 1000) & 0xffffff) + 7919 * int(i); u64 c = 0; split(db, tt, q, b, c, {}, nullptr, nullptr); sum += c; } });
+          for (auto& x : th) x.join();
+          n += sum; if (db.full) db.fit(db.bits + 1); }
         for (size_t j = 0; j < lot.size(); j++) {
             Board b = Board::from(lot[j]); if (bad[j] || !uncovered(db, b)) continue;
-            Opt q = o; q.seed = int(now() * 1000) & 0xffffff; vector<Board> open; split(db, tt, q, b, n, {}, &open, nullptr);
             Move l[256]; int c = b.gen(B, l); for (int i = 0; i < c; i++) { Board y = b.play(B, l[i]); if (!free1(y)) asks.push_back({j, y, {}}); }
         }
         { atomic<size_t> next{0}; vector<thread> th;
@@ -798,7 +828,7 @@ static int front(Store& db, Work& tt, const Opt& o, Engine& e, const Board* root
               for (auto& a : asks) if (a.at == j) a.tips = g->ask(a.y, o.branch, o.think, 1); } });
           for (auto& x : th) x.join();
           th.clear(); next = 0;
-          for (auto& x : team) th.emplace_back([&, g = x.get()] { for (size_t i; (i = next++) < asks.size();) if (!loaded(asks[i].at)) asks[i].tips = g->ask(asks[i].y, o.branch, o.think, 1); });
+          for (auto& x : team) th.emplace_back([&, g = x.get()] { for (size_t i; (i = next++) < asks.size();) if (!loaded(asks[i].at)) asks[i].tips = g->ask(asks[i].y, asks[i].y.men() <= 9 ? 2 * o.branch : o.branch, o.think, 1); });
           for (auto& x : th) x.join(); }
         asked += asks.size();
         for (auto& x : asks) {
@@ -811,7 +841,7 @@ static int front(Store& db, Work& tt, const Opt& o, Engine& e, const Board* root
                         if (banned.count(k) || (score < 300 && uncovered(db, z))) continue;
                         fine.insert(k); ofstream(out + ".gains", ios::app) << z.fen(B) << "\n";
                     }
-                    int cost = 3 * uncovered(db, z) + 4 * pieces(z) - min(score, 900) / (score >= 150 ? 20 : 100) + max(0, -score) / 3 + 6 * max(0, material(z, B) - material(z, W));
+                    int cost = 3 * uncovered(db, z) + 4 * pieces(z) - min(score, 900) / (score >= 150 ? 20 : 100) + max(0, -score) / 3 + 6 * max(0, material(z, B) - material(z, W)) - (score < 300 ? simplify(y, z) : 0);
                     if (cost < best) { best = cost; pick = k; }
                 }
             }
