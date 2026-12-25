@@ -40,7 +40,7 @@ page('index.html','Accueil',f'''
 
 page('methode.html','Méthode',f'''
 <h1>Méthode</h1>
-<p class="note">Cette page décrit la première méthode. Depuis le 24 décembre, un nouveau prouveur l’a remplacée : il n’accepte plus aucune évaluation du moteur. Ses résultats sont sur la page <a href="calcul.html">Calcul</a>.</p>
+<p class="note">Mise à jour le 25 décembre 2026. Le principe n’a pas changé depuis le début, mais les règles, si : les anciennes sont gardées en bas de page, avec ce qu’il en reste. Les résultats sont sur la page <a href="calcul.html">Calcul</a>.</p>
 <p class="chapeau">On ne cherche pas le meilleur coup. On cherche celui qui termine la preuve le plus vite.</p>
 <h2>Résoudre sans tout parcourir</h2>
 <p>Une résolution <em>forte</em> donnerait la valeur de toutes les positions. Une résolution <em>faible</em> ne donne que celle de la position de départ, avec une stratégie pour chaque camp. C’est ce second but qui est visé, comme dans l’article de Mehdi Mhalla et Frédéric Prost, <a href="https://arxiv.org/abs/1307.7118">Gardner’s Minichess Variant is solved</a> (2013).</p>
@@ -49,18 +49,30 @@ page('methode.html','Méthode',f'''
 <li><strong>Coups blancs :</strong> un seul suffit. Le moteur propose, mais il ne prouve rien.</li></ul>
 <h2>Quand un oracle est-il fermé ?</h2>
 <p>On ne garde que les positions où les Noirs ont le trait. L’oracle est fermé si, après chaque coup noir légal, un coup blanc ramène dans l’oracle ou termine la partie sans que les Blancs soient mat. Les cycles sont permis : tourner indéfiniment dans l’ensemble est une nulle.</p>
-{tab(['État','Sens','Preuve ?'],[['Développée','Chaque coup noir a une réponse dans l’oracle','Oui, si l’oracle est fermé et sans feuille acceptée'],['Feuille acceptée (<code>W</code>)','Le moteur juge que les Blancs ne perdent plus (+0,60 ou mieux)','<strong>Non.</strong> Elle devra être remplacée par une vraie preuve'],['Ouverte','Reste à traiter','Non'],['Rejetée','Aucune réponse blanche acceptable : on revient au choix précédent','Non, simple aide à la recherche']])}
+{tab(['État','Sens','Preuve ?'],[['Développée','Chaque coup noir a une réponse dans l’oracle','Oui, si l’oracle est fermé et sans feuille à finir'],['Feuille à finir (<code>F</code>)','Le moteur donne au moins trois points d’avance aux Blancs (+3) : la branche est mise de côté','<strong>Non.</strong> Elle devra être remplacée par une vraie preuve'],['Ouverte','Reste à traiter','Non'],['Rejetée','Aucune réponse blanche acceptable : on revient au choix précédent','Non, simple aide à la recherche']])}
 <h2>Partir de la fin</h2>
 <p>Le moteur joue d’abord une partie de bon niveau contre lui-même : 56 coups, évalués à 0,00 à partir du 8<sup>e</sup> coup noir. On ferme l’oracle de sa position finale, puis on remonte coup noir par coup noir. Chaque étape réutilise tout ce qui est déjà fermé. Il y a 48 positions à remonter. Viendront ensuite les oracles noirs, un pour chacun des 10 premiers coups blancs.</p>
-<h2>L’ordre des règles pour les Blancs</h2>
-<p>Après chaque coup noir, la première règle qui s’applique l’emporte.</p>
+<h2>Les règles actuelles pour les Blancs</h2>
+<p>Le prouveur tient une liste de positions que les Blancs sont supposés tenir, et cherche une réponse à chaque coup noir :</p>
+<ol><li><strong>Partie finie ou position déjà prouvée.</strong> Mat, pat, Noirs sans matériel pour mater, ou retour dans l’oracle : rien à ajouter.</li>
+<li><strong>Preuve directe.</strong> Le prouveur cherche seul pendant quelques secondes, sans avis du moteur.</li>
+<li><strong>Avis du moteur.</strong> Sinon, le moteur propose plusieurs coups. Le programme retient celui qui tient et qui ajoute le moins de travail : peu de pièces, peu de coups noirs sans réponse, pas de matériel donné.</li>
+<li><strong>Simplifier les finales.</strong> À 10 pièces ou moins, il préfère prendre ou attaquer les derniers pions noirs, et échanger les tours. Sans pion ni tour, un cavalier seul ne mate pas.</li>
+<li><strong>Finales interdites.</strong> Une finale perdante ou trop vaste est évitée, sauf si les Blancs y gagnent.</li>
+<li><strong>Retour en arrière.</strong> Si aucun coup ne tient, la position est écartée après une réflexion plus longue, et le choix précédent est refait.</li></ol>
+<h2>Couper sur l’avis du moteur : une idée qui a évolué</h2>
+<p>L’idée est simple : si les Blancs ont un net avantage, ils ne perdront pas, donc on peut laisser la branche pour plus tard. Seul le seuil a changé.</p>
+{tab(['Période','Seuil','Pourquoi'],[['Premiers essais','+0,90, puis +0,60','Aller vite : moins de positions à ouvrir. <strong>Abandonné :</strong> l’avantage est trop mince pour s’y fier, et ces feuilles étaient mêlées au reste'],['Nouveau prouveur, 24 décembre','aucun','Tout prouver. C’est ainsi que les 30 premières positions ont été fermées'],['Depuis le 24 décembre au soir','+3','Avancer malgré les positions lourdes. Les feuilles sont marquées F, comptées, et gardées dans des fichiers séparés']])}
+<p><strong>Un résultat obtenu avec cette coupe n’est pas une preuve.</strong> Il le deviendra quand chaque feuille F aura été prouvée.</p>
+<h2>Les anciennes règles</h2>
+<p>Voici l’ordre suivi pendant les 22 premiers essais. La première règle qui s’appliquait l’emportait.</p>
 <ol><li><strong>Fin de partie ou lemme.</strong> La partie est finie, les Noirs ne peuvent plus mater, ou la position est déjà dans un lemme.</li>
 <li><strong>Nulle forcée.</strong> Les Blancs peuvent forcer un matériel insuffisant, même en sacrifiant : prendre le dernier pion avec un cavalier, donner la dame pour la tour.</li>
-<li><strong>Gain.</strong> Le moteur voit +0,60 ou mieux : la branche est coupée en feuille acceptée.</li>
+<li><strong>Gain.</strong> Le moteur voyait +0,60 ou mieux : la branche était coupée. Ce seuil n’est plus utilisé.</li>
 <li><strong>Chemin vers la nulle.</strong> La variante principale du moteur finit par un matériel insuffisant.</li>
 <li><strong>Position connue.</strong> Revenir dans l’oracle ne coûte rien.</li>
 <li><strong>Coup économe.</strong> Parmi ceux qui tiennent, ne pas donner de matériel, rester sur place si les pions sont bloqués, simplifier, et ajouter le moins de positions possible.</li></ol>
-<p>Une dernière règle surveille l’ensemble : si une entrée ouvre trop de positions, le programme <strong>remonte au nœud d’avant</strong> et essaie un autre coup. S’il n’y en a pas, il recommence avec un budget plus grand.</p>
+<p>Une dernière règle surveillait l’ensemble : si une entrée ouvrait trop de positions, le programme <strong>remontait au nœud d’avant</strong> et essayait un autre coup. La nulle forcée, le retour dans l’oracle, l’économie et le retour en arrière sont restés dans le nouveau prouveur, sous une autre forme.</p>
 <h2>L’exemple qui a changé la méthode</h2>
 <div class="plateaux">{fig('6/2n3/4p1/k3P1/3KN1/6','Trait aux Blancs. Cc3 menace de prendre le dernier pion noir. Si les Noirs reprennent, il ne leur reste qu’un cavalier.')}</div>
 <p>Les anciennes règles interdisaient de donner un cavalier pour un pion. Le programme développait donc une finale d’environ 78 000 positions. Avec le sacrifice, la même branche se ferme en 9 positions.</p>
@@ -69,8 +81,8 @@ page('methode.html','Méthode',f'''
 {tab(['Lemme','Finales de départ','Positions','Feuilles acceptées','Erreurs au vérificateur'],[['Cavaliers','cavalier contre un ou deux cavaliers',nb(279526),'0','0'],['Tour seule','les Noirs n’ont qu’une tour, contre une tour, un ou deux cavaliers, ou tour et cavalier (contient le premier lemme)',nb(716058),'0','0']],(2,3,4))}
 <p>Un lemme ne contient que des positions rencontrées et vérifiées. Ce n’est pas une table de toutes les positions d’une finale.</p>
 <h2>Ce qui reste une hypothèse</h2>
-<ul><li>Les feuilles acceptées à +0,60 reposent sur l’avis du moteur.</li>
-<li>Un cavalier noir seul est traité comme une nulle dès qu’il ne mate pas au coup suivant. Le mat ne peut pas être forcé en général, mais il reste possible si les Blancs enferment leur roi. Ces positions sont enregistrées comme feuilles acceptées, et devront être prouvées dans un lemme.</li>
+<ul><li>Les feuilles F, coupées à +3, reposent sur l’avis du moteur. Les 30 premières positions n’en contiennent aucune.</li>
+<li>Le nouveau prouveur ne tient un cavalier noir pour inoffensif que face à un roi blanc seul, cas où le mat est impossible. L’ancien l’admettait aussi quand il restait des pièces blanches, ce qui n’était pas prouvé.</li>
 <li>Le vérificateur utilise le même générateur de coups que le programme. Une vérification par un programme indépendant reste à faire.</li></ul>
 ''')
 

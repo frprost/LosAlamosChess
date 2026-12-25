@@ -39,7 +39,7 @@ page('index.html','Home',f'''
 
 page('method.html','Method',f'''
 <h1>Method</h1>
-<p class="note">This page describes the first method. Since 24 December a new prover has replaced it: it no longer accepts any engine evaluation. Its results are on the <a href="compute.html">Compute</a> page.</p>
+<p class="note">Updated on 25 December 2026. The principle has not changed since the start, but the rules have: the old ones are kept at the bottom of the page, with what remains of them. The results are on the <a href="compute.html">Compute</a> page.</p>
 <p class="chapeau">We do not look for the best move. We look for the one that finishes the proof soonest.</p>
 <h2>Solving without searching everything</h2>
 <p>A <em>strong</em> solution would give the value of every position. A <em>weak</em> solution gives only that of the starting position, with a strategy for each side. The second is the goal here, as in the paper by Mehdi Mhalla and Frédéric Prost, <a href="https://arxiv.org/abs/1307.7118">Gardner’s Minichess Variant is solved</a> (2013).</p>
@@ -48,18 +48,30 @@ page('method.html','Method',f'''
 <li><strong>White moves:</strong> one is enough. The engine suggests it, but proves nothing.</li></ul>
 <h2>When is an oracle closed?</h2>
 <p>Only positions with Black to move are kept. The oracle is closed if, after every legal Black move, some White move leads back into the oracle or ends the game without White being mated. Cycles are allowed: going round for ever inside the set is a draw.</p>
-{tab(['State','Meaning','Proof?'],[['Expanded','Every Black move has an answer in the oracle','Yes, if the oracle is closed and has no accepted leaf'],['Accepted leaf (<code>W</code>)','The engine judges that White can no longer lose (+0.60 or better)','<strong>No.</strong> It must be replaced by a real proof'],['Open','Still to be processed','No'],['Rejected','No acceptable White answer: the previous choice is made again','No, only a help for the search']])}
+{tab(['State','Meaning','Proof?'],[['Expanded','Every Black move has an answer in the oracle','Yes, if the oracle is closed and has no leaf to finish'],['Leaf to finish (<code>F</code>)','The engine puts White at least three points ahead (+3): the branch is set aside','<strong>No.</strong> It must be replaced by a real proof'],['Open','Still to be processed','No'],['Rejected','No acceptable White answer: the previous choice is made again','No, only a help for the search']])}
 <h2>Starting from the end</h2>
 <p>The engine first plays a good game against itself: 56 moves, evaluated at 0.00 from Black’s 8th move on. The oracle of its final position is closed first, then we climb back one Black move at a time. Each step reuses everything already closed. There are 48 positions to climb. The Black oracles come next, one for each of White’s 10 first moves.</p>
-<h2>The order of the rules for White</h2>
-<p>After each Black move, the first rule that applies wins.</p>
+<h2>The current rules for White</h2>
+<p>The prover keeps a list of positions that White is assumed to hold, and looks for an answer to every Black move:</p>
+<ol><li><strong>Game over, or position already proved.</strong> Mate, stalemate, Black without mating material, or a return into the oracle: nothing to add.</li>
+<li><strong>Direct proof.</strong> The prover searches on its own for a few seconds, without the engine.</li>
+<li><strong>Engine advice.</strong> Otherwise the engine suggests several moves. The program keeps the one that holds and adds the least work: few pieces, few unanswered Black moves, no material given away.</li>
+<li><strong>Simplify endgames.</strong> With 10 pieces or fewer, it prefers to take or attack Black’s last pawns and to exchange rooks. With no pawn and no rook, a lone knight cannot mate.</li>
+<li><strong>Forbidden endgames.</strong> A losing or oversized endgame is avoided, unless White is winning in it.</li>
+<li><strong>Going back.</strong> If no move holds, the position is ruled out after a longer think, and the previous choice is made again.</li></ol>
+<h2>Cutting on the engine’s opinion: an idea that evolved</h2>
+<p>The idea is simple: if White is clearly ahead, White will not lose, so the branch can wait. Only the threshold has changed.</p>
+{tab(['Period','Threshold','Why'],[['First trials','+0.90, then +0.60','To go fast: fewer positions to open. <strong>Dropped:</strong> the advantage is too thin to rely on, and those leaves were mixed with the rest'],['New prover, 24 December','none','Prove everything. This is how the first 30 positions were closed'],['Since the evening of 24 December','+3','To move forward despite heavy positions. The leaves are marked F, counted, and kept in separate files']])}
+<p><strong>A result obtained with this cut is not a proof.</strong> It will become one when every F leaf has been proved.</p>
+<h2>The old rules</h2>
+<p>This is the order followed during the first 22 trials. The first rule that applied won.</p>
 <ol><li><strong>End of the game, or lemma.</strong> The game is over, Black can no longer mate, or the position is already in a lemma.</li>
 <li><strong>Forced draw.</strong> White can force insufficient material, even by a sacrifice: taking the last pawn with a knight, giving the queen for the rook.</li>
-<li><strong>Win.</strong> The engine sees +0.60 or better: the branch is cut as an accepted leaf.</li>
+<li><strong>Win.</strong> The engine saw +0.60 or better: the branch was cut. This threshold is no longer used.</li>
 <li><strong>Path to a draw.</strong> The engine’s main line ends with insufficient material.</li>
 <li><strong>Known position.</strong> Going back into the oracle costs nothing.</li>
 <li><strong>Economical move.</strong> Among the moves that hold: give no material, stay in place if the pawns are blocked, simplify, and add as few positions as possible.</li></ol>
-<p>One last rule watches the whole: if an entry opens too many positions, the program <strong>goes back to the node before</strong> and tries another move. If there is none, it starts again with a larger budget.</p>
+<p>One last rule watched the whole: if an entry opened too many positions, the program <strong>went back to the node before</strong> and tried another move. The forced draw, the return into the oracle, economy and going back all remain in the new prover, in another form.</p>
 <h2>The example that changed the method</h2>
 <div class="plateaux">{fig('6/2n3/4p1/k3P1/3KN1/6','White to move. Nc3 threatens to take the last Black pawn. If Black recaptures, only a knight is left.')}</div>
 <p>The old rules forbade giving a knight for a pawn. So the program expanded an endgame of about 78,000 positions. With the sacrifice, the same branch closes in 9 positions.</p>
@@ -68,8 +80,8 @@ page('method.html','Method',f'''
 {tab(['Lemma','Starting endgames','Positions','Accepted leaves','Verifier errors'],[['Knights','knight against one or two knights',nb(279526),'0','0'],['Lone rook','Black has only a rook, against a rook, one or two knights, or rook and knight (contains the first lemma)',nb(716058),'0','0']],(2,3,4))}
 <p>A lemma contains only positions that were met and checked. It is not a table of all positions of an endgame.</p>
 <h2>What is still an assumption</h2>
-<ul><li>Leaves accepted at +0.60 rest on the engine’s opinion.</li>
-<li>A lone Black knight is treated as a draw unless it mates on the next move. Mate cannot be forced in general, but it stays possible if White’s own pieces shut in the king. These positions are stored as accepted leaves, and will have to be proved in a lemma.</li>
+<ul><li>The F leaves, cut at +3, rest on the engine’s opinion. The first 30 positions contain none.</li>
+<li>The new prover treats a Black knight as harmless only against a bare white king, where mate is impossible. The old one also did so when White still had pieces, which was not proved.</li>
 <li>The verifier uses the same move generator as the program. A check by an independent program is still to be done.</li></ul>
 ''')
 
