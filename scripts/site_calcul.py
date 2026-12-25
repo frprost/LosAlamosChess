@@ -34,8 +34,12 @@ def corps(fr,nb,tab):
 <div class="etat"><p><strong>{len(E)} étapes fermées sur 48, pour un seul camp.</strong> La nulle de Los Alamos chess n’est pas prouvée.</p>
 <p>Oracle de l’étape {DER['etape']} : {nb(DER['oracle_reduit'])} positions, sans aucune évaluation admise comme preuve.</p>
 <p>Recherche des étapes fermées : {V(f'{TEMPS/60:.0f}')} minutes sur un ordinateur portable, soit {V(f'{fil:.1f}')} heures de fil. Ce chiffre ne compte pas les essais guidés de l’étape 28, environ 4 heures d’ordinateur. Les essais de la première méthode, qui ont échoué, ont demandé environ 290 heures de fil.</p></div>
-<h2>Une étape par coup blanc</h2>
+<h2>Une étape par position</h2>
 <p>La partie modèle est remontée de la fin vers le début. L’étape 1 est la position après 56. Txc2, l’étape 48 celle après 1. c3. Fermer une étape, c’est donner aux Blancs une réponse sûre à <em>tous</em> les coups noirs légaux, jusqu’au bout. Chaque étape profite de tout ce qui est déjà prouvé.</p>
+<h3>Pourquoi 48 étapes pour 56 coups</h3>
+<p>La partie modèle a 56 coups blancs, mais les deux camps y reviennent parfois sur leurs pas. Huit fois, le coup blanc redonne exactement une position déjà vue. Il reste donc 56 − 8 = <strong>48 positions différentes</strong>, et une étape par position. Une position prouvée l’est pour toute la partie : la prouver deux fois n’apporterait rien.</p>
+{tab(['Coup blanc','Même position qu’après','Étape'],[['16. Tb1','14. Tb1','34'],['20. Cd4 et 22. Cd4','18. Tb1','31'],['21. Cc2','19. Cc2','32'],['28. Cb3+','26. Cxb3+','27'],['29. Cd4+','27. Cd4+','26'],['44. Ta3','42. Ta3','12'],['48. Ta4','46. Ta4','9']],(2,))}
+<p class="note">Sept lignes pour huit coups : la position de l’étape 31 apparaît trois fois. On ne compte que les positions après un coup blanc, avec le trait aux Noirs, car ce sont elles que l’oracle des Blancs doit couvrir. L’étape porte le numéro de la première apparition, d’où l’ordre inhabituel de quelques lignes du tableau.</p>
 {g1}{g2}
 <p>L’étape 21 prend à elle seule {part:.0f} % du temps et triple l’oracle : c’est là que deux pions reviennent sur l’échiquier. À l’inverse, les étapes 17 à 20 étaient déjà contenues dans ce qui précède.</p>
 {tab(['Étape','Coup blanc','Pièces','Recherche','Positions étudiées','Prouvées en tout','Oracle réduit','Fichier (Mo)'],lignes,(0,2,3,4,5,6,7))}
@@ -60,8 +64,12 @@ def corps(fr,nb,tab):
 <div class="etat"><p><strong>{len(E)} steps closed out of 48, for one side only.</strong> Los Alamos chess is not proved to be a draw.</p>
 <p>Oracle at step {DER['etape']}: {nb(DER['oracle_reduit'])} positions, with no engine evaluation accepted as proof.</p>
 <p>Search for the closed steps: {TEMPS/60:.0f} minutes on a laptop, or {fil:.1f} thread-hours. This leaves out the guided trials of step 28, about 4 hours of computer time. The trials of the first method, which failed, took about 290 thread-hours.</p></div>
-<h2>One step per White move</h2>
+<h2>One step per position</h2>
 <p>The model game is climbed from the end to the beginning. Step 1 is the position after 56. Rxc2, step 48 the one after 1. c3. Closing a step means giving White a safe answer to <em>every</em> legal Black move, all the way down. Each step builds on everything already proved.</p>
+<h3>Why 48 steps for 56 moves</h3>
+<p>The model game has 56 White moves, but both sides sometimes retrace their steps. Eight times, White’s move gives back exactly a position already seen. That leaves 56 − 8 = <strong>48 different positions</strong>, and one step per position. A position proved once is proved for the whole game: proving it twice would add nothing.</p>
+{tab(['White move','Same position as after','Step'],[['16. Rb1','14. Rb1','34'],['20. Nd4 and 22. Nd4','18. Rb1','31'],['21. Nc2','19. Nc2','32'],['28. Nb3+','26. Nxb3+','27'],['29. Nd4+','27. Nd4+','26'],['44. Ra3','42. Ra3','12'],['48. Ra4','46. Ra4','9']],(2,))}
+<p class="note">Seven rows for eight moves: the position of step 31 occurs three times. Only positions after a White move, with Black to move, are counted, because those are the ones White’s oracle must cover. A step is labelled by its first appearance, hence the unusual order of a few rows in the table.</p>
 {g1}{g2}
 <p>Step 21 alone takes {part:.0f}% of the time and triples the oracle: this is where two pawns come back on the board. Steps 17 to 20, on the other hand, were already contained in the earlier work.</p>
 {tab(['Step','White move','Pieces','Search','Positions studied','Proved in total','Reduced oracle','File (MB)'],lignes,(0,2,3,4,5,6,7))}

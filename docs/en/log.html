@@ -4,7 +4,7 @@
 <header><nav><span class="titre">Solving Los Alamos chess</span><a href="index.html">Home</a><a href="method.html">Method</a><a href="sizes.html">Sizes</a><a href="trials.html">Trials and errors</a><a href="compute.html">Compute</a><a href="log.html" aria-current=page>Log</a><a href="../journal.html" lang="fr">Français</a></nav></header>
 <main>
 <h1>Log</h1>
-<p class="chapeau">What was done, in order, failures included. Last update: 25 December 2026, 8:45 pm.</p>
+<p class="chapeau">What was done, in order, failures included. Last update: 25 December 2026, 9:50 pm.</p>
 <div class="etat"><p><strong>30 of 48 positions proved.</strong> The 31st is not closed.</p>
 <p>Proved outright: 11 of its 16 Black moves. Conditionally, see below: 15 of 16. The missing one is the knight move Nc6, which will be settled together with position 32.</p></div>
 <h2>22 and 23 December: the first method</h2>
@@ -65,6 +65,10 @@
 <li><strong>A long think at the start of each step:</strong> two minutes on the position, then 20 seconds on each Black move still without an answer.</li>
 <li><strong>More time at the top of the tree:</strong> 4 seconds per question instead of 0.4 from 13 pieces up.</li></ul>
 <p class="note">Test on 15 questions: an engine that benefits from another’s work goes 2.5 levels deeper on average (20.2 against 17.7). Its first move does not match the reference more often: 9 times out of 15, against 11. The effect on total time is not known yet.</p>
+<h3>9:17 pm: the +3 cut was not applied everywhere</h3>
+<p>The mode that studies several positions together read existing F leaves but never created any. So it tried to prove already winning positions all the way down. Once the cut was applied, 520 of the 867 positions being followed were set aside, and the list went from 127 open positions to 13. It has grown again since, because the largest positions are finally being studied. No proof was wrong.</p>
+<p>With this cut, some forbidden endgames were no longer justified. Five were reopened, those where White has at least as much material. Of 1,039 positions ruled out, the engine judges 765 tenable: they are allowed again.</p>
+<p>Also added: <a href="compute.html">why there are 48 steps for 56 moves</a>.</p>
 <h2>25 December, 8:41 pm: where things stand</h2>
 <div class="defile"><table><thead><tr><th>Measure, at 8:41 pm</th><th class="n">Value</th></tr></thead><tbody><tr><td>Positions proved and verified</td><td class="n">23,379,233</td></tr><tr><td>Positions settled since, to be verified again at the end</td><td class="n">about 11,262,000</td></tr><tr><td>Positions still open for position 32, which also closes 31</td><td class="n">179, of which 23 have 13 to 16 pieces</td></tr><tr><td>F leaves in the conditional base</td><td class="n">1,147 at most</td></tr></tbody></table></div>
 <p>The number of open positions rises and falls in waves: opening a large position brings up endgames, which then close. The 23 largest are what measures the road left, and they have not been studied yet. The computer was off from 12:20 to 6:25 pm: no result lost, but six hours of computing missed.</p>

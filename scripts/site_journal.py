@@ -3,7 +3,7 @@ def corps(fr, nb, tab, fig):
     PORTE = '3r2/3n2/P3R1/1P2k1/1K3N/6'
     if fr: return f'''
 <h1>Journal</h1>
-<p class="chapeau">Ce qui a été fait, dans l’ordre, avec les échecs. Dernière mise à jour : 25 décembre 2026, 20 h 45.</p>
+<p class="chapeau">Ce qui a été fait, dans l’ordre, avec les échecs. Dernière mise à jour : 25 décembre 2026, 21 h 50.</p>
 <div class="etat"><p><strong>30 positions prouvées sur 48.</strong> La 31<sup>e</sup> n’est pas fermée.</p>
 <p>Prouvé pour de bon : 11 de ses 16 coups noirs. Sous condition, voir plus bas : 15 sur 16. Il manque le coup de cavalier Cc6, qui se réglera avec la position 32.</p></div>
 <h2>22 et 23 décembre : la première méthode</h2>
@@ -69,6 +69,10 @@ def corps(fr, nb, tab, fig):
 <li><strong>Une longue réflexion au début de chaque étape :</strong> deux minutes sur la position, puis 20 secondes sur chaque coup noir encore sans réponse.</li>
 <li><strong>Plus de temps en haut de l’arbre :</strong> 4 secondes par question au lieu de 0,4 à partir de 13 pièces.</li></ul>
 <p class="note">Essai sur 15 questions : un moteur qui profite du travail d’un autre va 2,5 niveaux plus profond en moyenne (20,2 contre 17,7). Son premier coup n’est pas plus souvent celui de la référence : 9 fois sur 15, contre 11. L’effet sur la durée totale n’est pas encore connu.</p>
+<h3>21 h 17 : la coupe à +3 n’était pas appliquée partout</h3>
+<p>Le mode qui étudie plusieurs positions ensemble relisait les feuilles F, mais n’en créait pas. Il cherchait donc à prouver jusqu’au bout des positions déjà gagnantes. Une fois la coupe appliquée, 520 des 867 positions suivies ont été mises de côté, et la liste est passée de 127 à 13 positions ouvertes. Elle remonte depuis, car les plus grosses positions sont enfin étudiées. Aucune preuve n’était fausse.</p>
+<p>Avec cette coupe, certaines finales interdites ne se justifiaient plus. Cinq ont été rouvertes, celles où les Blancs ont au moins autant de matériel. Sur 1 039 positions rayées, le moteur en juge 765 tenables : elles sont de nouveau permises.</p>
+<p>Ajouté aussi : <a href="calcul.html">pourquoi 48 étapes pour 56 coups</a>.</p>
 <h2>25 décembre à 20 h 41 : où on en est</h2>
 {tab(['Mesure, à 20 h 41','Valeur'],[
 ['Positions prouvées et vérifiées',nb(23379233)],
@@ -81,7 +85,7 @@ def corps(fr, nb, tab, fig):
 '''
     return f'''
 <h1>Log</h1>
-<p class="chapeau">What was done, in order, failures included. Last update: 25 December 2026, 8:45 pm.</p>
+<p class="chapeau">What was done, in order, failures included. Last update: 25 December 2026, 9:50 pm.</p>
 <div class="etat"><p><strong>30 of 48 positions proved.</strong> The 31st is not closed.</p>
 <p>Proved outright: 11 of its 16 Black moves. Conditionally, see below: 15 of 16. The missing one is the knight move Nc6, which will be settled together with position 32.</p></div>
 <h2>22 and 23 December: the first method</h2>
@@ -147,6 +151,10 @@ def corps(fr, nb, tab, fig):
 <li><strong>A long think at the start of each step:</strong> two minutes on the position, then 20 seconds on each Black move still without an answer.</li>
 <li><strong>More time at the top of the tree:</strong> 4 seconds per question instead of 0.4 from 13 pieces up.</li></ul>
 <p class="note">Test on 15 questions: an engine that benefits from another’s work goes 2.5 levels deeper on average (20.2 against 17.7). Its first move does not match the reference more often: 9 times out of 15, against 11. The effect on total time is not known yet.</p>
+<h3>9:17 pm: the +3 cut was not applied everywhere</h3>
+<p>The mode that studies several positions together read existing F leaves but never created any. So it tried to prove already winning positions all the way down. Once the cut was applied, 520 of the 867 positions being followed were set aside, and the list went from 127 open positions to 13. It has grown again since, because the largest positions are finally being studied. No proof was wrong.</p>
+<p>With this cut, some forbidden endgames were no longer justified. Five were reopened, those where White has at least as much material. Of 1,039 positions ruled out, the engine judges 765 tenable: they are allowed again.</p>
+<p>Also added: <a href="compute.html">why there are 48 steps for 56 moves</a>.</p>
 <h2>25 December, 8:41 pm: where things stand</h2>
 {tab(['Measure, at 8:41 pm','Value'],[
 ['Positions proved and verified',nb(23379233)],
