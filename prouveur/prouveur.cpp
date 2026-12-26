@@ -848,9 +848,9 @@ static int front(Store& db, Work& tt, const Opt& o, Engine& e, const Board* root
     auto keep = [&] { { ofstream g(out + ".tmp"); db.each([&](const Key& k) { if (k.side() == B && !base.has(k)) put(g, k); }); } rename((out + ".tmp").c_str(), (out + ".front").c_str()); };
     vector<unique_ptr<Engine>> team; for (int i = 0; i < o.threads; i++) team.emplace_back(new Engine(o.engine, 256));
     // Gain net des Blancs, confirmé par une réflexion plus longue : rend la note, ou 0.
-    auto wins = [&](Engine* g, const Board& b) {
+    auto wins = [&](Engine* g, const Board& b, int* note = nullptr) {
         if (!o.cut || (root && b.key(B) == root->key(B))) return 0;
-        auto a = g->ask(b, 1, 2 * o.think, 1, B); if (a.empty() || a[0].first > -o.cut) return 0;
+        auto a = g->ask(b, 1, 2 * o.think, 1, B); if (note && !a.empty()) *note = a[0].first; if (a.empty() || a[0].first > -o.cut) return 0;
         a = g->ask(b, 1, 10 * o.think, 1, B); return a.empty() || a[0].first > -o.cut ? 0 : -a[0].first;
     };
     // Avant de mettre de côté une position gagnante, une seconde de prouveur : fermée, elle est prouvée et ne devient pas une feuille F.
@@ -1002,10 +1002,13 @@ static int front(Store& db, Work& tt, const Opt& o, Engine& e, const Board* root
         vector<char> bad(lot.size()); vector<int> won(lot.size());
         { atomic<size_t> next{0}; vector<thread> th;
           for (auto& x : team) th.emplace_back([&, g = x.get()] { for (size_t j; (j = next++) < lot.size();) {
-              Board b = Board::from(lot[j]); if ((won[j] = wins(g, b))) { bad[j] = 2; continue; }
-              if (material(b, B) <= material(b, W)) continue;
-              auto a = g->ask(b, 1, 2 * o.think, 1, B); if (a.empty() || a[0].first < 70) continue;
-              a = g->ask(b, 1, 10 * o.think, 1, B); if (!a.empty() && a[0].first >= 70) bad[j] = 1; } });
+              Board b = Board::from(lot[j]); int note = INT_MIN; if ((won[j] = wins(g, b, &note))) { bad[j] = 2; continue; }
+              // Règle miroir : un point ou plus pour les Noirs, confirmé par une réflexion plus longue, et on essaie un autre coup blanc plus haut.
+              // Le matériel ne suffit pas à l'exclure : des positions à matériel égal sont nettement perdues. 0,70 suffit si les Noirs ont plus de matériel.
+              int limit = material(b, B) > material(b, W) ? 70 : 100;
+              if (note == INT_MIN) { auto a = g->ask(b, 1, 2 * o.think, 1, B); if (!a.empty()) note = a[0].first; }
+              if (note < limit) continue;
+              auto a = g->ask(b, 1, 10 * o.think, 1, B); if (!a.empty() && a[0].first >= limit) bad[j] = 1; } });
           for (auto& x : th) x.join(); }
         spare(lot, won);
         for (size_t j = 0; j < lot.size(); j++) if (won[j]) leaf(lot[j], won[j]); else if (bad[j] == 2) bad[j] = 0;

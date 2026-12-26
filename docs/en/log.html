@@ -4,7 +4,7 @@
 <header><nav><span class="titre">Solving Los Alamos chess</span><a href="index.html">Home</a><a href="method.html">Method</a><a href="sizes.html">Sizes</a><a href="trials.html">Trials and errors</a><a href="compute.html">Compute</a><a href="baby.html">Baby 5x5</a><a href="log.html" aria-current=page>Log</a><a href="../journal.html" lang="fr">Français</a></nav></header>
 <main>
 <h1>Log</h1>
-<p class="chapeau">What was done, in order, failures included. Last update: 26 December 2026, 7:27 pm.</p>
+<p class="chapeau">What was done, in order, failures included. Last update: 26 December 2026, 9:32 pm.</p>
 <div class="etat"><p><strong>30 of 48 positions proved.</strong> The 31st is not closed.</p>
 <p>Proved outright: 11 of its 16 Black moves. Conditionally, see below: 15 of 16. The missing one is the knight move Nc6, which will be settled together with position 32.</p></div>
 <h2>22 and 23 December: the first method</h2>
@@ -125,10 +125,17 @@
 <h3>b4 is stuck: trying another White answer</h3>
 <p>Two hours later, b4 is still not closed. With the answer axb4, it has moved between 73 and 141 open positions. Giving the 12-piece positions 150 seconds instead of 40 proved more of them, without bringing the total down for good.</p>
 <p>The engine compared White’s answers to b4: the best six are all at 0.00, so it cannot separate them. One of them, Rc1, was tried for 17 minutes on the free cores, in a separate folder. It ended with 32 open positions and did not close. That is fewer than axb4, but its 15- and 16-piece positions did not give way, and it may still grow.</p>
+<h3>Rc1 takes over, then gets stuck too</h3>
+<p>axb4 fell to 48 open positions around 8 pm, then climbed back to 102. At 8:53 pm, Rc1 replaced it. It went from 32 to 16 open positions, then up to 92, mostly with 12-piece positions. b4 is not closed.</p>
+<p>At 9:25 pm, the front was stopped: the whole machine now proves the 84 positions that block Rc1 directly, 60 seconds each. Ka5 had closed this way.</p>
+<p>A new rule, decided at 9 pm: when the engine gives Black a point or more, and a longer search confirms it, White tries another move higher up. The rule discards a move; it proves nothing.</p>
+<h3>An oracle 43 times smaller to store</h3>
+<p>The oracle of step 30 now fits in 1.58 MB instead of 67.5 MB of text. Ordinary compression (xz) gives 8.2 MB. Positions are no longer written, only White’s moves: 2.24 bits per chosen move. The reader finds the positions again by playing every Black move from the start of the step.</p>
+<p>The replay went through 10.2 million Black moves in 31 seconds with no mate of White, and the verifier accepted the rewritten oracle. A check by an independent program is still to be done. The file and its reader are in the <code>coups</code> folder of the repository. This helps publishing, not searching.</p>
 <h3>An idea tried, not adopted yet</h3>
 <p>Each batch of positions waits for its slowest one, which leaves threads idle. A version without this wait was tried on five endgames: no clear gain on such short lists. It will be tried again on a large move.</p>
-<h2>26 December, 7:27 pm: where things stand</h2>
-<div class="defile"><table><thead><tr><th>Measure, at 7:27 pm</th><th class="n">Value</th></tr></thead><tbody><tr><td>Positions proved and verified</td><td class="n">38,333,116</td></tr><tr><td>Positions settled since, to be verified again at the end</td><td class="n">about 73,600,000</td></tr><tr><td>Black moves settled in position 32, which also closes 31</td><td class="n">10 of 15, 4 of them with the +3 cut; for Kc5, only Kd6 is missing</td></tr><tr><td>F leaves still to be proved</td><td class="n">1,288 at most, many of which will not be needed</td></tr></tbody></table></div>
+<h2>26 December, 9:32 pm: where things stand</h2>
+<div class="defile"><table><thead><tr><th>Measure, at 9:32 pm</th><th class="n">Value</th></tr></thead><tbody><tr><td>Positions proved and verified</td><td class="n">38,333,116</td></tr><tr><td>Positions settled since, to be verified again at the end</td><td class="n">about 80,900,000</td></tr><tr><td>Black moves settled in position 32, which also closes 31</td><td class="n">10 of 15, 4 of them with the +3 cut; for Kc5, only Kd6 is missing</td></tr><tr><td>F leaves still to be proved</td><td class="n">1,397 at most, many of which will not be needed</td></tr></tbody></table></div>
 <p>The number of open positions rises and falls in waves: opening a large position brings up endgames, which then close. The number of Black moves settled is a better measure of progress. The computer was off on the 25th from 12:20 to 6:25 pm: no result lost, but six hours of computing missed.</p>
 <h2>Next</h2>
 <ol><li>Empty the list, verify everything again and close positions 31 and 32 conditionally.</li><li>Climb to the first move of the model game.</li><li>Prove the F leaves that were set aside.</li><li>Do the same work for Black, against each of White’s 10 first moves.</li></ol>

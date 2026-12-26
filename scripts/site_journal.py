@@ -3,7 +3,7 @@ def corps(fr, nb, tab, fig):
     PORTE = '3r2/3n2/P3R1/1P2k1/1K3N/6'
     if fr: return f'''
 <h1>Journal</h1>
-<p class="chapeau">Ce qui a été fait, dans l’ordre, avec les échecs. Dernière mise à jour : 26 décembre 2026, 19 h 27.</p>
+<p class="chapeau">Ce qui a été fait, dans l’ordre, avec les échecs. Dernière mise à jour : 26 décembre 2026, 21 h 32.</p>
 <div class="etat"><p><strong>30 positions prouvées sur 48.</strong> La 31<sup>e</sup> n’est pas fermée.</p>
 <p>Prouvé pour de bon : 11 de ses 16 coups noirs. Sous condition, voir plus bas : 15 sur 16. Il manque le coup de cavalier Cc6, qui se réglera avec la position 32.</p></div>
 <h2>22 et 23 décembre : la première méthode</h2>
@@ -129,21 +129,28 @@ def corps(fr, nb, tab, fig):
 <h3>b4 piétine : une autre réponse blanche à l’essai</h3>
 <p>Deux heures plus tard, b4 n’est toujours pas fermé. Avec la réponse axb4, il a varié entre 73 et 141 positions ouvertes. Donner 150 secondes aux positions à 12 pièces au lieu de 40 en a prouvé davantage, sans faire baisser le total durablement.</p>
 <p>Le moteur a comparé les réponses blanches à b4 : les six meilleures sont toutes à 0,00, il ne les départage pas. L’une d’elles, Tc1, a été essayée 17 minutes sur les cœurs libres, dans un dossier à part. Elle finit à 32 positions ouvertes, sans se fermer. C’est moins que axb4, mais ses positions de 15 et 16 pièces n’ont pas cédé, et elle peut encore gonfler.</p>
+<h3>Tc1 prend la suite, puis bute aussi</h3>
+<p>axb4 est descendu à 48 positions ouvertes vers 20 h, puis il est remonté à 102. À 20 h 53, Tc1 l’a remplacé. Il est passé de 32 à 16 positions ouvertes, avant de remonter à 92, surtout avec des positions à 12 pièces. b4 n’est pas fermé.</p>
+<p>À 21 h 25, le front a été arrêté : toute la machine prouve directement les 84 positions qui bloquent Tc1, 60 secondes chacune. Ra5 s’était fermé de cette façon.</p>
+<p>Nouvelle règle, décidée à 21 h : quand le moteur donne un point ou plus aux Noirs, et le confirme par une réflexion plus longue, les Blancs essaient un autre coup plus haut. La règle écarte un coup, elle ne prouve rien.</p>
+<h3>Un oracle 43 fois plus petit à ranger</h3>
+<p>L’oracle de l’étape 30 tient maintenant dans 1,58 Mo au lieu de 67,5 Mo de texte. Une compression ordinaire (xz) donne 8,2 Mo. On n’écrit plus les positions, seulement les coups blancs : 2,24 bits par coup choisi. Le lecteur retrouve les positions en jouant tous les coups noirs depuis le départ de l’étape.</p>
+<p>La relecture a rejoué 10,2 millions de coups noirs en 31 secondes, sans mat des Blancs, et le vérificateur a accepté l’oracle réécrit. Un contrôle par un programme indépendant reste à faire. Le fichier et son lecteur sont dans le dossier <code>coups</code> du dépôt. Cela aide à publier, pas à chercher.</p>
 <h3>Une idée essayée, pas encore adoptée</h3>
 <p>Chaque lot de positions attend la plus lente, et des fils restent inoccupés. Une version sans attente a été essayée sur cinq finales : pas de gain net sur ces listes courtes. Elle sera réessayée sur un gros coup.</p>
-<h2>26 décembre à 19 h 27 : où on en est</h2>
-{tab(['Mesure, à 19 h 27','Valeur'],[
+<h2>26 décembre à 21 h 32 : où on en est</h2>
+{tab(['Mesure, à 21 h 32','Valeur'],[
 ['Positions prouvées et vérifiées',nb(38333116)],
-['Positions acquises depuis, à revérifier à la fin','environ '+nb(73600000)],
+['Positions acquises depuis, à revérifier à la fin','environ '+nb(80900000)],
 ['Coups noirs réglés dans la position 32, qui ferme aussi la 31','10 sur 15, dont 4 à +3 près ; pour Rc5, il ne manque que Rd6'],
-['Feuilles F encore à prouver',nb(1288)+' au plus, dont beaucoup ne serviront pas']],(1,))}
+['Feuilles F encore à prouver',nb(1397)+' au plus, dont beaucoup ne serviront pas']],(1,))}
 <p>Le nombre de positions ouvertes monte et descend par vagues : ouvrir une grosse position fait apparaître des finales, qui se ferment ensuite. Le nombre de coups noirs réglés dit mieux le chemin parcouru. L’ordinateur s’est arrêté le 25 de 12 h 20 à 18 h 25 : aucun résultat perdu, mais six heures de calcul en moins.</p>
 <h2>Ensuite</h2>
 <ol><li>Vider la liste, revérifier l’ensemble et fermer les positions 31 et 32 sous condition.</li><li>Remonter jusqu’au premier coup de la partie modèle.</li><li>Prouver les feuilles F mises de côté.</li><li>Faire le même travail pour les Noirs, contre chacun des 10 premiers coups blancs.</li></ol>
 '''
     return f'''
 <h1>Log</h1>
-<p class="chapeau">What was done, in order, failures included. Last update: 26 December 2026, 7:27 pm.</p>
+<p class="chapeau">What was done, in order, failures included. Last update: 26 December 2026, 9:32 pm.</p>
 <div class="etat"><p><strong>30 of 48 positions proved.</strong> The 31st is not closed.</p>
 <p>Proved outright: 11 of its 16 Black moves. Conditionally, see below: 15 of 16. The missing one is the knight move Nc6, which will be settled together with position 32.</p></div>
 <h2>22 and 23 December: the first method</h2>
@@ -269,14 +276,21 @@ def corps(fr, nb, tab, fig):
 <h3>b4 is stuck: trying another White answer</h3>
 <p>Two hours later, b4 is still not closed. With the answer axb4, it has moved between 73 and 141 open positions. Giving the 12-piece positions 150 seconds instead of 40 proved more of them, without bringing the total down for good.</p>
 <p>The engine compared White’s answers to b4: the best six are all at 0.00, so it cannot separate them. One of them, Rc1, was tried for 17 minutes on the free cores, in a separate folder. It ended with 32 open positions and did not close. That is fewer than axb4, but its 15- and 16-piece positions did not give way, and it may still grow.</p>
+<h3>Rc1 takes over, then gets stuck too</h3>
+<p>axb4 fell to 48 open positions around 8 pm, then climbed back to 102. At 8:53 pm, Rc1 replaced it. It went from 32 to 16 open positions, then up to 92, mostly with 12-piece positions. b4 is not closed.</p>
+<p>At 9:25 pm, the front was stopped: the whole machine now proves the 84 positions that block Rc1 directly, 60 seconds each. Ka5 had closed this way.</p>
+<p>A new rule, decided at 9 pm: when the engine gives Black a point or more, and a longer search confirms it, White tries another move higher up. The rule discards a move; it proves nothing.</p>
+<h3>An oracle 43 times smaller to store</h3>
+<p>The oracle of step 30 now fits in 1.58 MB instead of 67.5 MB of text. Ordinary compression (xz) gives 8.2 MB. Positions are no longer written, only White’s moves: 2.24 bits per chosen move. The reader finds the positions again by playing every Black move from the start of the step.</p>
+<p>The replay went through 10.2 million Black moves in 31 seconds with no mate of White, and the verifier accepted the rewritten oracle. A check by an independent program is still to be done. The file and its reader are in the <code>coups</code> folder of the repository. This helps publishing, not searching.</p>
 <h3>An idea tried, not adopted yet</h3>
 <p>Each batch of positions waits for its slowest one, which leaves threads idle. A version without this wait was tried on five endgames: no clear gain on such short lists. It will be tried again on a large move.</p>
-<h2>26 December, 7:27 pm: where things stand</h2>
-{tab(['Measure, at 7:27 pm','Value'],[
+<h2>26 December, 9:32 pm: where things stand</h2>
+{tab(['Measure, at 9:32 pm','Value'],[
 ['Positions proved and verified',nb(38333116)],
-['Positions settled since, to be verified again at the end','about '+nb(73600000)],
+['Positions settled since, to be verified again at the end','about '+nb(80900000)],
 ['Black moves settled in position 32, which also closes 31','10 of 15, 4 of them with the +3 cut; for Kc5, only Kd6 is missing'],
-['F leaves still to be proved',nb(1288)+' at most, many of which will not be needed']],(1,))}
+['F leaves still to be proved',nb(1397)+' at most, many of which will not be needed']],(1,))}
 <p>The number of open positions rises and falls in waves: opening a large position brings up endgames, which then close. The number of Black moves settled is a better measure of progress. The computer was off on the 25th from 12:20 to 6:25 pm: no result lost, but six hours of computing missed.</p>
 <h2>Next</h2>
 <ol><li>Empty the list, verify everything again and close positions 31 and 32 conditionally.</li><li>Climb to the first move of the model game.</li><li>Prove the F leaves that were set aside.</li><li>Do the same work for Black, against each of White’s 10 first moves.</li></ol>
