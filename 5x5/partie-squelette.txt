@@ -1,0 +1,30 @@
+# n° coup, note côté Blancs, profondeur, position AVANT le coup
+1...b4b3	+0.00	prof 32	kqbnr/ppppp/P4/1PPPP/RNBQK b
+2.c2c3	+0.00	prof 40	kqbnr/p1ppp/Pp3/1PPPP/RNBQK w
+2...d4c3	+0.00	prof 43	kqbnr/p1ppp/PpP2/1P1PP/RNBQK b
+3.b2c3	+0.00	prof 45	kqbnr/p1p1p/Ppp2/1P1PP/RNBQK w
+3...b3b2	+0.00	prof 47	kqbnr/p1p1p/PpP2/3PP/RNBQK b
+4.a1a2	+0.00	prof 51	kqbnr/p1p1p/P1P2/1p1PP/RNBQK w
+4...d5e3	+0.00	prof 54	kqbnr/p1p1p/P1P2/Rp1PP/1NBQK b
+5.d2e3	+0.00	prof 58	kqb1r/p1p1p/P1P1n/Rp1PP/1NBQK w
+5...b2c1q	+0.00	prof 61	kqb1r/p1p1p/P1P1P/Rp2P/1NBQK b
+6.d1c1	+0.00	prof 64	kqb1r/p1p1p/P1P1P/R3P/1NqQK w
+6...c5e3	+0.00	prof 64	kqb1r/p1p1p/P1P1P/R3P/1NQ1K b
+7.b1d2	+0.00	prof 68	kq2r/p1p1p/P1P1b/R3P/1NQ1K w
+7...e5d5	+0.00	prof 70	kq2r/p1p1p/P1P1b/R2NP/2Q1K b
+8.a2c2	+0.00	prof 70	kq1r1/p1p1p/P1P1b/R2NP/2Q1K w
+8...e3d2	+0.00	prof 69	kq1r1/p1p1p/P1P1b/2RNP/2Q1K b
+9.c2d2	+0.00	prof 74	kq1r1/p1p1p/P1P2/2RbP/2Q1K w
+9...d5d2	+0.00	prof 77	kq1r1/p1p1p/P1P2/3RP/2Q1K b
+10.e1d2	+0.00	prof 82	kq3/p1p1p/P1P2/3rP/2Q1K w
+10...b5b1	+0.00	prof 85	kq3/p1p1p/P1P2/3KP/2Q2 b
+11.e2e3	+0.00	prof 100	k4/p1p1p/P1P2/3KP/1qQ2 w
+11...b1b3	+0.00	prof 98	k4/p1p1p/P1P1P/3K1/1qQ2 b
+12.c1a1	+0.00	prof 65	k4/p1p1p/PqP1P/3K1/2Q2 w
+12...b3b5	+0.00	prof 90	k4/p1p1p/PqP1P/3K1/Q4 b
+13.d2e2	+0.00	prof 95	kq3/p1p1p/P1P1P/3K1/Q4 w
+13...b5b2	+0.00	prof 107	kq3/p1p1p/P1P1P/4K/Q4 b
+14.a1b2	+0.00	prof 145	k4/p1p1p/P1P1P/1q2K/Q4 w
+coups : a2a3 b4b3 c2c3 d4c3 b2c3 b3b2 a1a2 d5e3 d2e3 b2c1q d1c1 c5e3 b1d2 e5d5 a2c2 e3d2 c2d2 d5d2 e1d2 b5b1 e2e3 b1b3 c1a1 b3b5 d2e2 b5b2 a1b2
+fin : pat
+position finale : k4/p1p1p/P1P1P/1Q2K/5 b - - 0 14

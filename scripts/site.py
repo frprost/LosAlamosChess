@@ -1,8 +1,8 @@
 import re
 D='docs/'
 def lier(t): return re.sub(r'(?<=\d) (?=\d{3}(?!\d))','\u202f',t)
-nav=[('index.html','Accueil'),('methode.html','Méthode'),('tailles.html','Tailles'),('essais.html','Essais et erreurs'),('calcul.html','Calcul'),('journal.html','Journal')]
-EN={'index.html':'index.html','methode.html':'method.html','tailles.html':'sizes.html','essais.html':'trials.html','calcul.html':'compute.html','journal.html':'log.html'}
+nav=[('index.html','Accueil'),('methode.html','Méthode'),('tailles.html','Tailles'),('essais.html','Essais et erreurs'),('calcul.html','Calcul'),('baby.html','Baby 5x5'),('journal.html','Journal')]
+EN={'index.html':'index.html','methode.html':'method.html','tailles.html':'sizes.html','essais.html':'trials.html','calcul.html':'compute.html','baby.html':'baby.html','journal.html':'log.html'}
 # Pages modifiées à la main depuis le 25 décembre : ne pas les régénérer.
 MAIN=('index.html','tailles.html')
 def page(f,titre,corps):
