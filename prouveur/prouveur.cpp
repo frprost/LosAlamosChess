@@ -56,19 +56,27 @@ template <class T> T* reserve_(size_t n) {
 struct Store {
     static constexpr u64 BUSY = 1;                      // jamais une clé : le bit de présence manque
     u64 mask = 0; Key* t = nullptr; int bits = 0; atomic<u64> n[2]{}; atomic<bool> full{false};
+    // Filtre des positions trait aux Blancs : un bit par empreinte, 4 Mo, tient dans le cache. Bit absent = position absente.
+    // Presque toutes ces questions ont pour réponse non ; le filtre évite alors un accès à la grande table.
+    static constexpr int SIFT = 25; unique_ptr<atomic<u64>[]> sift{new atomic<u64>[size_t(1) << (SIFT - 6)]()};
+    static u64 spot(u64 h) { return (h * 0x9e3779b97f4a7c15ULL) >> (64 - SIFT); }
+    void fetch(u64 h) const { __builtin_prefetch(&t[h & mask]); }
     explicit Store(int b) { open(b); }
     ~Store() { munmap((void*)t, (mask + 1) * sizeof(Key)); }
     Store(const Store&) = delete;
-    void open(int b) { bits = b; mask = (1ULL << b) - 1; t = reserve_<Key>(mask + 1); n[0] = n[1] = 0; full = false; }
+    void open(int b) { bits = b; mask = (1ULL << b) - 1; t = reserve_<Key>(mask + 1); n[0] = n[1] = 0; full = false; for (size_t i = 0; i < size_t(1) << (SIFT - 6); i++) sift[i].store(0, memory_order_relaxed); }
     u64 size() const { return n[0] + n[1]; }
     bool has(const Key& k) const {
-        for (u64 i = k.hash() & mask;; i = (i + 1) & mask) {
+        const u64 h = k.hash();
+        if (k.side() == W) { u64 s = spot(h); if (!(sift[s >> 6].load(memory_order_relaxed) >> (s & 63) & 1)) return false; }
+        for (u64 i = h & mask;; i = (i + 1) & mask) {
             u64 b = __atomic_load_n(&t[i].b, __ATOMIC_ACQUIRE);
             if (!b) return false;
             if (b == k.b && t[i].a == k.a) return true;
         }
     }
     bool add(const Key& k) {
+        if (k.side() == W) { u64 s = spot(k.hash()); auto& w = sift[s >> 6]; u64 m = 1ULL << (s & 63); if (!(w.load(memory_order_relaxed) & m)) w.fetch_or(m, memory_order_relaxed); }
         for (u64 i = k.hash() & mask;; i = (i + 1) & mask) {
             u64 b = __atomic_load_n(&t[i].b, __ATOMIC_ACQUIRE);
             if (!b && __atomic_compare_exchange_n(&t[i].b, &b, BUSY, false, __ATOMIC_ACQ_REL, __ATOMIC_ACQUIRE)) {
@@ -108,6 +116,7 @@ struct Work {
     }
     // Les deux mots sont liés par un ou exclusif : une écriture croisée rend l'entrée illisible, pas fausse.
     void clear() { memset((void*)t, 0, (mask + 1) * sizeof(Slot)); }
+    void fetch(u64 h) const { __builtin_prefetch(&t[h & mask & ~3ULL]); }
     bool get(u64 h, PN& v) const {
         for (u64 i = 0; i < 4; i++) {
             const Slot& s = t[(h & mask & ~3ULL) + i];
@@ -262,12 +271,18 @@ struct Prover {
         for (int i = 0; i < n; i++) {
             Board z = b.play(W, l[i]);
             if (harmless(z)) return {YES};
-            Key kz = z.key(B);
-            int s = known(kz);
-            if (s == INT_MAX) return {YES};
-            if (s >= 0) { best = max(best, s); continue; }
+            Key kz = z.key(B); u64 hz = kz.hash(); db.fetch(hz); tt.fetch(hz);
             c.push_back({z, kz, {0, 0}, 0});
         }
+        size_t kept = 0;
+        for (size_t i = 0; i < c.size(); i++) {
+            int s = known(c[i].k);
+            if (s == INT_MAX) return {YES};
+            if (s >= 0) { best = max(best, s); continue; }
+            if (kept != i) c[kept] = c[i];
+            kept++;
+        }
+        c.resize(kept);
         // Une dépendance provisoire suffit : elle sera validée ou annulée avec son cycle.
         if (best >= 0) return {YES, best};
         size_t m = 0;
@@ -1042,8 +1057,10 @@ int main(int c, char** v) {
             return good != n;
         }
         if (op == "lot") {                             // lot SORTIE ... positions FICHIER : chaque position à son tour, sans s'arrêter aux échecs
-            Store old(db.bits); db.each([&](const Key& k) { if (k.side() == B) { old.add(k); if (old.full) old.fit(old.bits + 1); } });
-            auto fresh = [&] { { ofstream g(out + ".tmp"); db.each([&](const Key& k) { if (k.side() == B && !old.has(k)) put(g, k); }); } rename((out + ".tmp").c_str(), out.c_str()); };
+            // Un bit par case marque ce qui était déjà là : une copie de la table prendrait plusieurs Go. Si la table a changé de taille, tout est écrit.
+            if (db.size() > db.mask / 2) db.fit(db.bits + 1);
+            const int size0 = db.bits; vector<bool> seen(db.mask + 1); for (u64 q = 0; q <= db.mask; q++) if (db.t[q].b & Key::USED) seen[q] = true;
+            auto fresh = [&] { { ofstream g(out + ".tmp"); for (u64 q = 0; q <= db.mask; q++) if ((db.t[q].b & Key::USED) && db.t[q].side() == B && (db.bits != size0 || !seen[q])) put(g, db.t[q]); } rename((out + ".tmp").c_str(), out.c_str()); };
             ifstream f(o.chain); string l; int i = 0, ok = 0;
             while (getline(f, l)) { if (l.empty()) continue; int sd; Board b = Board::parse(l, sd); ok += run(b, sd, to_string(++i) + " " + l) == 1; if (i % 5 == 0) fresh(); }
             fresh(); cout << "lot : " << ok << " prouvees sur " << i << endl; return 0;

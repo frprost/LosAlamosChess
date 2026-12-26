@@ -13,6 +13,7 @@ for u in '$1'.split(':'): p.push(p.legal()[u])
 print(p.fen().split()[0])"; }
 fermes=""
 while [ -n "$reste" ]; do
+  echo "$reste" > file-32.txt
   suite=""
   for c in $reste; do while :; do
     f=$(fen $c) || exit 1; n=e32-${c//:/-}
@@ -26,6 +27,8 @@ while [ -n "$reste" ]; do
     taskset -c 0-4,8-12 ../../prouveur/front.sh $n base3.set "$f b - - 0 1" 12 $budget > front-e32.log 2>&1; r=$?
     tail -n +$((k+1)) $n.coupes >> e32.coupes
     echo "$(date +%H:%M:%S) $c : code $r | $(grep -aE 'FRONT FERME|racine sans|ERREUR|^arret' front-e32.log | tail -1 | cut -c1-120)"
+    # Des preuves sur les blocages de ce coup attendent : il repart aussitôt avec elles.
+    if [ $r = 1 ] && ls ../aide/a-ajouter/b-${c//:/-}-*.set >/dev/null 2>&1; then echo "$(date +%H:%M:%S) $c : nouvelles preuves, on prolonge"; continue; fi
     # Temps écoulé : on prolonge le même coup tant que la moyenne de sa liste sur les 7 dernières minutes est 10 % au moins sous celle des 12 minutes d'avant.
     if [ $r = 1 ] && b=$(grep 'par pieces' front-e32.log | python3 -c "
 import sys,re

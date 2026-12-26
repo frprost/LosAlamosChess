@@ -3,7 +3,7 @@ def corps(fr, nb, tab, fig):
     PORTE = '3r2/3n2/P3R1/1P2k1/1K3N/6'
     if fr: return f'''
 <h1>Journal</h1>
-<p class="chapeau">Ce qui a été fait, dans l’ordre, avec les échecs. Dernière mise à jour : 26 décembre 2026, 13 h 09.</p>
+<p class="chapeau">Ce qui a été fait, dans l’ordre, avec les échecs. Dernière mise à jour : 26 décembre 2026, 15 h 27.</p>
 <div class="etat"><p><strong>30 positions prouvées sur 48.</strong> La 31<sup>e</sup> n’est pas fermée.</p>
 <p>Prouvé pour de bon : 11 de ses 16 coups noirs. Sous condition, voir plus bas : 15 sur 16. Il manque le coup de cavalier Cc6, qui se réglera avec la position 32.</p></div>
 <h2>22 et 23 décembre : la première méthode</h2>
@@ -115,20 +115,25 @@ def corps(fr, nb, tab, fig):
 <h3>Une fausse alerte utile</h3>
 <p>Avant d’adopter la proximité, nous avons relu 75 millions de positions. Le vérificateur a trouvé 64 coups noirs sans réponse. La cause : 97 positions encore à finir, ouvertes par l’étude des autres coups, manquaient dans la liste de contrôle. Une fois ajoutées, il n’y a plus aucune erreur sur 345 millions de coups noirs. Le résultat reste conditionnel, avec 1&nbsp;165 positions à finir. Le vérificateur travaille maintenant sur plusieurs cœurs : trois minutes au lieu d’environ quinze.</p>
 <h3>Ra5, le coup le plus proche de se fermer</h3>
-<p>Ra5 est passé de 212 positions ouvertes à 35, puis il est remonté vers 57. Le vérificateur a donné la liste exacte de ce qui le bloque : 77 positions, presque toutes avec une tour et un cavalier de chaque côté, et des pions presque tous bloqués. Elles passent une par une sur les cœurs libres.</p>
-<h2>26 décembre à 13 h 09 : où on en est</h2>
-{tab(['Mesure, à 13 h 09','Valeur'],[
+<p>Ra5 est passé de 212 positions ouvertes à 35, puis il est remonté vers 57. Le vérificateur a donné la liste exacte de ce qui le bloque : 77 positions, presque toutes avec une tour et un cavalier de chaque côté, et des pions presque tous bloqués. Elles sont passées une par une sur les cœurs libres : 49 se sont prouvées, souvent en moins d’une seconde.</p>
+<p>Ra5 est alors reparti de 7 positions ouvertes au lieu de 57. Il en a rouvert en étudiant ses grosses positions. Avec une nouvelle liste de blocages, il est retombé à 2. Depuis, il varie entre 8 et 27, et il n’est pas fermé.</p>
+<p>La leçon : préparer les blocages d’un coup <strong>pendant qu’il attend son tour</strong>. Pour Te6, la liste datait du matin et le coup avait continué à travailler entre-temps. Le gain a été bien plus faible, de 138 à 114.</p>
+<h3>Un prouveur plus rapide, et la mémoire pleine</h3>
+<p>Le prouveur passait 62 % de son temps à attendre la mémoire vive. Un petit filtre, qui tient dans le cache du processeur, évite la plupart de ces accès. Mesure à 6 fils : 478 000 nœuds par seconde au lieu de 308 000, soit 1,55 fois plus. Les positions produites ont été vérifiées sans erreur.</p>
+<p>À 15 h 03, tous les calculs ont été arrêtés, faute de mémoire. Les tables du prouveur venaient de doubler, à 8,6 Go, et trois gros calculs tournaient ensemble. Environ huit minutes de recherche ont été perdues, mais aucune position déjà enregistrée. Un seul gros calcul tourne maintenant à côté du principal.</p>
+<h2>26 décembre à 15 h 27 : où on en est</h2>
+{tab(['Mesure, à 15 h 27','Valeur'],[
 ['Positions prouvées et vérifiées',nb(38333116)],
-['Positions acquises depuis, à revérifier à la fin','environ '+nb(40600000)],
+['Positions acquises depuis, à revérifier à la fin','environ '+nb(50300000)],
 ['Coups noirs réglés dans la position 32, qui ferme aussi la 31','9 sur 15, dont 3 à +3 près ; pour Rc5, il ne manque que Rd6'],
-['Feuilles F encore à prouver',nb(1159)+' au plus, dont beaucoup ne serviront pas']],(1,))}
+['Feuilles F encore à prouver',nb(1240)+' au plus, dont beaucoup ne serviront pas']],(1,))}
 <p>Le nombre de positions ouvertes monte et descend par vagues : ouvrir une grosse position fait apparaître des finales, qui se ferment ensuite. Le nombre de coups noirs réglés dit mieux le chemin parcouru. L’ordinateur s’est arrêté le 25 de 12 h 20 à 18 h 25 : aucun résultat perdu, mais six heures de calcul en moins.</p>
 <h2>Ensuite</h2>
 <ol><li>Vider la liste, revérifier l’ensemble et fermer les positions 31 et 32 sous condition.</li><li>Remonter jusqu’au premier coup de la partie modèle.</li><li>Prouver les feuilles F mises de côté.</li><li>Faire le même travail pour les Noirs, contre chacun des 10 premiers coups blancs.</li></ol>
 '''
     return f'''
 <h1>Log</h1>
-<p class="chapeau">What was done, in order, failures included. Last update: 26 December 2026, 1:09 pm.</p>
+<p class="chapeau">What was done, in order, failures included. Last update: 26 December 2026, 3:27 pm.</p>
 <div class="etat"><p><strong>30 of 48 positions proved.</strong> The 31st is not closed.</p>
 <p>Proved outright: 11 of its 16 Black moves. Conditionally, see below: 15 of 16. The missing one is the knight move Nc6, which will be settled together with position 32.</p></div>
 <h2>22 and 23 December: the first method</h2>
@@ -240,13 +245,18 @@ def corps(fr, nb, tab, fig):
 <h3>A useful false alarm</h3>
 <p>Before adopting proximity, we checked 75 million positions again. The verifier found 64 Black moves without an answer. The cause: 97 positions still to be finished, opened while studying the other moves, were missing from the list being checked. Once added, there is no error left over 345 million Black moves. The result is still conditional, with 1,165 positions to finish. The verifier now runs on several cores: three minutes instead of about fifteen.</p>
 <h3>Ka5, the move closest to closing</h3>
-<p>Ka5 went from 212 open positions down to 35, then back up to about 57. The verifier gave the exact list of what blocks it: 77 positions, almost all with a rook and a knight on each side and nearly every pawn blocked. They are being tried one by one on the free cores.</p>
-<h2>26 December, 1:09 pm: where things stand</h2>
-{tab(['Measure, at 1:09 pm','Value'],[
+<p>Ka5 went from 212 open positions down to 35, then back up to about 57. The verifier gave the exact list of what blocks it: 77 positions, almost all with a rook and a knight on each side and nearly every pawn blocked. They were tried one by one on the free cores: 49 were proved, often in less than a second.</p>
+<p>Ka5 then restarted from 7 open positions instead of 57. It opened more while studying its big positions. With a new list of blockers, it fell back to 2. Since then it has moved between 8 and 27, and it is not closed.</p>
+<p>The lesson: prepare a move’s blockers <strong>while it waits for its turn</strong>. For Re6, the list dated from the morning and the move had kept working in the meantime. The gain was much smaller, from 138 to 114.</p>
+<h3>A faster prover, and full memory</h3>
+<p>The prover spent 62% of its time waiting for main memory. A small filter that fits in the processor’s cache avoids most of these accesses. Measured on 6 threads: 478,000 nodes per second instead of 308,000, or 1.55 times more. The positions it produced were verified with no error.</p>
+<p>At 3:03 pm, all computations were stopped for lack of memory. The prover’s tables had just doubled, to 8.6 GB, and three large computations were running together. About eight minutes of search were lost, but no position already saved. Only one large computation now runs beside the main one.</p>
+<h2>26 December, 3:27 pm: where things stand</h2>
+{tab(['Measure, at 3:27 pm','Value'],[
 ['Positions proved and verified',nb(38333116)],
-['Positions settled since, to be verified again at the end','about '+nb(40600000)],
+['Positions settled since, to be verified again at the end','about '+nb(50300000)],
 ['Black moves settled in position 32, which also closes 31','9 of 15, 3 of them with the +3 cut; for Kc5, only Kd6 is missing'],
-['F leaves still to be proved',nb(1159)+' at most, many of which will not be needed']],(1,))}
+['F leaves still to be proved',nb(1240)+' at most, many of which will not be needed']],(1,))}
 <p>The number of open positions rises and falls in waves: opening a large position brings up endgames, which then close. The number of Black moves settled is a better measure of progress. The computer was off on the 25th from 12:20 to 6:25 pm: no result lost, but six hours of computing missed.</p>
 <h2>Next</h2>
 <ol><li>Empty the list, verify everything again and close positions 31 and 32 conditionally.</li><li>Climb to the first move of the model game.</li><li>Prove the F leaves that were set aside.</li><li>Do the same work for Black, against each of White’s 10 first moves.</li></ol>

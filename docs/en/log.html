@@ -4,7 +4,7 @@
 <header><nav><span class="titre">Solving Los Alamos chess</span><a href="index.html">Home</a><a href="method.html">Method</a><a href="sizes.html">Sizes</a><a href="trials.html">Trials and errors</a><a href="compute.html">Compute</a><a href="log.html" aria-current=page>Log</a><a href="../journal.html" lang="fr">Français</a></nav></header>
 <main>
 <h1>Log</h1>
-<p class="chapeau">What was done, in order, failures included. Last update: 26 December 2026, 1:09 pm.</p>
+<p class="chapeau">What was done, in order, failures included. Last update: 26 December 2026, 3:27 pm.</p>
 <div class="etat"><p><strong>30 of 48 positions proved.</strong> The 31st is not closed.</p>
 <p>Proved outright: 11 of its 16 Black moves. Conditionally, see below: 15 of 16. The missing one is the knight move Nc6, which will be settled together with position 32.</p></div>
 <h2>22 and 23 December: the first method</h2>
@@ -111,9 +111,14 @@
 <h3>A useful false alarm</h3>
 <p>Before adopting proximity, we checked 75 million positions again. The verifier found 64 Black moves without an answer. The cause: 97 positions still to be finished, opened while studying the other moves, were missing from the list being checked. Once added, there is no error left over 345 million Black moves. The result is still conditional, with 1,165 positions to finish. The verifier now runs on several cores: three minutes instead of about fifteen.</p>
 <h3>Ka5, the move closest to closing</h3>
-<p>Ka5 went from 212 open positions down to 35, then back up to about 57. The verifier gave the exact list of what blocks it: 77 positions, almost all with a rook and a knight on each side and nearly every pawn blocked. They are being tried one by one on the free cores.</p>
-<h2>26 December, 1:09 pm: where things stand</h2>
-<div class="defile"><table><thead><tr><th>Measure, at 1:09 pm</th><th class="n">Value</th></tr></thead><tbody><tr><td>Positions proved and verified</td><td class="n">38,333,116</td></tr><tr><td>Positions settled since, to be verified again at the end</td><td class="n">about 40,600,000</td></tr><tr><td>Black moves settled in position 32, which also closes 31</td><td class="n">9 of 15, 3 of them with the +3 cut; for Kc5, only Kd6 is missing</td></tr><tr><td>F leaves still to be proved</td><td class="n">1,159 at most, many of which will not be needed</td></tr></tbody></table></div>
+<p>Ka5 went from 212 open positions down to 35, then back up to about 57. The verifier gave the exact list of what blocks it: 77 positions, almost all with a rook and a knight on each side and nearly every pawn blocked. They were tried one by one on the free cores: 49 were proved, often in less than a second.</p>
+<p>Ka5 then restarted from 7 open positions instead of 57. It opened more while studying its big positions. With a new list of blockers, it fell back to 2. Since then it has moved between 8 and 27, and it is not closed.</p>
+<p>The lesson: prepare a move’s blockers <strong>while it waits for its turn</strong>. For Re6, the list dated from the morning and the move had kept working in the meantime. The gain was much smaller, from 138 to 114.</p>
+<h3>A faster prover, and full memory</h3>
+<p>The prover spent 62% of its time waiting for main memory. A small filter that fits in the processor’s cache avoids most of these accesses. Measured on 6 threads: 478,000 nodes per second instead of 308,000, or 1.55 times more. The positions it produced were verified with no error.</p>
+<p>At 3:03 pm, all computations were stopped for lack of memory. The prover’s tables had just doubled, to 8.6 GB, and three large computations were running together. About eight minutes of search were lost, but no position already saved. Only one large computation now runs beside the main one.</p>
+<h2>26 December, 3:27 pm: where things stand</h2>
+<div class="defile"><table><thead><tr><th>Measure, at 3:27 pm</th><th class="n">Value</th></tr></thead><tbody><tr><td>Positions proved and verified</td><td class="n">38,333,116</td></tr><tr><td>Positions settled since, to be verified again at the end</td><td class="n">about 50,300,000</td></tr><tr><td>Black moves settled in position 32, which also closes 31</td><td class="n">9 of 15, 3 of them with the +3 cut; for Kc5, only Kd6 is missing</td></tr><tr><td>F leaves still to be proved</td><td class="n">1,240 at most, many of which will not be needed</td></tr></tbody></table></div>
 <p>The number of open positions rises and falls in waves: opening a large position brings up endgames, which then close. The number of Black moves settled is a better measure of progress. The computer was off on the 25th from 12:20 to 6:25 pm: no result lost, but six hours of computing missed.</p>
 <h2>Next</h2>
 <ol><li>Empty the list, verify everything again and close positions 31 and 32 conditionally.</li><li>Climb to the first move of the model game.</li><li>Prove the F leaves that were set aside.</li><li>Do the same work for Black, against each of White’s 10 first moves.</li></ol>
