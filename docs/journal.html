@@ -4,7 +4,7 @@
 <header><nav><span class="titre">Résoudre Los Alamos chess</span><a href="index.html">Accueil</a><a href="methode.html">Méthode</a><a href="tailles.html">Tailles</a><a href="essais.html">Essais et erreurs</a><a href="calcul.html">Calcul</a><a href="journal.html" aria-current=page>Journal</a><a href="en/log.html" lang="en">English</a></nav></header>
 <main>
 <h1>Journal</h1>
-<p class="chapeau">Ce qui a été fait, dans l’ordre, avec les échecs. Dernière mise à jour : 26 décembre 2026, 4 h 52.</p>
+<p class="chapeau">Ce qui a été fait, dans l’ordre, avec les échecs. Dernière mise à jour : 26 décembre 2026, 7 h 05.</p>
 <div class="etat"><p><strong>30 positions prouvées sur 48.</strong> La 31<sup>e</sup> n’est pas fermée.</p>
 <p>Prouvé pour de bon : 11 de ses 16 coups noirs. Sous condition, voir plus bas : 15 sur 16. Il manque le coup de cavalier Cc6, qui se réglera avec la position 32.</p></div>
 <h2>22 et 23 décembre : la première méthode</h2>
@@ -83,7 +83,7 @@
 <h3>Les feuilles F étaient souvent faciles à prouver</h3>
 <p>Une position à +3 était mise de côté sans que le prouveur essaie de la fermer. Essai sur 120 de ces positions, à partir d’une base sans aucune feuille F :</p>
 <div class="defile"><table><thead><tr><th>Avis du moteur</th><th class="n">Prouvées en 1 s</th><th class="n">en 3 s</th><th class="n">en 10 s</th></tr></thead><tbody><tr><td>Mat annoncé</td><td class="n">37 sur 40</td><td class="n">38 sur 40</td><td class="n">39 sur 40</td></tr><tr><td>+9 ou plus</td><td class="n">14 sur 40</td><td class="n">23 sur 40</td><td class="n">28 sur 40</td></tr><tr><td>De +3 à +9</td><td class="n">3 sur 40</td><td class="n">7 sur 40</td><td class="n">11 sur 40</td></tr></tbody></table></div>
-<p>Le prouveur essaie maintenant une seconde avant de créer une feuille F. Et les 2 517 feuilles existantes ont été reprises, 6 secondes chacune : <strong>964 sont prouvées</strong>. Le vérificateur a relu les 26 811 204 positions de cette base sans feuille F, et n’a trouvé aucune erreur. Un passage plus long a repris les 1 553 autres : <strong>722 sont prouvées</strong>. La base sans feuille F compte maintenant 32 340 514 positions, relues sans erreur. Un troisième passage, à 60 secondes par feuille, a prouvé 212 des 430 premières.</p>
+<p>Le prouveur essaie maintenant une seconde avant de créer une feuille F. Et les 2 517 feuilles existantes ont été reprises, 6 secondes chacune : <strong>964 sont prouvées</strong>. Le vérificateur a relu les 26 811 204 positions de cette base sans feuille F, et n’a trouvé aucune erreur. Un passage plus long a repris les 1 553 autres : <strong>722 sont prouvées</strong>. La base sans feuille F compte maintenant 32 340 514 positions, relues sans erreur. Un troisième passage, à 60 secondes par feuille, en est à 372 preuves pour 905 essais, sur 1 076 feuilles.</p>
 <h3>Les six coups, un par un : aucun fermé pour l’instant</h3>
 <div class="defile"><table><thead><tr><th>Coup noir de la position 32</th><th class="n">Positions ouvertes après 40 minutes</th></tr></thead><tbody><tr><td>b4</td><td class="n">151</td></tr><tr><td>Te6</td><td class="n">248</td></tr><tr><td>Td6</td><td class="n">660</td></tr><tr><td>Rc5</td><td class="n">529</td></tr><tr><td>Ra5</td><td class="n">247</td></tr><tr><td>Ra6</td><td class="n">575</td></tr></tbody></table></div>
 <p>Chaque coup fait surtout apparaître des finales de 8 à 10 pièces, plus vite qu’elles ne se ferment. Ce qui est acquis sert aux coups suivants, mais ne suffit pas encore. Au second tour, b4 est passé de 150 à 340 positions ouvertes, et Te6 de 178 à 624.</p>
@@ -93,8 +93,14 @@
 <p>Un seul de ces coups restants peut cacher beaucoup de travail. Mais nos réponses actuelles sont bien les plus avancées parmi celles qui tiennent.</p>
 <h3>Un défaut de reprise</h3>
 <p>À chaque reprise d’un coup, le prouveur redemandait l’avis du moteur sur toutes ses suppositions, et pas seulement sur les positions ouvertes. Te6 y a perdu une vingtaine de minutes. C’est corrigé, et aucune preuve n’était faussée.</p>
-<h2>26 décembre à 4 h 52 : où on en est</h2>
-<div class="defile"><table><thead><tr><th>Mesure, à 4 h 52</th><th class="n">Valeur</th></tr></thead><tbody><tr><td>Positions prouvées et vérifiées</td><td class="n">32 340 514</td></tr><tr><td>Positions acquises depuis, à revérifier à la fin</td><td class="n">environ 22 800 000</td></tr><tr><td>Coups noirs réglés dans la position 32, qui ferme aussi la 31</td><td class="n">9 sur 15, dont 3 à +3 près</td></tr><tr><td>Feuilles F encore à prouver</td><td class="n">988 au plus, dont beaucoup ne serviront pas</td></tr></tbody></table></div>
+<h2>26 décembre au matin : insister sur les finales</h2>
+<h3>Rc5 : il ne reste qu’une réponse noire</h3>
+<p>Après Rc5, Tc1, trois coups noirs restaient à régler. Pris un par un, sans les suppositions des essais précédents, deux se sont fermés en trois minutes, à +3 près : Ce3 (fxe3) et Cb6 (Cd4+). Le troisième, Rd6, résiste. Avec la réponse Cb1, sa liste est restée autour de 185 positions ouvertes, puis elle est montée à 503.</p>
+<h3>Trois secondes, c’était trop peu</h3>
+<p>Le prouveur donnait 3 secondes à chaque position avant d’en supposer de nouvelles. Essai sur des finales bloquées de 7 à 10 pièces, tirées au hasard, avec 30 secondes chacune : <strong>27 sur 59 se prouvent entièrement</strong>, sans aucune supposition. Ouvrir de nouvelles positions coûtait donc plus cher qu’insister.</p>
+<p>Le prouveur donne maintenant 30 secondes aux finales de 10 pièces ou moins. Dans les sept premières minutes, la liste de Rd6 est passée de 503 à 455. C’est encourageant, mais trop court pour conclure.</p>
+<h2>26 décembre à 7 h 05 : où on en est</h2>
+<div class="defile"><table><thead><tr><th>Mesure, à 7 h 05</th><th class="n">Valeur</th></tr></thead><tbody><tr><td>Positions prouvées et vérifiées</td><td class="n">32 340 514</td></tr><tr><td>Positions acquises depuis, à revérifier à la fin</td><td class="n">environ 26 400 000</td></tr><tr><td>Coups noirs réglés dans la position 32, qui ferme aussi la 31</td><td class="n">9 sur 15, dont 3 à +3 près</td></tr><tr><td>Feuilles F encore à prouver</td><td class="n">1 009 au plus, dont beaucoup ne serviront pas</td></tr></tbody></table></div>
 <p>Le nombre de positions ouvertes monte et descend par vagues : ouvrir une grosse position fait apparaître des finales, qui se ferment ensuite. Le nombre de coups noirs réglés dit mieux le chemin parcouru. L’ordinateur s’est arrêté le 25 de 12 h 20 à 18 h 25 : aucun résultat perdu, mais six heures de calcul en moins.</p>
 <h2>Ensuite</h2>
 <ol><li>Vider la liste, revérifier l’ensemble et fermer les positions 31 et 32 sous condition.</li><li>Remonter jusqu’au premier coup de la partie modèle.</li><li>Prouver les feuilles F mises de côté.</li><li>Faire le même travail pour les Noirs, contre chacun des 10 premiers coups blancs.</li></ol>

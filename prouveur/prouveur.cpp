@@ -867,7 +867,10 @@ static int front(Store& db, Work& tt, const Opt& o, Engine& e, const Board* root
         { atomic<size_t> next{0}; vector<thread> th; atomic<u64> sum{0};
           for (size_t i = 0; i < team.size(); i++) th.emplace_back([&, i] { for (size_t j; (j = next++) < lot.size();) {
               Board b = Board::from(lot[j]); if (bad[j] || !uncovered(db, b)) continue;
-              Opt q = o; q.quiet = true; q.threads = 1; q.seed = (int(now() * 1000) & 0xffffff) + 7919 * int(i); u64 c = 0; split(db, tt, q, b, c, {}, nullptr, nullptr); sum += c; } });
+              Opt q = o; q.quiet = true; q.threads = 1; q.seed = (int(now() * 1000) & 0xffffff) + 7919 * int(i); u64 c = 0;
+              // Finale : insister coûte moins que d'ouvrir. En 30 s, près de la moitié des finales bloquées se prouvent sans supposition.
+              if (pieces(b) <= 10) { q.seconds = max(q.seconds, 30); q.slice = max(q.slice, 3); }
+              split(db, tt, q, b, c, {}, nullptr, nullptr); sum += c; } });
           for (auto& x : th) x.join();
           n += sum; if (db.full) db.fit(db.bits + 1); }
         for (size_t j = 0; j < lot.size(); j++) {

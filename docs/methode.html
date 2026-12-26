@@ -19,7 +19,7 @@
 <h2>Les règles actuelles pour les Blancs</h2>
 <p>Le prouveur tient une liste de positions que les Blancs sont supposés tenir, et cherche une réponse à chaque coup noir :</p>
 <ol><li><strong>Partie finie ou position déjà prouvée.</strong> Mat, pat, Noirs sans matériel pour mater, ou retour dans l’oracle : rien à ajouter.</li>
-<li><strong>Preuve directe.</strong> Le prouveur cherche seul pendant quelques secondes, sans avis du moteur.</li>
+<li><strong>Preuve directe.</strong> Le prouveur cherche seul, sans avis du moteur : 3 secondes, ou 30 secondes à 10 pièces ou moins.</li>
 <li><strong>Avis du moteur.</strong> Sinon, le moteur propose plusieurs coups. Le programme retient celui qui tient et qui ajoute le moins de travail : peu de pièces, peu de coups noirs sans réponse, pas de matériel donné.</li>
 <li><strong>Simplifier les finales.</strong> À 10 pièces ou moins, il préfère prendre ou attaquer les derniers pions noirs, et échanger les tours. Sans pion ni tour, un cavalier seul ne mate pas.</li>
 <li><strong>Finales interdites.</strong> Une finale perdante ou trop vaste est évitée, sauf si les Blancs y gagnent.</li>
