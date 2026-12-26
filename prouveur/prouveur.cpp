@@ -698,7 +698,8 @@ static int simplify(const Board& y, const Board& z) {
 // réponse à tout dans l'ensemble : les Blancs ne perdent jamais, cycles compris. verifie contrôle exactement cela.
 // Une supposition que le moteur juge perdue est bannie (SORTIE.bannies) ; au redémarrage, ce qui s'appuyait dessus redevient ouvert.
 static int front(Store& db, Work& tt, const Opt& o, Engine& e, const Board* root, const string& out) {
-    Store base(20); db.each([&](const Key& k) { if (k.side() == B) { base.add(k); if (base.full) base.fit(base.bits + 1); } });
+    // Même taille que db : recopier une table dans une plus petite, dans l'ordre de ses cases, forme des amas et ne finit plus.
+    Store base(db.bits); db.each([&](const Key& k) { if (k.side() == B) { base.add(k); if (base.full) base.fit(base.bits + 1); } });
     unordered_set<Key, KeyHash> banned; string l; int sd;
     // SORTIE.finales : finales entières interdites aux Blancs, par exemple « KRPPvkq ».
     unordered_set<string> classes; { ifstream f(out + ".finales"); while (getline(f, l)) classes.insert(l); }
@@ -839,7 +840,7 @@ static int front(Store& db, Work& tt, const Opt& o, Engine& e, const Board* root
     while (!todo.empty()) {
         if (now() - t0 > o.guide) { ret = 1; break; }
         // Un lot de positions : le prouveur d'abord, puis tous les avis demandés ensemble, un moteur à un fil par question.
-        struct Ask { size_t at; Board y; vector<pair<int, string>> tips; }; vector<Key> lot; vector<Ask> asks;
+        struct Ask { size_t at; Board y; vector<pair<int, string>> tips, more; }; vector<Key> lot; vector<Ask> asks;
         // Un lot sur trois va aux positions de 10 pièces et plus, les moins grosses d'abord : sinon les petites finales occupent tout le temps.
         if (++turn % 3 == 0) {
             vector<pair<int, Key>> mid; for (auto& x : leaves) if (!base.has(x.first)) { Board b = Board::from(x.first); if (pieces(b) >= 10) mid.push_back({100 * pieces(b) + uncovered(db, b), x.first}); }
@@ -875,7 +876,7 @@ static int front(Store& db, Work& tt, const Opt& o, Engine& e, const Board* root
           n += sum; if (db.full) db.fit(db.bits + 1); }
         for (size_t j = 0; j < lot.size(); j++) {
             Board b = Board::from(lot[j]); if (bad[j] || !uncovered(db, b)) continue;
-            Move l[256]; int c = b.gen(B, l); for (int i = 0; i < c; i++) { Board y = b.play(B, l[i]); if (!free1(y)) asks.push_back({j, y, {}}); }
+            Move l[256]; int c = b.gen(B, l); for (int i = 0; i < c; i++) { Board y = b.play(B, l[i]); if (!free1(y)) asks.push_back({j, y, {}, {}}); }
         }
         { atomic<size_t> next{0}; vector<thread> th;
           // Position chargée : un même moteur y réfléchit longuement, puis répond à toutes ses questions avec sa table déjà remplie.
@@ -890,11 +891,25 @@ static int front(Store& db, Work& tt, const Opt& o, Engine& e, const Board* root
           for (auto& x : team) th.emplace_back([&, g = x.get()] { for (size_t i; (i = next++) < asks.size();) if (!loaded(asks[i].at)) asks[i].tips = g->ask(asks[i].y, asks[i].y.men() <= 9 ? 2 * o.branch : o.branch, o.think, 1); });
           for (auto& x : th) x.join(); }
         asked += asks.size();
+        // Questions dont aucun conseil n'est jouable : la longue réflexion d'avant rejet se fait en parallèle, un moteur à un fil par question.
+        { vector<size_t> late;
+          for (size_t i = 0; i < asks.size(); i++) {
+              const Board& y = asks[i].y; if (bad[asks[i].at] || free1(y)) continue;
+              Move w[256]; int c = y.gen(W, w); bool ok = false;
+              for (auto& [score, m] : asks[i].tips) for (int q = 0; q < c && !ok; q++) if (score >= -40 && name(w[q]) == m) {
+                  Board z = y.play(W, w[q]); Key k = z.key(B); ok = !barred(k) || !(banned.count(k) || (score < 150 && uncovered(db, z)));
+              }
+              if (!ok) late.push_back(i);
+          }
+          atomic<size_t> next{0}; vector<thread> th;
+          for (auto& x : team) th.emplace_back([&, g = x.get()] { for (size_t j; (j = next++) < late.size();) { Ask& a = asks[late[j]]; a.more = g->ask(a.y, 2 * o.branch, (pieces(a.y) >= 8 ? 30 : 8) * o.think, 1); } });
+          for (auto& x : th) x.join();
+          asked += late.size(); }
         for (auto& x : asks) {
             const Board& y = x.y; if (bad[x.at] || free1(y)) continue;
             Move w[256]; int c = y.gen(W, w), best = INT_MAX; Key pick{};
             for (int again = 0; again < 2 && best == INT_MAX; again++) {          // avant de bannir, une réflexion bien plus longue
-                if (again) { x.tips = e.ask(y, o.branch, (pieces(y) >= 8 ? 30 : 8) * o.think, o.threads); asked++; }  // rayer une position chargée coûte cher
+                if (again && !x.more.empty()) x.tips = x.more; else if (again) { x.tips = e.ask(y, o.branch, (pieces(y) >= 8 ? 30 : 8) * o.think, o.threads); asked++; }  // rayer une position chargée coûte cher
                 for (auto& [score, m] : x.tips) for (int i = 0; i < c; i++) if (score >= -40 && name(w[i]) == m) {
                     Board z = y.play(W, w[i]); Key k = z.key(B); if (barred(k)) {
                         if (banned.count(k) || (score < 150 && uncovered(db, z))) continue;

@@ -1,0 +1,30 @@
+#!/bin/bash
+# Ferme les coups noirs de la position 32 en les séparant. Usage : coups32.sh secondes_par_tour "coup:réponse ..."
+# Pendant l'étude d'un coup, la position 32 et les positions des autres coups sont supposées tenues (hypothèses, score 0).
+# C'est légitime seulement si TOUS les coups ferment à la fin : l'ensemble est alors fermé, cycles compris. verifie tranche.
+cd "$(dirname "$0")/../oracle/exploration" || exit 1
+export DOSSIER=exploration COUPE="coupe 300" PROUVEUR=${PROUVEUR:-prouveur41}
+R32='1kn2r/1p1n1p/p3p1/P3P1/1PNNKP/1R4'; budget=$1; reste=$2; tous=$2
+fen() { python3 -c "
+import sys; sys.path.insert(0,'../../scripts'); from la import P
+p=P('$R32 b - - 0 1')
+for u in '$1'.split(':'): p.push(p.legal()[u])
+print(p.fen().split()[0])"; }
+fermes=""
+while [ -n "$reste" ]; do
+  suite=""
+  for c in $reste; do
+    f=$(fen $c) || exit 1; n=e32-${c/:/-}
+    for x in acquis bannies finales gains; do ln -sfn e32.$x $n.$x; done
+    rm -f $n.coupes; { echo "F $R32 b - - 0 1 ; 0"; for d in $tous; do [ $d = $c ] || echo "F $(fen $d) b - - 0 1 ; 0"; done; cat e32.coupes; } > $n.coupes
+    k=$(wc -l < $n.coupes); ln -sfn /dev/shm/laf-e32.tt /dev/shm/laf-$n.tt
+    echo "$(date +%H:%M:%S) $c : debut (hypotheses : 32 et les autres coups)"
+    [ -s front-e32.log ] && cat front-e32.log >> front-e32-un-par-un.txt
+    taskset -c 0-4,8-12 ../../prouveur/front.sh $n base3.set "$f b - - 0 1" 12 $budget > front-e32.log 2>&1; r=$?
+    tail -n +$((k+1)) $n.coupes >> e32.coupes
+    echo "$(date +%H:%M:%S) $c : code $r | $(grep -aE 'FRONT FERME|racine sans|ERREUR|^arret' front-e32.log | tail -1 | cut -c1-120)"
+    case $r in 0) fermes="$fermes $c";; 1) suite="$suite $c";; 2) echo "$c : ECHEC, changer de reponse";; *) echo "arret inattendu $r"; exit $r;; esac
+  done
+  reste=$suite
+done
+echo "$(date +%H:%M:%S) FILE TERMINEE : fermes$fermes"

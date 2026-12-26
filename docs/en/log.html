@@ -4,7 +4,7 @@
 <header><nav><span class="titre">Solving Los Alamos chess</span><a href="index.html">Home</a><a href="method.html">Method</a><a href="sizes.html">Sizes</a><a href="trials.html">Trials and errors</a><a href="compute.html">Compute</a><a href="log.html" aria-current=page>Log</a><a href="../journal.html" lang="fr">Français</a></nav></header>
 <main>
 <h1>Log</h1>
-<p class="chapeau">What was done, in order, failures included. Last update: 26 December 2026, 7:05 am.</p>
+<p class="chapeau">What was done, in order, failures included. Last update: 26 December 2026, 9:10 am.</p>
 <div class="etat"><p><strong>30 of 48 positions proved.</strong> The 31st is not closed.</p>
 <p>Proved outright: 11 of its 16 Black moves. Conditionally, see below: 15 of 16. The missing one is the knight move Nc6, which will be settled together with position 32.</p></div>
 <h2>22 and 23 December: the first method</h2>
@@ -83,7 +83,7 @@
 <h3>F leaves were often easy to prove</h3>
 <p>A position at +3 was set aside without the prover trying to close it. Test on 120 of these positions, from a base with no F leaf at all:</p>
 <div class="defile"><table><thead><tr><th>Engine’s opinion</th><th class="n">Proved in 1 s</th><th class="n">in 3 s</th><th class="n">in 10 s</th></tr></thead><tbody><tr><td>Mate announced</td><td class="n">37 of 40</td><td class="n">38 of 40</td><td class="n">39 of 40</td></tr><tr><td>+9 or more</td><td class="n">14 of 40</td><td class="n">23 of 40</td><td class="n">28 of 40</td></tr><tr><td>+3 to +9</td><td class="n">3 of 40</td><td class="n">7 of 40</td><td class="n">11 of 40</td></tr></tbody></table></div>
-<p>The prover now tries for one second before creating an F leaf. And the 2,517 existing leaves were tried again, 6 seconds each: <strong>964 are proved</strong>. The verifier read the 26,811,204 positions of this base, which has no F leaf, and found no error. A longer pass took up the other 1,553: <strong>722 are proved</strong>. The base with no F leaf now has 32,340,514 positions, read again with no error. A third pass, 60 seconds per leaf, stands at 372 proofs out of 905 tries, for 1,076 leaves.</p>
+<p>The prover now tries for one second before creating an F leaf. And the 2,517 existing leaves were tried again, 6 seconds each: <strong>964 are proved</strong>. The verifier read the 26,811,204 positions of this base, which has no F leaf, and found no error. A longer pass took up the other 1,553: <strong>722 are proved</strong>. The base with no F leaf now has 32,340,514 positions, read again with no error. A third pass, 60 seconds per leaf, proved 429 of the 1,076 remaining leaves: the verified base grows to 38,333,116 positions, still with no error.</p>
 <h3>The six moves, one by one: none closed so far</h3>
 <div class="defile"><table><thead><tr><th>Black move in position 32</th><th class="n">Open positions after 40 minutes</th></tr></thead><tbody><tr><td>b4</td><td class="n">151</td></tr><tr><td>Re6</td><td class="n">248</td></tr><tr><td>Rd6</td><td class="n">660</td></tr><tr><td>Kc5</td><td class="n">529</td></tr><tr><td>Ka5</td><td class="n">247</td></tr><tr><td>Ka6</td><td class="n">575</td></tr></tbody></table></div>
 <p>Each move mostly brings up endgames of 8 to 10 pieces, faster than they close. What is settled helps the next moves, but is not enough yet. In the second round, b4 went from 150 to 340 open positions, and Re6 from 178 to 624.</p>
@@ -98,9 +98,14 @@
 <p>After Kc5, Rc1, three Black moves were still to settle. Taken one by one, without the assumptions of earlier attempts, two closed in three minutes, with the +3 cut: Ne3 (fxe3) and Nb6 (Nd4+). The third, Kd6, holds out. With the answer Nb1, its list stayed around 185 open positions, then rose to 503.</p>
 <h3>Three seconds was too short</h3>
 <p>The prover gave each position 3 seconds before assuming new ones. Test on blocked endgames of 7 to 10 pieces, drawn at random, with 30 seconds each: <strong>27 of 59 are proved entirely</strong>, with no assumption at all. Opening new positions therefore cost more than persisting.</p>
-<p>The prover now gives 30 seconds to endgames of 10 pieces or fewer. In the first seven minutes, the list for Kd6 went from 503 to 455. This is encouraging, but too short to conclude.</p>
-<h2>26 December, 7:05 am: where things stand</h2>
-<div class="defile"><table><thead><tr><th>Measure, at 7:05 am</th><th class="n">Value</th></tr></thead><tbody><tr><td>Positions proved and verified</td><td class="n">32,340,514</td></tr><tr><td>Positions settled since, to be verified again at the end</td><td class="n">about 26,400,000</td></tr><tr><td>Black moves settled in position 32, which also closes 31</td><td class="n">9 of 15, 3 of them with the +3 cut</td></tr><tr><td>F leaves still to be proved</td><td class="n">1,009 at most, many of which will not be needed</td></tr></tbody></table></div>
+<p>The prover now gives 30 seconds to endgames of 10 pieces or fewer. In the first seven minutes, the list for Kd6 went from 503 to 455. An hour and a half later it was at 238, then it stopped going down: only the hardest endgames were left.</p>
+<h3>Kd6 set aside, under a separate label</h3>
+<p>To move on, the position after Kd6, Nb1 is assumed for now. We will have to come back to it. The engine calls it equal (0.00), not +3. It is therefore recorded separately, and any result that depends on it will say so.</p>
+<h3>Moves going round in circles together</h3>
+<p>After Kc5, Rd6 or Re6, Black can return to position 32 itself. The prover then reopened it, along with all its other Black moves: each study redid the work of the others. This is one cause of last night’s lists of more than 600 positions.</p>
+<p>While studying one move, the prover now assumes that position 32 and the other moves hold. Kc5 went from 352 open positions to zero in under a minute. This reasoning is valid only if every move closes in the end. The verifier will check the whole set.</p>
+<h2>26 December, 9:10 am: where things stand</h2>
+<div class="defile"><table><thead><tr><th>Measure, at 9:10 am</th><th class="n">Value</th></tr></thead><tbody><tr><td>Positions proved and verified</td><td class="n">38,333,116</td></tr><tr><td>Positions settled since, to be verified again at the end</td><td class="n">about 29,300,000</td></tr><tr><td>Black moves settled in position 32, which also closes 31</td><td class="n">10 of 15, 4 of them with the +3 cut; Kc5 also assumes Kd6, see above</td></tr><tr><td>F leaves still to be proved</td><td class="n">963 at most, many of which will not be needed</td></tr></tbody></table></div>
 <p>The number of open positions rises and falls in waves: opening a large position brings up endgames, which then close. The number of Black moves settled is a better measure of progress. The computer was off on the 25th from 12:20 to 6:25 pm: no result lost, but six hours of computing missed.</p>
 <h2>Next</h2>
 <ol><li>Empty the list, verify everything again and close positions 31 and 32 conditionally.</li><li>Climb to the first move of the model game.</li><li>Prove the F leaves that were set aside.</li><li>Do the same work for Black, against each of White’s 10 first moves.</li></ol>
