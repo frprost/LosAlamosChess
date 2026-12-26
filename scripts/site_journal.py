@@ -3,7 +3,7 @@ def corps(fr, nb, tab, fig):
     PORTE = '3r2/3n2/P3R1/1P2k1/1K3N/6'
     if fr: return f'''
 <h1>Journal</h1>
-<p class="chapeau">Ce qui a été fait, dans l’ordre, avec les échecs. Dernière mise à jour : 26 décembre 2026, 2 h 54.</p>
+<p class="chapeau">Ce qui a été fait, dans l’ordre, avec les échecs. Dernière mise à jour : 26 décembre 2026, 4 h 52.</p>
 <div class="etat"><p><strong>30 positions prouvées sur 48.</strong> La 31<sup>e</sup> n’est pas fermée.</p>
 <p>Prouvé pour de bon : 11 de ses 16 coups noirs. Sous condition, voir plus bas : 15 sur 16. Il manque le coup de cavalier Cc6, qui se réglera avec la position 32.</p></div>
 <h2>22 et 23 décembre : la première méthode</h2>
@@ -87,23 +87,29 @@ def corps(fr, nb, tab, fig):
 <h3>Les feuilles F étaient souvent faciles à prouver</h3>
 <p>Une position à +3 était mise de côté sans que le prouveur essaie de la fermer. Essai sur 120 de ces positions, à partir d’une base sans aucune feuille F :</p>
 {tab(['Avis du moteur','Prouvées en 1 s','en 3 s','en 10 s'],[['Mat annoncé','37 sur 40','38 sur 40','39 sur 40'],['+9 ou plus','14 sur 40','23 sur 40','28 sur 40'],['De +3 à +9','3 sur 40','7 sur 40','11 sur 40']],(1,2,3))}
-<p>Le prouveur essaie maintenant une seconde avant de créer une feuille F. Et les 2 517 feuilles existantes ont été reprises, 6 secondes chacune : <strong>964 sont prouvées</strong>. Le vérificateur a relu les 26 811 204 positions de cette base sans feuille F, et n’a trouvé aucune erreur. Un passage plus long est en cours sur les 1 553 autres : à 2 h 54, 639 preuves pour environ 1 370 essais. Elles restent à fusionner et à vérifier.</p>
+<p>Le prouveur essaie maintenant une seconde avant de créer une feuille F. Et les 2 517 feuilles existantes ont été reprises, 6 secondes chacune : <strong>964 sont prouvées</strong>. Le vérificateur a relu les 26 811 204 positions de cette base sans feuille F, et n’a trouvé aucune erreur. Un passage plus long a repris les 1 553 autres : <strong>722 sont prouvées</strong>. La base sans feuille F compte maintenant 32 340 514 positions, relues sans erreur. Un troisième passage, à 60 secondes par feuille, a prouvé 212 des 430 premières.</p>
 <h3>Les six coups, un par un : aucun fermé pour l’instant</h3>
-{tab(['Coup noir de la position 32','Positions ouvertes après 40 minutes'],[['b4','151'],['Te6','248'],['Td6','660'],['Rc5','529'],['Ra5','247'],['Ra6','en cours']],(1,))}
-<p>Chaque coup fait surtout apparaître des finales de 8 à 10 pièces, plus vite qu’elles ne se ferment. Ce qui est acquis sert aux coups suivants, mais ne suffit pas encore.</p>
-<h2>26 décembre à 2 h 54 : où on en est</h2>
-{tab(['Mesure, à 2 h 54','Valeur'],[
-['Positions prouvées et vérifiées',nb(26811204)],
-['Positions acquises depuis, à revérifier à la fin','environ '+nb(21000000)],
+{tab(['Coup noir de la position 32','Positions ouvertes après 40 minutes'],[['b4','151'],['Te6','248'],['Td6','660'],['Rc5','529'],['Ra5','247'],['Ra6','575']],(1,))}
+<p>Chaque coup fait surtout apparaître des finales de 8 à 10 pièces, plus vite qu’elles ne se ferment. Ce qui est acquis sert aux coups suivants, mais ne suffit pas encore. Au second tour, b4 est passé de 150 à 340 positions ouvertes, et Te6 de 178 à 624.</p>
+<h3>Que dit le moteur après Te6 ?</h3>
+<p>Deux minutes de réflexion, jusqu’à la profondeur 61 : les huit meilleurs coups blancs valent tous 0,00. La note ne peut donc pas choisir entre eux. Nous avons compté autre chose : les coups noirs déjà réglés après chaque réponse blanche.</p>
+{tab(['Coup noir','Réponse blanche','Coups noirs ensuite','Encore à régler'],[['Te6','Tc1','17','9'],['Td6','Td1','16','5'],['Rc5','Tc1','15','3']],(2,3))}
+<p>Un seul de ces coups restants peut cacher beaucoup de travail. Mais nos réponses actuelles sont bien les plus avancées parmi celles qui tiennent.</p>
+<h3>Un défaut de reprise</h3>
+<p>À chaque reprise d’un coup, le prouveur redemandait l’avis du moteur sur toutes ses suppositions, et pas seulement sur les positions ouvertes. Te6 y a perdu une vingtaine de minutes. C’est corrigé, et aucune preuve n’était faussée.</p>
+<h2>26 décembre à 4 h 52 : où on en est</h2>
+{tab(['Mesure, à 4 h 52','Valeur'],[
+['Positions prouvées et vérifiées',nb(32340514)],
+['Positions acquises depuis, à revérifier à la fin','environ '+nb(22800000)],
 ['Coups noirs réglés dans la position 32, qui ferme aussi la 31','9 sur 15, dont 3 à +3 près'],
-['Feuilles F encore à prouver',nb(1075)+' au plus, dont beaucoup ne serviront pas']],(1,))}
+['Feuilles F encore à prouver',nb(988)+' au plus, dont beaucoup ne serviront pas']],(1,))}
 <p>Le nombre de positions ouvertes monte et descend par vagues : ouvrir une grosse position fait apparaître des finales, qui se ferment ensuite. Le nombre de coups noirs réglés dit mieux le chemin parcouru. L’ordinateur s’est arrêté le 25 de 12 h 20 à 18 h 25 : aucun résultat perdu, mais six heures de calcul en moins.</p>
 <h2>Ensuite</h2>
 <ol><li>Vider la liste, revérifier l’ensemble et fermer les positions 31 et 32 sous condition.</li><li>Remonter jusqu’au premier coup de la partie modèle.</li><li>Prouver les feuilles F mises de côté.</li><li>Faire le même travail pour les Noirs, contre chacun des 10 premiers coups blancs.</li></ol>
 '''
     return f'''
 <h1>Log</h1>
-<p class="chapeau">What was done, in order, failures included. Last update: 26 December 2026, 2:54 am.</p>
+<p class="chapeau">What was done, in order, failures included. Last update: 26 December 2026, 4:52 am.</p>
 <div class="etat"><p><strong>30 of 48 positions proved.</strong> The 31st is not closed.</p>
 <p>Proved outright: 11 of its 16 Black moves. Conditionally, see below: 15 of 16. The missing one is the knight move Nc6, which will be settled together with position 32.</p></div>
 <h2>22 and 23 December: the first method</h2>
@@ -187,16 +193,22 @@ def corps(fr, nb, tab, fig):
 <h3>F leaves were often easy to prove</h3>
 <p>A position at +3 was set aside without the prover trying to close it. Test on 120 of these positions, from a base with no F leaf at all:</p>
 {tab(['Engine’s opinion','Proved in 1 s','in 3 s','in 10 s'],[['Mate announced','37 of 40','38 of 40','39 of 40'],['+9 or more','14 of 40','23 of 40','28 of 40'],['+3 to +9','3 of 40','7 of 40','11 of 40']],(1,2,3))}
-<p>The prover now tries for one second before creating an F leaf. And the 2,517 existing leaves were tried again, 6 seconds each: <strong>964 are proved</strong>. The verifier read the 26,811,204 positions of this base, which has no F leaf, and found no error. A longer pass is running on the other 1,553: at 2:54 am, 639 proofs out of about 1,370 tries. They still have to be merged and verified.</p>
+<p>The prover now tries for one second before creating an F leaf. And the 2,517 existing leaves were tried again, 6 seconds each: <strong>964 are proved</strong>. The verifier read the 26,811,204 positions of this base, which has no F leaf, and found no error. A longer pass took up the other 1,553: <strong>722 are proved</strong>. The base with no F leaf now has 32,340,514 positions, read again with no error. A third pass, 60 seconds per leaf, has proved 212 of the first 430.</p>
 <h3>The six moves, one by one: none closed so far</h3>
-{tab(['Black move in position 32','Open positions after 40 minutes'],[['b4','151'],['Re6','248'],['Rd6','660'],['Kc5','529'],['Ka5','247'],['Ka6','running']],(1,))}
-<p>Each move mostly brings up endgames of 8 to 10 pieces, faster than they close. What is settled helps the next moves, but is not enough yet.</p>
-<h2>26 December, 2:54 am: where things stand</h2>
-{tab(['Measure, at 2:54 am','Value'],[
-['Positions proved and verified',nb(26811204)],
-['Positions settled since, to be verified again at the end','about '+nb(21000000)],
+{tab(['Black move in position 32','Open positions after 40 minutes'],[['b4','151'],['Re6','248'],['Rd6','660'],['Kc5','529'],['Ka5','247'],['Ka6','575']],(1,))}
+<p>Each move mostly brings up endgames of 8 to 10 pieces, faster than they close. What is settled helps the next moves, but is not enough yet. In the second round, b4 went from 150 to 340 open positions, and Re6 from 178 to 624.</p>
+<h3>What does the engine say after Re6?</h3>
+<p>Two minutes of thinking, down to depth 61: White’s eight best moves all score 0.00. The score cannot choose between them. So we counted something else: the Black moves already settled after each White answer.</p>
+{tab(['Black move','White answer','Black moves next','Still to settle'],[['Re6','Rc1','17','9'],['Rd6','Rd1','16','5'],['Kc5','Rc1','15','3']],(2,3))}
+<p>A single one of these remaining moves can hide a lot of work. But our current answers are indeed the furthest along among those that hold.</p>
+<h3>A flaw when resuming</h3>
+<p>Each time a move was resumed, the prover asked the engine again about all its assumptions, not only the open positions. Re6 lost about twenty minutes to this. It is fixed, and no proof was affected.</p>
+<h2>26 December, 4:52 am: where things stand</h2>
+{tab(['Measure, at 4:52 am','Value'],[
+['Positions proved and verified',nb(32340514)],
+['Positions settled since, to be verified again at the end','about '+nb(22800000)],
 ['Black moves settled in position 32, which also closes 31','9 of 15, 3 of them with the +3 cut'],
-['F leaves still to be proved',nb(1075)+' at most, many of which will not be needed']],(1,))}
+['F leaves still to be proved',nb(988)+' at most, many of which will not be needed']],(1,))}
 <p>The number of open positions rises and falls in waves: opening a large position brings up endgames, which then close. The number of Black moves settled is a better measure of progress. The computer was off on the 25th from 12:20 to 6:25 pm: no result lost, but six hours of computing missed.</p>
 <h2>Next</h2>
 <ol><li>Empty the list, verify everything again and close positions 31 and 32 conditionally.</li><li>Climb to the first move of the model game.</li><li>Prove the F leaves that were set aside.</li><li>Do the same work for Black, against each of White’s 10 first moves.</li></ol>

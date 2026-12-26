@@ -815,8 +815,8 @@ static int front(Store& db, Work& tt, const Opt& o, Engine& e, const Board* root
         if (db.full) db.fit(db.bits + 1);
         for (size_t j = 0; j < v.size(); j++) if (won[j] && !uncovered(db, Board::from(v[j]))) { won[j] = 0; spared++; }
     };
-    if (o.cut) {                                        // les suppositions reprises d'avant sont passées en revue une fois
-        vector<Key> v; db.each([&](const Key& k) { if (k.side() == B && !base.has(k)) v.push_back(k); }); vector<int> won(v.size()); atomic<size_t> next{0}; vector<thread> th;
+    if (o.cut) {                                        // à la reprise, seules les positions ouvertes sont revues : relire toutes les suppositions prenait plus de vingt minutes sur un gros coup
+        vector<Key> v; for (auto& x : leaves) if (!base.has(x.first)) v.push_back(x.first); vector<int> won(v.size()); atomic<size_t> next{0}; vector<thread> th;
         for (auto& x : team) th.emplace_back([&, g = x.get()] { for (size_t j; (j = next++) < v.size();) won[j] = wins(g, Board::from(v[j])); });
         for (auto& x : th) x.join();
         spare(v, won);
