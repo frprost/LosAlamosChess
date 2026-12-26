@@ -3,7 +3,7 @@ def corps(fr, nb, tab, fig):
     PORTE = '3r2/3n2/P3R1/1P2k1/1K3N/6'
     if fr: return f'''
 <h1>Journal</h1>
-<p class="chapeau">Ce qui a été fait, dans l’ordre, avec les échecs. Dernière mise à jour : 26 décembre 2026, 9 h 10.</p>
+<p class="chapeau">Ce qui a été fait, dans l’ordre, avec les échecs. Dernière mise à jour : 26 décembre 2026, 11 h 09.</p>
 <div class="etat"><p><strong>30 positions prouvées sur 48.</strong> La 31<sup>e</sup> n’est pas fermée.</p>
 <p>Prouvé pour de bon : 11 de ses 16 coups noirs. Sous condition, voir plus bas : 15 sur 16. Il manque le coup de cavalier Cc6, qui se réglera avec la position 32.</p></div>
 <h2>22 et 23 décembre : la première méthode</h2>
@@ -103,24 +103,28 @@ def corps(fr, nb, tab, fig):
 <h3>Trois secondes, c’était trop peu</h3>
 <p>Le prouveur donnait 3 secondes à chaque position avant d’en supposer de nouvelles. Essai sur des finales bloquées de 7 à 10 pièces, tirées au hasard, avec 30 secondes chacune : <strong>27 sur 59 se prouvent entièrement</strong>, sans aucune supposition. Ouvrir de nouvelles positions coûtait donc plus cher qu’insister.</p>
 <p>Le prouveur donne maintenant 30 secondes aux finales de 10 pièces ou moins. Dans les sept premières minutes, la liste de Rd6 est passée de 503 à 455. Une heure et demie plus tard, elle était à 238, puis elle a cessé de descendre : il restait les finales les plus dures.</p>
-<h3>Rd6 mis de côté, sous une autre étiquette</h3>
-<p>Pour avancer, la position après Rd6, Cb1 est admise pour l’instant. Il faudra y revenir. Le moteur la juge égale (0,00), pas à +3. Elle est donc notée à part, et tout résultat qui en dépend le dira.</p>
+<h3>Rd6 gardé pour la fin</h3>
+<p>Le moteur juge la position après Rd6, Cb1 égale (0,00), pas à +3 : elle ne peut donc pas devenir une feuille F. Il faudra la prouver. Elle passera après les autres coups.</p>
 <h3>Des coups qui tournaient en rond ensemble</h3>
 <p>Après Rc5, Td6 ou Te6, les Noirs peuvent revenir à la position 32 elle-même. Le prouveur la rouvrait alors, avec tous ses autres coups noirs : chaque étude reprenait le travail des autres. C’est une des causes des listes de plus de 600 positions de la nuit.</p>
-<p>Pendant l’étude d’un coup, le prouveur suppose maintenant que la position 32 et les autres coups tiennent. Rc5 est passé de 352 positions ouvertes à zéro en moins d’une minute. Ce raisonnement n’est valable que si tous les coups finissent par se fermer. Le vérificateur contrôlera l’ensemble.</p>
-<h2>26 décembre à 9 h 10 : où on en est</h2>
-{tab(['Mesure, à 9 h 10','Valeur'],[
+<p>Pendant l’étude d’un coup, le prouveur suppose maintenant que la position 32 et les autres coups tiennent. Rc5 est passé de 352 positions ouvertes à zéro en moins d’une minute, Rd6 mis à part. Td6 est reparti de 3 positions au lieu de 635, et Te6 de 18 au lieu de 624. Ce raisonnement n’est valable que si tous les coups finissent par se fermer. Le vérificateur contrôlera l’ensemble.</p>
+<h3>Le vrai mur : des finales égales</h3>
+<p>Une fois ce doublon supprimé, Td6 et Te6 ont remonté à 153 et 167 positions ouvertes. Cette fois, ce sont leurs propres finales. Souvent, il s’agit de tour, cavalier et pions de chaque côté, ou de deux cavaliers et pions contre tour, cavalier et pion.</p>
+<ul><li><strong>Échanger les tours pendant la recherche :</strong> idée naturelle, car un cavalier seul ne mate pas. Essai sur 45 finales, deux dosages : les mêmes 15 finales se ferment, sans gain de temps. <strong>Non retenue</strong> dans la recherche. Elle reste utilisée pour choisir les réponses blanches.</li>
+<li><strong>Proximité :</strong> préférer les coups qui mènent près de positions déjà prouvées. Sur 140 passages, 38 fermetures contre 33. Sur les 32 finales fermées par les deux versions en 30 secondes : 186 s au lieu de 288. Le gain de vitesse est net, celui en nombre de fermetures peut encore être dû au hasard. L’essai en conditions réelles est en cours.</li></ul>
+<h2>26 décembre à 11 h 09 : où on en est</h2>
+{tab(['Mesure, à 11 h 09','Valeur'],[
 ['Positions prouvées et vérifiées',nb(38333116)],
-['Positions acquises depuis, à revérifier à la fin','environ '+nb(29300000)],
-['Coups noirs réglés dans la position 32, qui ferme aussi la 31','10 sur 15, dont 4 à +3 près ; Rc5 admet en plus Rd6, voir plus haut'],
-['Feuilles F encore à prouver',nb(963)+' au plus, dont beaucoup ne serviront pas']],(1,))}
+['Positions acquises depuis, à revérifier à la fin','environ '+nb(34000000)],
+['Coups noirs réglés dans la position 32, qui ferme aussi la 31','9 sur 15, dont 3 à +3 près ; pour Rc5, il ne manque que Rd6'],
+['Feuilles F encore à prouver',nb(1127)+' au plus, dont beaucoup ne serviront pas']],(1,))}
 <p>Le nombre de positions ouvertes monte et descend par vagues : ouvrir une grosse position fait apparaître des finales, qui se ferment ensuite. Le nombre de coups noirs réglés dit mieux le chemin parcouru. L’ordinateur s’est arrêté le 25 de 12 h 20 à 18 h 25 : aucun résultat perdu, mais six heures de calcul en moins.</p>
 <h2>Ensuite</h2>
 <ol><li>Vider la liste, revérifier l’ensemble et fermer les positions 31 et 32 sous condition.</li><li>Remonter jusqu’au premier coup de la partie modèle.</li><li>Prouver les feuilles F mises de côté.</li><li>Faire le même travail pour les Noirs, contre chacun des 10 premiers coups blancs.</li></ol>
 '''
     return f'''
 <h1>Log</h1>
-<p class="chapeau">What was done, in order, failures included. Last update: 26 December 2026, 9:10 am.</p>
+<p class="chapeau">What was done, in order, failures included. Last update: 26 December 2026, 11:09 am.</p>
 <div class="etat"><p><strong>30 of 48 positions proved.</strong> The 31st is not closed.</p>
 <p>Proved outright: 11 of its 16 Black moves. Conditionally, see below: 15 of 16. The missing one is the knight move Nc6, which will be settled together with position 32.</p></div>
 <h2>22 and 23 December: the first method</h2>
@@ -220,17 +224,21 @@ def corps(fr, nb, tab, fig):
 <h3>Three seconds was too short</h3>
 <p>The prover gave each position 3 seconds before assuming new ones. Test on blocked endgames of 7 to 10 pieces, drawn at random, with 30 seconds each: <strong>27 of 59 are proved entirely</strong>, with no assumption at all. Opening new positions therefore cost more than persisting.</p>
 <p>The prover now gives 30 seconds to endgames of 10 pieces or fewer. In the first seven minutes, the list for Kd6 went from 503 to 455. An hour and a half later it was at 238, then it stopped going down: only the hardest endgames were left.</p>
-<h3>Kd6 set aside, under a separate label</h3>
-<p>To move on, the position after Kd6, Nb1 is assumed for now. We will have to come back to it. The engine calls it equal (0.00), not +3. It is therefore recorded separately, and any result that depends on it will say so.</p>
+<h3>Kd6 kept for the end</h3>
+<p>The engine calls the position after Kd6, Nb1 equal (0.00), not +3, so it cannot become an F leaf. It will have to be proved. It comes after the other moves.</p>
 <h3>Moves going round in circles together</h3>
 <p>After Kc5, Rd6 or Re6, Black can return to position 32 itself. The prover then reopened it, along with all its other Black moves: each study redid the work of the others. This is one cause of last night’s lists of more than 600 positions.</p>
-<p>While studying one move, the prover now assumes that position 32 and the other moves hold. Kc5 went from 352 open positions to zero in under a minute. This reasoning is valid only if every move closes in the end. The verifier will check the whole set.</p>
-<h2>26 December, 9:10 am: where things stand</h2>
-{tab(['Measure, at 9:10 am','Value'],[
+<p>While studying one move, the prover now assumes that position 32 and the other moves hold. Kc5 went from 352 open positions to zero in under a minute, Kd6 aside. Rd6 restarted from 3 positions instead of 635, and Re6 from 18 instead of 624. This reasoning is valid only if every move closes in the end. The verifier will check the whole set.</p>
+<h3>The real wall: equal endgames</h3>
+<p>With this duplicate work removed, Rd6 and Re6 climbed back to 153 and 167 open positions. This time they are their own endgames. Often it is rook, knight and pawns on each side, or two knights and pawns against rook, knight and pawn.</p>
+<ul><li><strong>Trading rooks during the search:</strong> a natural idea, since a lone knight cannot mate. Test on 45 endgames, two settings: the same 15 close, with no time gained. <strong>Not kept</strong> in the search. It is still used to choose White’s answers.</li>
+<li><strong>Proximity:</strong> prefer moves that lead near positions already proved. Over 140 runs, 38 closed against 33. On the 32 endgames closed by both versions in 30 seconds: 186 s instead of 288. The gain in speed is clear; the gain in number closed may still be luck. The test in real conditions is running.</li></ul>
+<h2>26 December, 11:09 am: where things stand</h2>
+{tab(['Measure, at 11:09 am','Value'],[
 ['Positions proved and verified',nb(38333116)],
-['Positions settled since, to be verified again at the end','about '+nb(29300000)],
-['Black moves settled in position 32, which also closes 31','10 of 15, 4 of them with the +3 cut; Kc5 also assumes Kd6, see above'],
-['F leaves still to be proved',nb(963)+' at most, many of which will not be needed']],(1,))}
+['Positions settled since, to be verified again at the end','about '+nb(34000000)],
+['Black moves settled in position 32, which also closes 31','9 of 15, 3 of them with the +3 cut; for Kc5, only Kd6 is missing'],
+['F leaves still to be proved',nb(1127)+' at most, many of which will not be needed']],(1,))}
 <p>The number of open positions rises and falls in waves: opening a large position brings up endgames, which then close. The number of Black moves settled is a better measure of progress. The computer was off on the 25th from 12:20 to 6:25 pm: no result lost, but six hours of computing missed.</p>
 <h2>Next</h2>
 <ol><li>Empty the list, verify everything again and close positions 31 and 32 conditionally.</li><li>Climb to the first move of the model game.</li><li>Prove the F leaves that were set aside.</li><li>Do the same work for Black, against each of White’s 10 first moves.</li></ol>

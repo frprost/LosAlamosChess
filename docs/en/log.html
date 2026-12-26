@@ -4,7 +4,7 @@
 <header><nav><span class="titre">Solving Los Alamos chess</span><a href="index.html">Home</a><a href="method.html">Method</a><a href="sizes.html">Sizes</a><a href="trials.html">Trials and errors</a><a href="compute.html">Compute</a><a href="log.html" aria-current=page>Log</a><a href="../journal.html" lang="fr">Français</a></nav></header>
 <main>
 <h1>Log</h1>
-<p class="chapeau">What was done, in order, failures included. Last update: 26 December 2026, 9:10 am.</p>
+<p class="chapeau">What was done, in order, failures included. Last update: 26 December 2026, 11:09 am.</p>
 <div class="etat"><p><strong>30 of 48 positions proved.</strong> The 31st is not closed.</p>
 <p>Proved outright: 11 of its 16 Black moves. Conditionally, see below: 15 of 16. The missing one is the knight move Nc6, which will be settled together with position 32.</p></div>
 <h2>22 and 23 December: the first method</h2>
@@ -99,13 +99,17 @@
 <h3>Three seconds was too short</h3>
 <p>The prover gave each position 3 seconds before assuming new ones. Test on blocked endgames of 7 to 10 pieces, drawn at random, with 30 seconds each: <strong>27 of 59 are proved entirely</strong>, with no assumption at all. Opening new positions therefore cost more than persisting.</p>
 <p>The prover now gives 30 seconds to endgames of 10 pieces or fewer. In the first seven minutes, the list for Kd6 went from 503 to 455. An hour and a half later it was at 238, then it stopped going down: only the hardest endgames were left.</p>
-<h3>Kd6 set aside, under a separate label</h3>
-<p>To move on, the position after Kd6, Nb1 is assumed for now. We will have to come back to it. The engine calls it equal (0.00), not +3. It is therefore recorded separately, and any result that depends on it will say so.</p>
+<h3>Kd6 kept for the end</h3>
+<p>The engine calls the position after Kd6, Nb1 equal (0.00), not +3, so it cannot become an F leaf. It will have to be proved. It comes after the other moves.</p>
 <h3>Moves going round in circles together</h3>
 <p>After Kc5, Rd6 or Re6, Black can return to position 32 itself. The prover then reopened it, along with all its other Black moves: each study redid the work of the others. This is one cause of last night’s lists of more than 600 positions.</p>
-<p>While studying one move, the prover now assumes that position 32 and the other moves hold. Kc5 went from 352 open positions to zero in under a minute. This reasoning is valid only if every move closes in the end. The verifier will check the whole set.</p>
-<h2>26 December, 9:10 am: where things stand</h2>
-<div class="defile"><table><thead><tr><th>Measure, at 9:10 am</th><th class="n">Value</th></tr></thead><tbody><tr><td>Positions proved and verified</td><td class="n">38,333,116</td></tr><tr><td>Positions settled since, to be verified again at the end</td><td class="n">about 29,300,000</td></tr><tr><td>Black moves settled in position 32, which also closes 31</td><td class="n">10 of 15, 4 of them with the +3 cut; Kc5 also assumes Kd6, see above</td></tr><tr><td>F leaves still to be proved</td><td class="n">963 at most, many of which will not be needed</td></tr></tbody></table></div>
+<p>While studying one move, the prover now assumes that position 32 and the other moves hold. Kc5 went from 352 open positions to zero in under a minute, Kd6 aside. Rd6 restarted from 3 positions instead of 635, and Re6 from 18 instead of 624. This reasoning is valid only if every move closes in the end. The verifier will check the whole set.</p>
+<h3>The real wall: equal endgames</h3>
+<p>With this duplicate work removed, Rd6 and Re6 climbed back to 153 and 167 open positions. This time they are their own endgames. Often it is rook, knight and pawns on each side, or two knights and pawns against rook, knight and pawn.</p>
+<ul><li><strong>Trading rooks during the search:</strong> a natural idea, since a lone knight cannot mate. Test on 45 endgames, two settings: the same 15 close, with no time gained. <strong>Not kept</strong> in the search. It is still used to choose White’s answers.</li>
+<li><strong>Proximity:</strong> prefer moves that lead near positions already proved. Over 140 runs, 38 closed against 33. On the 32 endgames closed by both versions in 30 seconds: 186 s instead of 288. The gain in speed is clear; the gain in number closed may still be luck. The test in real conditions is running.</li></ul>
+<h2>26 December, 11:09 am: where things stand</h2>
+<div class="defile"><table><thead><tr><th>Measure, at 11:09 am</th><th class="n">Value</th></tr></thead><tbody><tr><td>Positions proved and verified</td><td class="n">38,333,116</td></tr><tr><td>Positions settled since, to be verified again at the end</td><td class="n">about 34,000,000</td></tr><tr><td>Black moves settled in position 32, which also closes 31</td><td class="n">9 of 15, 3 of them with the +3 cut; for Kc5, only Kd6 is missing</td></tr><tr><td>F leaves still to be proved</td><td class="n">1,127 at most, many of which will not be needed</td></tr></tbody></table></div>
 <p>The number of open positions rises and falls in waves: opening a large position brings up endgames, which then close. The number of Black moves settled is a better measure of progress. The computer was off on the 25th from 12:20 to 6:25 pm: no result lost, but six hours of computing missed.</p>
 <h2>Next</h2>
 <ol><li>Empty the list, verify everything again and close positions 31 and 32 conditionally.</li><li>Climb to the first move of the model game.</li><li>Prove the F leaves that were set aside.</li><li>Do the same work for Black, against each of White’s 10 first moves.</li></ol>
