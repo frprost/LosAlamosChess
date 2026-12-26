@@ -21,6 +21,7 @@ mkdir remontee && grep -P ' b$' partie-squelette.txt | cut -f4 | sed 's/$/ - - 0
 | `partie.py`, `partie-squelette.txt` | partie modèle jouée par Fairy-Stockfish (révision 4779441, à compiler à part ; `variantes.ini` vient de l’audit de Cunningham, GPL v3) |
 | `remonte.sh`, `etapes.py` | remontée de la partie, tableau des étapes |
 | `petit.cpp`, `affine.sh` | réduction de l'oracle ; essais d'autres réponses blanches |
+| `baby.cpp`, `oracle-blanc.baby` | oracle le plus compact (57 Ko), lu en rejouant depuis le départ ; `baby-oracle-blanc.tar.xz` réunit les données et le lecteur |
 | `coups.cpp`, `oracle-blanc.b5c` | oracle avec les coups seuls (172 Ko) ; `./coups lit oracle-blanc.b5c sortie.bin` le relit depuis le départ et réécrit l'oracle complet |
 | `longue.sh` | longue réduction finale |
 | `exporte.cpp`, `publie.py` | mise au format du vérificateur, chiffres de la page |
@@ -35,3 +36,5 @@ work backwards through the model game, reduce the oracle and replay it with Cunn
 Results: `docs/en/baby.html`. Sizes vary slightly between runs, because the search depends on timing.
 
 `oracle-blanc.b5c` holds the White moves only (172 KB). `./coups lit oracle-blanc.b5c out.bin` replays it from the start and writes the full oracle.
+
+`baby-oracle-blanc.tar.xz` is the smallest version: the moves (57 KB) and the program that replays them.
