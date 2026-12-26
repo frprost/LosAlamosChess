@@ -733,8 +733,16 @@ static int guided(Store& db, Work& tt, const Opt& o, Engine& e, const Board& b, 
 }
 // Dans les finales, les Blancs cherchent à couper l'oracle : éliminer les pions noirs, les attaquer, échanger les tours.
 // Sans pion ni tour, un cavalier seul ne mate pas. y : avant le coup blanc, z : après.
+static bool swaps = false;                              // option echanges 1 : préférer aussi les échanges au-delà de 10 pièces
 static int simplify(const Board& y, const Board& z) {
-    if (z.men() > 10) return 0;
+    if (z.men() > 10) {                                 // milieu de partie : échanger la tour noire, puis le cavalier, évite d'entrer dans des finales immenses
+        if (!swaps) return 0;
+        u64 o = z.occ(); auto fall = [&](int p) { return cnt(y.of(B, p)) > cnt(z.of(B, p)); };
+        int v = fall(R) || fall(Q) ? 20 : fall(N) ? 10 : fall(P) ? 6 : 0;
+        for (u64 s = z.of(W, R); s;) { int f = pop(s); if ((rookA(f, o) & z.of(B, R)) && z.attacked(W, f, o ^ bit(f))) { v += 14; break; } }
+        for (u64 s = z.of(W, N); s;) { int f = pop(s); if ((knightA[f] & z.of(B, N)) && z.attacked(W, f, o ^ bit(f))) { v += 6; break; } }
+        return v;
+    }
     u64 p = z.of(B, P), o = z.occ(), heavy = z.of(B, R) | z.of(B, Q); int before = cnt(y.of(B, P)), v = 0;
     if (cnt(p) < before) v += p ? 8 : 16;
     if (y.of(B, R) | y.of(B, Q)) v += heavy ? 0 : 12;
@@ -1119,7 +1127,7 @@ int main(int c, char** v) {
             else if (k == "bits") o.bits = stoi(x); else if (k == "tt") o.tt = stoi(x); else if (k == "prof") o.depth = stoi(x);
             else if (k == "perte") o.loss = stoi(x); else if (k == "poids") o.heavy = stoi(x);
             else if (k == "passes") o.passes = stoi(x); else if (k == "noeuds") o.nodes = stoull(x);
-            else if (k == "proximite") o.near = stoi(x); else if (k == "continu") o.flow = stoi(x); else if (k == "calme") o.calm = stod(x); else if (k == "positions") o.chain = x; else if (k == "tranche") o.slice = stoi(x); else if (k == "varie") o.vary = stoi(x); else if (k == "graine") o.seed = stoi(x); else if (k == "garde") o.keep = stoi(x); else if (k == "menage") o.clean = stoi(x); else if (k == "moteur") o.engine = x; else if (k == "feuille") o.leaf = stoi(x); else if (k == "guide") o.guide = stoi(x); else if (k == "largeur") o.branch = stoi(x); else if (k == "coupe") o.cut = stoi(x); else if (k == "hash") o.hash = stoi(x); else if (k == "prelude") o.prelude = stoi(x); else if (k == "ouvertes") o.wide = stoi(x); else if (k == "part") o.slot = stod(x); else if (k == "etages") o.levels = stoi(x); else if (k == "reflexion") o.think = stoi(x); else if (k == "debut") o.from = stoi(x); else if (k == "lemme") o.lemma.push_back(x); else if (k == "entree") o.in.push_back(x);
+            else if (k == "proximite") o.near = stoi(x); else if (k == "echanges") swaps = stoi(x); else if (k == "continu") o.flow = stoi(x); else if (k == "calme") o.calm = stod(x); else if (k == "positions") o.chain = x; else if (k == "tranche") o.slice = stoi(x); else if (k == "varie") o.vary = stoi(x); else if (k == "graine") o.seed = stoi(x); else if (k == "garde") o.keep = stoi(x); else if (k == "menage") o.clean = stoi(x); else if (k == "moteur") o.engine = x; else if (k == "feuille") o.leaf = stoi(x); else if (k == "guide") o.guide = stoi(x); else if (k == "largeur") o.branch = stoi(x); else if (k == "coupe") o.cut = stoi(x); else if (k == "hash") o.hash = stoi(x); else if (k == "prelude") o.prelude = stoi(x); else if (k == "ouvertes") o.wide = stoi(x); else if (k == "part") o.slot = stod(x); else if (k == "etages") o.levels = stoi(x); else if (k == "reflexion") o.think = stoi(x); else if (k == "debut") o.from = stoi(x); else if (k == "lemme") o.lemma.push_back(x); else if (k == "entree") o.in.push_back(x);
             else throw runtime_error("option " + k);
         }
         int side = 1; Board root{}; if (!o.fen.empty()) root = Board::parse(o.fen, side);

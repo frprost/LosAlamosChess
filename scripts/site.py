@@ -59,7 +59,7 @@ page('methode.html','Méthode',f'''
 <li><strong>Avis du moteur.</strong> Sinon, le moteur propose plusieurs coups. Le programme retient celui qui tient et qui ajoute le moins de travail : peu de pièces, peu de coups noirs sans réponse, pas de matériel donné.</li>
 <li><strong>Simplifier les finales.</strong> À 10 pièces ou moins, il préfère prendre ou attaquer les derniers pions noirs, et échanger les tours. Sans pion ni tour, un cavalier seul ne mate pas.</li>
 <li><strong>Finales interdites.</strong> Une finale perdante ou trop vaste est évitée, sauf si les Blancs y gagnent.</li>
-<li><strong>Retour en arrière.</strong> Si aucun coup ne tient, la position est écartée après une réflexion plus longue, et le choix précédent est refait.</li></ol>
+<li><strong>Retour en arrière.</strong> Si aucun coup ne tient, ou si le moteur donne un point ou plus aux Noirs, la position est écartée après une réflexion plus longue, et le choix précédent est refait.</li></ol>
 <h2>Couper sur l’avis du moteur : une idée qui a évolué</h2>
 <p>L’idée est simple : si les Blancs ont un net avantage, ils ne perdront pas, donc on peut laisser la branche pour plus tard. Seul le seuil a changé.</p>
 {tab(['Période','Seuil','Pourquoi'],[['Premiers essais','+0,90, puis +0,60','Aller vite : moins de positions à ouvrir. <strong>Abandonné :</strong> l’avantage est trop mince pour s’y fier, et ces feuilles étaient mêlées au reste'],['Nouveau prouveur, 24 décembre','aucun','Tout prouver. C’est ainsi que les 30 premières positions ont été fermées'],['Depuis le 24 décembre au soir','+3','Avancer malgré les positions lourdes. Les feuilles sont marquées F, comptées, et gardées dans des fichiers séparés']])}

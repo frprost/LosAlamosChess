@@ -58,7 +58,7 @@ page('method.html','Method',f'''
 <li><strong>Engine advice.</strong> Otherwise the engine suggests several moves. The program keeps the one that holds and adds the least work: few pieces, few unanswered Black moves, no material given away.</li>
 <li><strong>Simplify endgames.</strong> With 10 pieces or fewer, it prefers to take or attack Black’s last pawns and to exchange rooks. With no pawn and no rook, a lone knight cannot mate.</li>
 <li><strong>Forbidden endgames.</strong> A losing or oversized endgame is avoided, unless White is winning in it.</li>
-<li><strong>Going back.</strong> If no move holds, the position is ruled out after a longer think, and the previous choice is made again.</li></ol>
+<li><strong>Going back.</strong> If no move holds, or if the engine puts Black a point or more ahead, the position is ruled out after a longer think, and the previous choice is made again.</li></ol>
 <h2>Cutting on the engine’s opinion: an idea that evolved</h2>
 <p>The idea is simple: if White is clearly ahead, White will not lose, so the branch can wait. Only the threshold has changed.</p>
 {tab(['Period','Threshold','Why'],[['First trials','+0.90, then +0.60','To go fast: fewer positions to open. <strong>Dropped:</strong> the advantage is too thin to rely on, and those leaves were mixed with the rest'],['New prover, 24 December','none','Prove everything. This is how the first 30 positions were closed'],['Since the evening of 24 December','+3','To move forward despite heavy positions. The leaves are marked F, counted, and kept in separate files']])}
@@ -141,7 +141,7 @@ for n,u,*_ in T:
     bars+=f'<div class="nom">{n}</div><div class="ligne" title="{n}: {nb(u)} useful positions">{seg}<b>{nb(u)}</b></div>'
 page('trials.html','Trials and errors',f'''
 <h1>Trials and errors</h1>
-<p class="chapeau">Twenty-two trials on the same position, in two days. None of them closed. Almost all failed for a precise reason, often a single bad choice or a badly thought-out rule.</p>
+<p class="chapeau">Twenty-two trials on the same position, in two days. None of them closed. The position was proved later, by another method: see the <a href="compute.html">Compute</a> page. Almost all failed for a precise reason, often a single bad choice or a badly thought-out rule.</p>
 <h2>Size when stopped</h2>
 <div class="barres">{bars}</div>
 <p class="legende"><span><i style="background:var(--serie2)"></i>knight lemma</span><span><i style="background:var(--serie)"></i>positions of the trial itself</span></p>

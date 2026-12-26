@@ -3,7 +3,7 @@ def corps(fr, nb, tab, fig):
     PORTE = '3r2/3n2/P3R1/1P2k1/1K3N/6'
     if fr: return f'''
 <h1>Journal</h1>
-<p class="chapeau">Ce qui a été fait, dans l’ordre, avec les échecs. Dernière mise à jour : 26 décembre 2026, 21 h 32.</p>
+<p class="chapeau">Ce qui a été fait, dans l’ordre, avec les échecs. Dernière mise à jour : 26 décembre 2026, 23 h 30.</p>
 <div class="etat"><p><strong>30 positions prouvées sur 48.</strong> La 31<sup>e</sup> n’est pas fermée.</p>
 <p>Prouvé pour de bon : 11 de ses 16 coups noirs. Sous condition, voir plus bas : 15 sur 16. Il manque le coup de cavalier Cc6, qui se réglera avec la position 32.</p></div>
 <h2>22 et 23 décembre : la première méthode</h2>
@@ -133,24 +133,29 @@ def corps(fr, nb, tab, fig):
 <p>axb4 est descendu à 48 positions ouvertes vers 20 h, puis il est remonté à 102. À 20 h 53, Tc1 l’a remplacé. Il est passé de 32 à 16 positions ouvertes, avant de remonter à 92, surtout avec des positions à 12 pièces. b4 n’est pas fermé.</p>
 <p>À 21 h 25, le front a été arrêté : toute la machine prouve directement les 84 positions qui bloquent Tc1, 60 secondes chacune. Ra5 s’était fermé de cette façon.</p>
 <p>Nouvelle règle, décidée à 21 h : quand le moteur donne un point ou plus aux Noirs, et le confirme par une réflexion plus longue, les Blancs essaient un autre coup plus haut. La règle écarte un coup, elle ne prouve rien.</p>
+<h3>b4 mis en pause, Te6 prend la suite</h3>
+<p>Prouver les blocages de Tc1 un par un n’a presque rien donné : aucun sur les 17 premiers. Préférer les échanges au-delà de 10 pièces n’a pas aidé non plus : 60 positions ouvertes après 25 minutes, sans fermeture. À 23 h 15, Tc1 en était à 302.</p>
+<p>La cause est identifiée : 80 des 107 positions alors ouvertes avaient exactement les mêmes pions, presque toujours avec tour et cavalier de chaque côté. Les pièces y tournent longtemps sans rien changer.</p>
+<p>Un nouveau programme traite une telle structure de pions d’un bloc : il suppose que les Blancs tiennent partout, puis retire les positions où un coup noir reste sans réponse. Il a traité 227 millions de positions en 140 secondes. Mais seulement 1,7 % tiennent, car les suites après une prise ou un coup de pion ne sont pas encore prouvées. Les 25 structures les plus utiles sont calculées cette nuit. Ce sont des tables limitées à des pions donnés, faites par nous. Tout résultat passera par le vérificateur.</p>
+<p>À 23 h 20, Te6 a pris les cœurs principaux. Il est reparti à 16 positions ouvertes, contre 138 à sa mise en pause : les positions prouvées pour b4 lui ont servi. Il est vite remonté vers 50, et il n’est pas fermé.</p>
 <h3>Un oracle 43 fois plus petit à ranger</h3>
 <p>L’oracle de l’étape 30 tient maintenant dans 1,58 Mo au lieu de 67,5 Mo de texte. Une compression ordinaire (xz) donne 8,2 Mo. On n’écrit plus les positions, seulement les coups blancs : 2,24 bits par coup choisi. Le lecteur retrouve les positions en jouant tous les coups noirs depuis le départ de l’étape.</p>
 <p>La relecture a rejoué 10,2 millions de coups noirs en 31 secondes, sans mat des Blancs, et le vérificateur a accepté l’oracle réécrit. Un contrôle par un programme indépendant reste à faire. Le fichier et son lecteur sont dans le dossier <code>coups</code> du dépôt. Cela aide à publier, pas à chercher.</p>
 <h3>Une idée essayée, pas encore adoptée</h3>
 <p>Chaque lot de positions attend la plus lente, et des fils restent inoccupés. Une version sans attente a été essayée sur cinq finales : pas de gain net sur ces listes courtes. Elle sera réessayée sur un gros coup.</p>
-<h2>26 décembre à 21 h 32 : où on en est</h2>
-{tab(['Mesure, à 21 h 32','Valeur'],[
+<h2>26 décembre à 23 h 30 : où on en est</h2>
+{tab(['Mesure, à 23 h 30','Valeur'],[
 ['Positions prouvées et vérifiées',nb(38333116)],
-['Positions acquises depuis, à revérifier à la fin','environ '+nb(80900000)],
+['Positions acquises depuis, à revérifier à la fin','environ '+nb(86800000)],
 ['Coups noirs réglés dans la position 32, qui ferme aussi la 31','10 sur 15, dont 4 à +3 près ; pour Rc5, il ne manque que Rd6'],
-['Feuilles F encore à prouver',nb(1397)+' au plus, dont beaucoup ne serviront pas']],(1,))}
+['Feuilles F encore à prouver',nb(1515)+' au plus, dont beaucoup ne serviront pas']],(1,))}
 <p>Le nombre de positions ouvertes monte et descend par vagues : ouvrir une grosse position fait apparaître des finales, qui se ferment ensuite. Le nombre de coups noirs réglés dit mieux le chemin parcouru. L’ordinateur s’est arrêté le 25 de 12 h 20 à 18 h 25 : aucun résultat perdu, mais six heures de calcul en moins.</p>
 <h2>Ensuite</h2>
 <ol><li>Vider la liste, revérifier l’ensemble et fermer les positions 31 et 32 sous condition.</li><li>Remonter jusqu’au premier coup de la partie modèle.</li><li>Prouver les feuilles F mises de côté.</li><li>Faire le même travail pour les Noirs, contre chacun des 10 premiers coups blancs.</li></ol>
 '''
     return f'''
 <h1>Log</h1>
-<p class="chapeau">What was done, in order, failures included. Last update: 26 December 2026, 9:32 pm.</p>
+<p class="chapeau">What was done, in order, failures included. Last update: 26 December 2026, 11:30 pm.</p>
 <div class="etat"><p><strong>30 of 48 positions proved.</strong> The 31st is not closed.</p>
 <p>Proved outright: 11 of its 16 Black moves. Conditionally, see below: 15 of 16. The missing one is the knight move Nc6, which will be settled together with position 32.</p></div>
 <h2>22 and 23 December: the first method</h2>
@@ -280,17 +285,22 @@ def corps(fr, nb, tab, fig):
 <p>axb4 fell to 48 open positions around 8 pm, then climbed back to 102. At 8:53 pm, Rc1 replaced it. It went from 32 to 16 open positions, then up to 92, mostly with 12-piece positions. b4 is not closed.</p>
 <p>At 9:25 pm, the front was stopped: the whole machine now proves the 84 positions that block Rc1 directly, 60 seconds each. Ka5 had closed this way.</p>
 <p>A new rule, decided at 9 pm: when the engine gives Black a point or more, and a longer search confirms it, White tries another move higher up. The rule discards a move; it proves nothing.</p>
+<h3>b4 on hold, Re6 takes over</h3>
+<p>Proving Rc1’s blockers one by one gave almost nothing: none of the first 17. Preferring exchanges above 10 pieces did not help either: 60 open positions after 25 minutes, not closed. At 11:15 pm, Rc1 stood at 302.</p>
+<p>The cause is known: 80 of the 107 positions open at the time had exactly the same pawns, almost always with rook and knight on each side. The pieces can move around for a long time without changing anything.</p>
+<p>A new program handles such a pawn structure as one block: it assumes that White holds everywhere, then removes the positions where a Black move has no answer. It went through 227 million positions in 140 seconds. But only 1.7% hold, because what follows a capture or a pawn move is not proved yet. The 25 most useful structures are being computed tonight. These are tables limited to given pawns, made by us. Every result will go through the verifier.</p>
+<p>At 11:20 pm, Re6 took the main cores. It restarted with 16 open positions, against 138 when it was put on hold: the positions proved for b4 helped it. It soon climbed back to about 50, and it is not closed.</p>
 <h3>An oracle 43 times smaller to store</h3>
 <p>The oracle of step 30 now fits in 1.58 MB instead of 67.5 MB of text. Ordinary compression (xz) gives 8.2 MB. Positions are no longer written, only White’s moves: 2.24 bits per chosen move. The reader finds the positions again by playing every Black move from the start of the step.</p>
 <p>The replay went through 10.2 million Black moves in 31 seconds with no mate of White, and the verifier accepted the rewritten oracle. A check by an independent program is still to be done. The file and its reader are in the <code>coups</code> folder of the repository. This helps publishing, not searching.</p>
 <h3>An idea tried, not adopted yet</h3>
 <p>Each batch of positions waits for its slowest one, which leaves threads idle. A version without this wait was tried on five endgames: no clear gain on such short lists. It will be tried again on a large move.</p>
-<h2>26 December, 9:32 pm: where things stand</h2>
-{tab(['Measure, at 9:32 pm','Value'],[
+<h2>26 December, 11:30 pm: where things stand</h2>
+{tab(['Measure, at 11:30 pm','Value'],[
 ['Positions proved and verified',nb(38333116)],
-['Positions settled since, to be verified again at the end','about '+nb(80900000)],
+['Positions settled since, to be verified again at the end','about '+nb(86800000)],
 ['Black moves settled in position 32, which also closes 31','10 of 15, 4 of them with the +3 cut; for Kc5, only Kd6 is missing'],
-['F leaves still to be proved',nb(1397)+' at most, many of which will not be needed']],(1,))}
+['F leaves still to be proved',nb(1515)+' at most, many of which will not be needed']],(1,))}
 <p>The number of open positions rises and falls in waves: opening a large position brings up endgames, which then close. The number of Black moves settled is a better measure of progress. The computer was off on the 25th from 12:20 to 6:25 pm: no result lost, but six hours of computing missed.</p>
 <h2>Next</h2>
 <ol><li>Empty the list, verify everything again and close positions 31 and 32 conditionally.</li><li>Climb to the first move of the model game.</li><li>Prove the F leaves that were set aside.</li><li>Do the same work for Black, against each of White’s 10 first moves.</li></ol>
