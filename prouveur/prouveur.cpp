@@ -4,12 +4,14 @@
 //   prouveur prouve SORTIE.set [option valeur]... fen FEN     options : fils secondes lemme noeuds bits
 //   prouveur coups  PREFIXE   [option valeur]... fen FEN       un oracle par coup noir
 //   prouveur chaine PREFIXE   [option valeur]... positions FICHIER   une position apres l'autre, en gardant tout
+//   prouveur lot    SORTIE.set [option valeur]... positions FICHIER   chaque position à son tour, écrit les nouvelles preuves
 //   prouveur reduit SORTIE.set [passes N] entree A.set [entree B.set]... fen FEN
 //   prouveur verifie A.set [fen FEN]
 //   prouveur front  NOM       [option valeur]... lemme BASE.set fen FEN
 //       étudie ensemble toutes les positions qui dépendent les unes des autres ; état dans NOM.front, .acquis, .bannies, .finales
 //   option coupe N : une position jugée à +N centipions ou plus par le moteur devient une feuille « F » à finir.
 //       Le résultat est alors conditionnel, ce n'est pas une preuve ; sans l'option, une base contenant des F est refusée.
+//   option proximite 1 : préférer les coups blancs proches de positions déjà prouvées (ordre des coups seulement)
 //   prouveur cles A.set                                        contrôle du codage des positions
 // Mémoire : bits N (table de 2^N cases au plus, 16 octets par case ; elle grandit selon le besoin),
 //   menage P (nettoyage au-delà de P % quand la table ne peut plus grandir), garde N (finales de N pièces ou moins).
@@ -152,7 +154,7 @@ static const int val[6] = {1, 3, 5, 9, 0, 0};
 static int material(const Board& b, int u) { int v = 0; for (int p = 0; p < 4; p++) v += val[p] * cnt(b.of(u, p)); return v; }
 
 // quiet : plusieurs recherches en même temps, donc pas d'affichage et pas de changement de taille de la table.
-struct Opt { bool quiet = false; int threads = 4, seconds = 300, bits = 28, tt = 26, depth = 1500, loss = 3, heavy = 1, passes = 20; u64 nodes = ~0ULL; vector<string> lemma, in; string fen, chain; int wide = 3; double slot = 60; int tries = 2; string out; int hash = 1024, prelude = 30000, cut = 0; int leaf = 20, guide = 7200, branch = 3, levels = 4, think = 2000; string engine; int from = 1, keep = 5, clean = 50, slice = 0, vary = 0, noise = 3, seed = 1; };
+struct Opt { bool quiet = false, near = false; int threads = 4, seconds = 300, bits = 28, tt = 26, depth = 1500, loss = 3, heavy = 1, passes = 20; u64 nodes = ~0ULL; vector<string> lemma, in; string fen, chain; int wide = 3; double slot = 60; int tries = 2; string out; int hash = 1024, prelude = 30000, cut = 0; int leaf = 20, guide = 7200, branch = 3, levels = 4, think = 2000; string engine; int from = 1, keep = 5, clean = 50, slice = 0, vary = 0, noise = 3, seed = 1; };
 
 // Positions admises provisoirement par le mode guidé : celles en cours d'étude (étage i, valeur i) et celles
 // qui en dépendent (valeur : le plus haut étage dont elles dépendent). Lecture seule pendant une recherche.
@@ -162,6 +164,29 @@ struct Loan {
     void drop(size_t m) { while (stack.size() > m) { low.erase(stack.back()); stack.pop_back(); } }
     void add(const Key& k, int v) { auto [it, fresh] = low.emplace(k, v); if (fresh) stack.push_back(k); else it->second = min(it->second, v); }
 };
+// Proximité (option proximite 1) : préférer les coups blancs qui mènent près de positions déjà prouvées. Compteurs par structure de pions
+// et matériel, puis par pièce blanche sur sa case. Ils ne changent que l'ordre des coups : une position proche n'est jamais une preuve.
+struct Near {
+    static constexpr int BITS = 24;
+    unique_ptr<atomic<unsigned>[]> t;
+    bool on() const { return bool(t); }
+    void open() { t.reset(new atomic<unsigned>[size_t(1) << BITS]()); }
+    template <class F> static void each(const Key& k, F f) {
+        Board b = Board::from(k); u64 w = b.c[W], x = b.c[B], m = 0;
+        auto mix = [](u64 h, u64 v) { h = (h ^ v) * 0x9e3779b97f4a7c15ULL; return h ^ h >> 29; };
+        for (int p = N; p < K; p++) m = m * 64 + 8 * cnt(x & b.a[p]) + cnt(w & b.a[p]);
+        u64 h = mix(mix(mix(1, b.a[P] & w), b.a[P] & x), m);
+        f(size_t(mix(h, 99) >> (64 - BITS)), true);
+        for (int p = N; p <= K; p++) for (u64 y = w & b.a[p]; y;) { int q = pop(y); f(size_t(mix(h, 100 + 64 * p + q) >> (64 - BITS)), false); }
+    }
+    void add(const Key& k) { each(k, [&](size_t i, bool) { t[i].fetch_add(1, memory_order_relaxed); }); }
+    int score(const Key& k) const {
+        int all = 0, sum = 0, n = 0;
+        each(k, [&](size_t i, bool root) { unsigned c = t[i].load(memory_order_relaxed); int l = c ? 32 - __builtin_clz(c) : 0; if (root) all = l; else { sum += l; n++; } });
+        return (all + 2 * sum / n) / 3;                 // n >= 1 : le roi blanc
+    }
+};
+static Near nearby;
 struct Prover {
     struct Pend { Key k; };
     struct Seg { size_t start; int low; };
@@ -177,7 +202,7 @@ struct Prover {
     static constexpr PN YES{0, INF}, NO{INF, 0};
 
     void cut(size_t m, bool commit) {
-        while (pend.size() > m) { if (commit) db.add(pend.back()); pendAt.erase(pend.back()); pend.pop_back(); }
+        while (pend.size() > m) { if (commit && db.add(pend.back()) && nearby.on() && pend.back().side() == B) nearby.add(pend.back()); pendAt.erase(pend.back()); pend.pop_back(); }
         while (!seg.empty() && seg.back().start >= m) seg.pop_back();
     }
     int lowOf(const Key& k) {
@@ -216,7 +241,7 @@ struct Prover {
         Res r = side ? black(b, k, h, pt, dt) : white(b, k, h, pt, dt);
         active.erase(k);
         if (r.v.p) { cut(base, false); tt.put(k.hash(), r.v.d ? r.v : NO, nodes - n0 + 1); }
-        else if (r.need >= h) { cut(base, true); db.add(k); r.need = INT_MAX; }
+        else if (r.need >= h) { cut(base, true); if (db.add(k) && nearby.on() && side == B) nearby.add(k); r.need = INT_MAX; }
         else {
             pendAt.emplace(k, pend.size()); pend.push_back(k);
             while (!seg.empty() && seg.back().start >= base) seg.pop_back();
@@ -261,6 +286,7 @@ struct Prover {
                 }
                 if (dead) { tt.put(x.k.hash(), NO, 1); continue; }
                 x.v = guessBlack(x.z, nr, open);
+                if (nearby.on()) x.v.p = PN32(max(1, int(x.v.p) - nearby.score(x.k)));
             }
             if (!x.v.d) continue;
             c[m++] = x;
@@ -403,17 +429,24 @@ struct Policy {
 static bool verify(Store& s, const vector<Key>& keys, const Board* root) {
     u64 bad = 0, replies = 0;
     if (root && !s.has(root->key(B))) { cout << "racine absente" << endl; return false; }
-    for (auto& k : keys) {
-        if (!leaves.empty() && leaves.count(k)) continue;
-        Board b = Board::from(k); Move l[256], w[256]; int n = b.gen(B, l);
-        for (int i = 0; i < n; i++) {
-            Board y = b.play(B, l[i]); replies++;
-            if (harmless(y)) continue;
-            int m = y.gen(W, w); bool ok = !m && !y.check(W);
-            for (int j = 0; j < m && !ok; j++) { Board z = y.play(W, w[j]); ok = harmless(z) || !z.any(B) || s.has(z.key(B)); }
-            if (!ok && bad++ < 5) cout << "NON COUVERT " << b.fen(B) << " " << name(l[i]) << endl;
-        }
-    }
+    // Contrôle en parallèle ; chaque coup noir sans réponse est écrit dans verifie-erreurs.txt si la variable ERREURS donne un nom de fichier.
+    { atomic<size_t> next{0}; atomic<u64> nb{0}, nr{0}; mutex mu; vector<thread> th; ofstream log; if (const char* f = getenv("ERREURS")) log.open(f);
+      for (unsigned t = 0; t < max(1u, thread::hardware_concurrency() / 2); t++) th.emplace_back([&] {
+          u64 r = 0;
+          for (size_t from; (from = next.fetch_add(4096)) < keys.size();) for (size_t q = from; q < min(keys.size(), from + 4096); q++) {
+              const Key& k = keys[q]; if (!leaves.empty() && leaves.count(k)) continue;
+              Board b = Board::from(k); Move l[256], w[256]; int n = b.gen(B, l);
+              for (int i = 0; i < n; i++) {
+                  Board y = b.play(B, l[i]); r++;
+                  if (harmless(y)) continue;
+                  int m = y.gen(W, w); bool ok = !m && !y.check(W);
+                  for (int j = 0; j < m && !ok; j++) { Board z = y.play(W, w[j]); ok = harmless(z) || !z.any(B) || s.has(z.key(B)); }
+                  if (!ok) { lock_guard<mutex> g(mu); if (nb++ < 5) cout << "NON COUVERT " << b.fen(B) << " " << name(l[i]) << endl; if (log) log << b.fen(B) << " " << name(l[i]) << "\n"; }
+              }
+          }
+          nr += r; });
+      for (auto& x : th) x.join();
+      bad = nb; replies = nr; }
     if (!leaves.empty()) cout << "SOUS CONDITION : " << leaves.size() << " feuilles a finir" << endl;
     cout << "verifie " << keys.size() << " positions " << replies << " coups noirs " << bad << " erreurs" << endl;
     return !bad;
@@ -712,7 +745,7 @@ static int front(Store& db, Work& tt, const Opt& o, Engine& e, const Board* root
     unordered_set<Key, KeyHash> fine; { ifstream f(out + ".gains"); while (getline(f, l)) if (l.size() > 9) fine.insert(Board::parse(l, sd).key(B)); }
     auto barred = [&](const Key& k) { return banned.count(k) || (!classes.empty() && !fine.count(k) && classes.count(ending(k))); };
     { ifstream f(out + ".bannies"); while (getline(f, l)) if (l.size() > 9) banned.insert(Board::parse(l, sd).key(B)); }
-    size_t sure = 0; { ifstream f(out + ".acquis"); while (getline(f, l)) if (l.size() > 9) { Key k = Board::parse(l.substr(2), sd).key(B); sure += base.add(k); if (base.full) base.fit(base.bits + 1); db.add(k); if (db.full) db.fit(db.bits + 1); } }
+    size_t sure = 0; { ifstream f(out + ".acquis"); while (getline(f, l)) if (l.size() > 9) { Key k = Board::parse(l.substr(2), sd).key(B); if (base.add(k)) { sure++; if (nearby.on()) nearby.add(k); } if (base.full) base.fit(base.bits + 1); db.add(k); if (db.full) db.fit(db.bits + 1); } }
     // SORTIE.coupes : positions admises sur l'avis du moteur (option coupe), feuilles F à finir plus tard.
     size_t cuts = 0;
     auto admit = [&](const Key& k, int score) { base.add(k); if (base.full) base.fit(base.bits + 1); db.add(k); if (db.full) db.fit(db.bits + 1); leaves[k] = score; cuts++; };
@@ -964,7 +997,7 @@ int main(int c, char** v) {
             else if (k == "bits") o.bits = stoi(x); else if (k == "tt") o.tt = stoi(x); else if (k == "prof") o.depth = stoi(x);
             else if (k == "perte") o.loss = stoi(x); else if (k == "poids") o.heavy = stoi(x);
             else if (k == "passes") o.passes = stoi(x); else if (k == "noeuds") o.nodes = stoull(x);
-            else if (k == "positions") o.chain = x; else if (k == "tranche") o.slice = stoi(x); else if (k == "varie") o.vary = stoi(x); else if (k == "graine") o.seed = stoi(x); else if (k == "garde") o.keep = stoi(x); else if (k == "menage") o.clean = stoi(x); else if (k == "moteur") o.engine = x; else if (k == "feuille") o.leaf = stoi(x); else if (k == "guide") o.guide = stoi(x); else if (k == "largeur") o.branch = stoi(x); else if (k == "coupe") o.cut = stoi(x); else if (k == "hash") o.hash = stoi(x); else if (k == "prelude") o.prelude = stoi(x); else if (k == "ouvertes") o.wide = stoi(x); else if (k == "part") o.slot = stod(x); else if (k == "etages") o.levels = stoi(x); else if (k == "reflexion") o.think = stoi(x); else if (k == "debut") o.from = stoi(x); else if (k == "lemme") o.lemma.push_back(x); else if (k == "entree") o.in.push_back(x);
+            else if (k == "proximite") o.near = stoi(x); else if (k == "positions") o.chain = x; else if (k == "tranche") o.slice = stoi(x); else if (k == "varie") o.vary = stoi(x); else if (k == "graine") o.seed = stoi(x); else if (k == "garde") o.keep = stoi(x); else if (k == "menage") o.clean = stoi(x); else if (k == "moteur") o.engine = x; else if (k == "feuille") o.leaf = stoi(x); else if (k == "guide") o.guide = stoi(x); else if (k == "largeur") o.branch = stoi(x); else if (k == "coupe") o.cut = stoi(x); else if (k == "hash") o.hash = stoi(x); else if (k == "prelude") o.prelude = stoi(x); else if (k == "ouvertes") o.wide = stoi(x); else if (k == "part") o.slot = stod(x); else if (k == "etages") o.levels = stoi(x); else if (k == "reflexion") o.think = stoi(x); else if (k == "debut") o.from = stoi(x); else if (k == "lemme") o.lemma.push_back(x); else if (k == "entree") o.in.push_back(x);
             else throw runtime_error("option " + k);
         }
         int side = 1; Board root{}; if (!o.fen.empty()) root = Board::parse(o.fen, side);
@@ -980,6 +1013,7 @@ int main(int c, char** v) {
         if (op == "reduit") {
             Index p = reduce(db, {root.key(side)}, o.passes, true); return finish(p);
         }
+        if (o.near) { double t = now(); nearby.open(); db.each([&](const Key& k) { if (k.side() == B) nearby.add(k); }); cout << "proximite : compteurs remplis en " << now() - t << " s" << endl; }
         Work tt(o.tt);
         Roots kept;
         auto run = [&](const Board& b, int sd, const string& label) {
@@ -1006,6 +1040,13 @@ int main(int c, char** v) {
             cout << good << " coups noirs prouves sur " << n << endl;
             dump(db, out);
             return good != n;
+        }
+        if (op == "lot") {                             // lot SORTIE ... positions FICHIER : chaque position à son tour, sans s'arrêter aux échecs
+            Store old(db.bits); db.each([&](const Key& k) { if (k.side() == B) { old.add(k); if (old.full) old.fit(old.bits + 1); } });
+            auto fresh = [&] { { ofstream g(out + ".tmp"); db.each([&](const Key& k) { if (k.side() == B && !old.has(k)) put(g, k); }); } rename((out + ".tmp").c_str(), out.c_str()); };
+            ifstream f(o.chain); string l; int i = 0, ok = 0;
+            while (getline(f, l)) { if (l.empty()) continue; int sd; Board b = Board::parse(l, sd); ok += run(b, sd, to_string(++i) + " " + l) == 1; if (i % 5 == 0) fresh(); }
+            fresh(); cout << "lot : " << ok << " prouvees sur " << i << endl; return 0;
         }
         if (op == "chaine") {                          // chaine PREFIXE ... positions FICHIER
             unique_ptr<Engine> adviser; if (!o.engine.empty()) adviser.reset(new Engine(o.engine, o.hash));

@@ -26,13 +26,14 @@ while [ -n "$reste" ]; do
     taskset -c 0-4,8-12 ../../prouveur/front.sh $n base3.set "$f b - - 0 1" 12 $budget > front-e32.log 2>&1; r=$?
     tail -n +$((k+1)) $n.coupes >> e32.coupes
     echo "$(date +%H:%M:%S) $c : code $r | $(grep -aE 'FRONT FERME|racine sans|ERREUR|^arret' front-e32.log | tail -1 | cut -c1-120)"
-    # Temps écoulé : on prolonge le même coup tant que sa liste finit à 10 % au moins sous son maximum des dix dernières minutes.
+    # Temps écoulé : on prolonge le même coup tant que la moyenne de sa liste sur les 7 dernières minutes est 10 % au moins sous celle des 12 minutes d'avant.
     if [ $r = 1 ] && b=$(grep 'par pieces' front-e32.log | python3 -c "
 import sys,re
 L=[(int(l.split()[0]),sum(int(x) for x in re.findall(r' \d+:(\d+)',l.split('par pieces')[1]))) for l in sys.stdin]
-win=[n for t,n in L if t>=L[-1][0]-600] if L else [0]
-print(max(win),win[-1])
-sys.exit(0 if win[-1]<0.9*max(win) else 1)"); then echo "$(date +%H:%M:%S) $c : baisse ($b), on prolonge"; continue; fi
+e=L[-1][0] if L else 0; m=lambda v: sum(v)/len(v) if v else 0
+a=m([n for t,n in L if e-1200<=t<e-450]); b=m([n for t,n in L if t>=e-450])
+print(round(a),round(b))
+sys.exit(0 if b<0.9*a else 1)"); then echo "$(date +%H:%M:%S) $c : baisse ($b), on prolonge"; continue; fi
     case $r in 0) fermes="$fermes $c";; 1) suite="$suite $c";; 2) echo "$c : ECHEC, changer de reponse";; *) echo "arret inattendu $r"; exit $r;; esac
     break; done
   done

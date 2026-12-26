@@ -19,7 +19,7 @@
 <h2>The current rules for White</h2>
 <p>The prover keeps a list of positions that White is assumed to hold, and looks for an answer to every Black move:</p>
 <ol><li><strong>Game over, or position already proved.</strong> Mate, stalemate, Black without mating material, or a return into the oracle: nothing to add.</li>
-<li><strong>Direct proof.</strong> The prover searches on its own, without the engine: 3 seconds, or 30 seconds with 10 pieces or fewer.</li>
+<li><strong>Direct proof.</strong> The prover searches on its own, without the engine: 3 seconds, or 30 seconds with 10 pieces or fewer. It first tries the White moves that lead near positions already proved. This changes the order of the attempts, never what counts as proof.</li>
 <li><strong>Engine advice.</strong> Otherwise the engine suggests several moves. The program keeps the one that holds and adds the least work: few pieces, few unanswered Black moves, no material given away.</li>
 <li><strong>Simplify endgames.</strong> With 10 pieces or fewer, it prefers to take or attack Black’s last pawns and to exchange rooks. With no pawn and no rook, a lone knight cannot mate.</li>
 <li><strong>Forbidden endgames.</strong> A losing or oversized endgame is avoided, unless White is winning in it.</li>

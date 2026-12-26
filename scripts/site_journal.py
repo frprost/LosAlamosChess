@@ -3,7 +3,7 @@ def corps(fr, nb, tab, fig):
     PORTE = '3r2/3n2/P3R1/1P2k1/1K3N/6'
     if fr: return f'''
 <h1>Journal</h1>
-<p class="chapeau">Ce qui a été fait, dans l’ordre, avec les échecs. Dernière mise à jour : 26 décembre 2026, 11 h 09.</p>
+<p class="chapeau">Ce qui a été fait, dans l’ordre, avec les échecs. Dernière mise à jour : 26 décembre 2026, 13 h 09.</p>
 <div class="etat"><p><strong>30 positions prouvées sur 48.</strong> La 31<sup>e</sup> n’est pas fermée.</p>
 <p>Prouvé pour de bon : 11 de ses 16 coups noirs. Sous condition, voir plus bas : 15 sur 16. Il manque le coup de cavalier Cc6, qui se réglera avec la position 32.</p></div>
 <h2>22 et 23 décembre : la première méthode</h2>
@@ -111,20 +111,24 @@ def corps(fr, nb, tab, fig):
 <h3>Le vrai mur : des finales égales</h3>
 <p>Une fois ce doublon supprimé, Td6 et Te6 ont remonté à 153 et 167 positions ouvertes. Cette fois, ce sont leurs propres finales. Souvent, il s’agit de tour, cavalier et pions de chaque côté, ou de deux cavaliers et pions contre tour, cavalier et pion.</p>
 <ul><li><strong>Échanger les tours pendant la recherche :</strong> idée naturelle, car un cavalier seul ne mate pas. Essai sur 45 finales, deux dosages : les mêmes 15 finales se ferment, sans gain de temps. <strong>Non retenue</strong> dans la recherche. Elle reste utilisée pour choisir les réponses blanches.</li>
-<li><strong>Proximité :</strong> préférer les coups qui mènent près de positions déjà prouvées. Sur 140 passages, 38 fermetures contre 33. Sur les 32 finales fermées par les deux versions en 30 secondes : 186 s au lieu de 288. Le gain de vitesse est net, celui en nombre de fermetures peut encore être dû au hasard. L’essai en conditions réelles est en cours.</li></ul>
-<h2>26 décembre à 11 h 09 : où on en est</h2>
-{tab(['Mesure, à 11 h 09','Valeur'],[
+<li><strong>Proximité :</strong> préférer les coups qui mènent près de positions déjà prouvées. Sur 140 passages, 38 fermetures contre 33. Sur les 32 finales fermées par les deux versions en 30 secondes : 186 s au lieu de 288. Le gain de vitesse est net, celui en nombre de fermetures peut encore être dû au hasard. Essai en conditions réelles, dix minutes sur Td6 : 130 positions ouvertes au lieu de 147, et environ 1,07 million de positions prouvées au lieu de 0,85. L’essai avec proximité a duré 8 % de plus. <strong>Adoptée</strong> à 11 h 50.</li></ul>
+<h3>Une fausse alerte utile</h3>
+<p>Avant d’adopter la proximité, nous avons relu 75 millions de positions. Le vérificateur a trouvé 64 coups noirs sans réponse. La cause : 97 positions encore à finir, ouvertes par l’étude des autres coups, manquaient dans la liste de contrôle. Une fois ajoutées, il n’y a plus aucune erreur sur 345 millions de coups noirs. Le résultat reste conditionnel, avec 1&nbsp;165 positions à finir. Le vérificateur travaille maintenant sur plusieurs cœurs : trois minutes au lieu d’environ quinze.</p>
+<h3>Ra5, le coup le plus proche de se fermer</h3>
+<p>Ra5 est passé de 212 positions ouvertes à 35, puis il est remonté vers 57. Le vérificateur a donné la liste exacte de ce qui le bloque : 77 positions, presque toutes avec une tour et un cavalier de chaque côté, et des pions presque tous bloqués. Elles passent une par une sur les cœurs libres.</p>
+<h2>26 décembre à 13 h 09 : où on en est</h2>
+{tab(['Mesure, à 13 h 09','Valeur'],[
 ['Positions prouvées et vérifiées',nb(38333116)],
-['Positions acquises depuis, à revérifier à la fin','environ '+nb(34000000)],
+['Positions acquises depuis, à revérifier à la fin','environ '+nb(40600000)],
 ['Coups noirs réglés dans la position 32, qui ferme aussi la 31','9 sur 15, dont 3 à +3 près ; pour Rc5, il ne manque que Rd6'],
-['Feuilles F encore à prouver',nb(1127)+' au plus, dont beaucoup ne serviront pas']],(1,))}
+['Feuilles F encore à prouver',nb(1159)+' au plus, dont beaucoup ne serviront pas']],(1,))}
 <p>Le nombre de positions ouvertes monte et descend par vagues : ouvrir une grosse position fait apparaître des finales, qui se ferment ensuite. Le nombre de coups noirs réglés dit mieux le chemin parcouru. L’ordinateur s’est arrêté le 25 de 12 h 20 à 18 h 25 : aucun résultat perdu, mais six heures de calcul en moins.</p>
 <h2>Ensuite</h2>
 <ol><li>Vider la liste, revérifier l’ensemble et fermer les positions 31 et 32 sous condition.</li><li>Remonter jusqu’au premier coup de la partie modèle.</li><li>Prouver les feuilles F mises de côté.</li><li>Faire le même travail pour les Noirs, contre chacun des 10 premiers coups blancs.</li></ol>
 '''
     return f'''
 <h1>Log</h1>
-<p class="chapeau">What was done, in order, failures included. Last update: 26 December 2026, 11:09 am.</p>
+<p class="chapeau">What was done, in order, failures included. Last update: 26 December 2026, 1:09 pm.</p>
 <div class="etat"><p><strong>30 of 48 positions proved.</strong> The 31st is not closed.</p>
 <p>Proved outright: 11 of its 16 Black moves. Conditionally, see below: 15 of 16. The missing one is the knight move Nc6, which will be settled together with position 32.</p></div>
 <h2>22 and 23 December: the first method</h2>
@@ -232,13 +236,17 @@ def corps(fr, nb, tab, fig):
 <h3>The real wall: equal endgames</h3>
 <p>With this duplicate work removed, Rd6 and Re6 climbed back to 153 and 167 open positions. This time they are their own endgames. Often it is rook, knight and pawns on each side, or two knights and pawns against rook, knight and pawn.</p>
 <ul><li><strong>Trading rooks during the search:</strong> a natural idea, since a lone knight cannot mate. Test on 45 endgames, two settings: the same 15 close, with no time gained. <strong>Not kept</strong> in the search. It is still used to choose White’s answers.</li>
-<li><strong>Proximity:</strong> prefer moves that lead near positions already proved. Over 140 runs, 38 closed against 33. On the 32 endgames closed by both versions in 30 seconds: 186 s instead of 288. The gain in speed is clear; the gain in number closed may still be luck. The test in real conditions is running.</li></ul>
-<h2>26 December, 11:09 am: where things stand</h2>
-{tab(['Measure, at 11:09 am','Value'],[
+<li><strong>Proximity:</strong> prefer moves that lead near positions already proved. Over 140 runs, 38 closed against 33. On the 32 endgames closed by both versions in 30 seconds: 186 s instead of 288. The gain in speed is clear; the gain in number closed may still be luck. Test in real conditions, ten minutes on Rd6: 130 open positions instead of 147, and about 1.07 million positions proved instead of 0.85. The run with proximity lasted 8% longer. <strong>Adopted</strong> at 11:50 am.</li></ul>
+<h3>A useful false alarm</h3>
+<p>Before adopting proximity, we checked 75 million positions again. The verifier found 64 Black moves without an answer. The cause: 97 positions still to be finished, opened while studying the other moves, were missing from the list being checked. Once added, there is no error left over 345 million Black moves. The result is still conditional, with 1,165 positions to finish. The verifier now runs on several cores: three minutes instead of about fifteen.</p>
+<h3>Ka5, the move closest to closing</h3>
+<p>Ka5 went from 212 open positions down to 35, then back up to about 57. The verifier gave the exact list of what blocks it: 77 positions, almost all with a rook and a knight on each side and nearly every pawn blocked. They are being tried one by one on the free cores.</p>
+<h2>26 December, 1:09 pm: where things stand</h2>
+{tab(['Measure, at 1:09 pm','Value'],[
 ['Positions proved and verified',nb(38333116)],
-['Positions settled since, to be verified again at the end','about '+nb(34000000)],
+['Positions settled since, to be verified again at the end','about '+nb(40600000)],
 ['Black moves settled in position 32, which also closes 31','9 of 15, 3 of them with the +3 cut; for Kc5, only Kd6 is missing'],
-['F leaves still to be proved',nb(1127)+' at most, many of which will not be needed']],(1,))}
+['F leaves still to be proved',nb(1159)+' at most, many of which will not be needed']],(1,))}
 <p>The number of open positions rises and falls in waves: opening a large position brings up endgames, which then close. The number of Black moves settled is a better measure of progress. The computer was off on the 25th from 12:20 to 6:25 pm: no result lost, but six hours of computing missed.</p>
 <h2>Next</h2>
 <ol><li>Empty the list, verify everything again and close positions 31 and 32 conditionally.</li><li>Climb to the first move of the model game.</li><li>Prove the F leaves that were set aside.</li><li>Do the same work for Black, against each of White’s 10 first moves.</li></ol>
