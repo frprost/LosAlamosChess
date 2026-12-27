@@ -4,7 +4,7 @@
 <header><nav><span class="titre">Solving Los Alamos chess</span><a href="index.html">Home</a><a href="method.html">Method</a><a href="sizes.html">Sizes</a><a href="trials.html">Trials and errors</a><a href="compute.html">Compute</a><a href="baby.html">Baby 5x5</a><a href="gardner.html">Gardner 5x5</a><a href="log.html" aria-current=page>Log</a><a href="../journal.html" lang="fr">Français</a></nav></header>
 <main>
 <h1>Log</h1>
-<p class="chapeau">What was done, in order, failures included. Last update: 27 December 2026, 10 pm.</p>
+<p class="chapeau">What was done, in order, failures included. Last update: 28 December 2026, midnight.</p>
 <div class="etat"><p><strong>30 of 48 positions proved.</strong> The 31st is not closed.</p>
 <p>Proved outright: 11 of its 16 Black moves. Conditionally, see below: 15 of 16. The missing one is the knight move Nc6, which will be settled together with position 32.</p></div>
 <h2>22 and 23 December: the first method</h2>
@@ -189,9 +189,14 @@
 <h3>One position at a time, with almost the whole machine</h3>
 <p>At 8:46 pm, Re6 still had 129 open positions, and the analysis no longer showed a bad move to correct. So the usual run was stopped, and 84 of these positions, with 8 to 14 pieces, were taken one by one: 45 seconds each, on seven of the eight cores.</p>
 <p>50 were proved conditionally, and a full check found no error. When the usual run resumed, only 9 positions were open: proving a large position also settles the endgames that depended on it.</p>
-<p><strong>Re6 is still not closed.</strong> Those 9 positions led into a branch that had been little explored, with almost all the pieces on the board. At 10:07 pm the list was back up to 94. Another pass of the same kind is running.</p>
-<h2>27 December, 10 pm: where things stand</h2>
-<div class="defile"><table><thead><tr><th>Measure, at 10 pm</th><th class="n">Value</th></tr></thead><tbody><tr><td>Positions proved and verified</td><td class="n">38,333,116</td></tr><tr><td>Positions settled since, to be verified again at the end</td><td class="n">about 173,900,000</td></tr><tr><td>Black moves settled in position 32, which also closes 31</td><td class="n">10 of 15, 4 of them with the +3 cut; for Kc5, only Kd6 is missing</td></tr><tr><td>F leaves still to be proved</td><td class="n">3,009 at most, many of which will not be needed</td></tr></tbody></table></div>
+<p><strong>Re6 is still not closed.</strong> Those 9 positions led into a branch that had been little explored, with almost all the pieces on the board. At 10:07 pm the list was back up to 94. Another pass of the same kind followed.</p>
+<h3>11 pm: a door our search had missed</h3>
+<p>The next pass proved 64 positions out of 94, still conditionally. When the usual run resumed, 20 were left, then the list climbed back to 62. A separate review, with another program, then found one more door: White was following Nd4, scored 0 by the engine, while Re1 is worth +1.15. That single move controlled 78 of the 93 positions that still had no proved answer.</p>
+<p><strong>Two mistakes corrected along the way.</strong> The search for missed wins was skipped when the working file grew too large, which is when it would have helped most. And the review first suggested another move, which in fact lost a piece: each suggested move is now played and evaluated again before it is accepted.</p>
+<table><tr><th>End of Re6’s turn</th><th>Open positions</th><th>With 13 pieces or more</th></tr><tr><td>10:07 pm</td><td>94</td><td>63</td></tr><tr><td>11:47 pm</td><td>73</td><td>9</td></tr></table>
+<p>Re6 is still not closed, but mostly endgames remain. Overnight, one-by-one passes and 30-minute turns alternate without supervision.</p>
+<h2>28 December, midnight: where things stand</h2>
+<div class="defile"><table><thead><tr><th>Measure, at midnight</th><th class="n">Value</th></tr></thead><tbody><tr><td>Positions proved and verified</td><td class="n">38,333,116</td></tr><tr><td>Positions settled since, to be verified again at the end</td><td class="n">about 180,800,000</td></tr><tr><td>Black moves settled in position 32, which also closes 31</td><td class="n">10 of 15, 4 of them with the +3 cut; for Kc5, only Kd6 is missing</td></tr><tr><td>F leaves still to be proved</td><td class="n">3,161 at most, many of which will not be needed</td></tr></tbody></table></div>
 <p>The number of open positions rises and falls in waves: opening a large position brings up endgames, which then close. The number of Black moves settled is a better measure of progress. The computer was off on the 25th from 12:20 to 6:25 pm: no result lost, but six hours of computing missed.</p>
 <h2>Next</h2>
 <ol><li>Empty the list, verify everything again and close positions 31 and 32 conditionally.</li><li>Climb to the first move of the model game.</li><li>Prove the F leaves that were set aside.</li><li>Do the same work for Black, against each of White’s 10 first moves.</li></ol>
