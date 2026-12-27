@@ -4,7 +4,7 @@
 <header><nav><span class="titre">Résoudre Los Alamos chess</span><a href="index.html">Accueil</a><a href="methode.html">Méthode</a><a href="tailles.html">Tailles</a><a href="essais.html">Essais et erreurs</a><a href="calcul.html">Calcul</a><a href="baby.html">Baby 5x5</a><a href="journal.html" aria-current=page>Journal</a><a href="en/log.html" lang="en">English</a></nav></header>
 <main>
 <h1>Journal</h1>
-<p class="chapeau">Ce qui a été fait, dans l’ordre, avec les échecs. Dernière mise à jour : 27 décembre 2026, 5 h 30.</p>
+<p class="chapeau">Ce qui a été fait, dans l’ordre, avec les échecs. Dernière mise à jour : 27 décembre 2026, 7 h 30.</p>
 <div class="etat"><p><strong>30 positions prouvées sur 48.</strong> La 31<sup>e</sup> n’est pas fermée.</p>
 <p>Prouvé pour de bon : 11 de ses 16 coups noirs. Sous condition, voir plus bas : 15 sur 16. Il manque le coup de cavalier Cc6, qui se réglera avec la position 32.</p></div>
 <h2>22 et 23 décembre : la première méthode</h2>
@@ -152,8 +152,11 @@
 <p>Une fois ces cinq structures enchaînées à celle de b4, 80 des 88 positions visées tiennent, si toutes les sorties supposées sont bonnes. Mais trois façons de choisir ces sorties dépassent chacune le million de positions. Les prouver une par une est hors de portée. Les 72 structures atteintes en poussant des pions auraient pris encore sept heures, pour buter sans doute au même endroit : le calcul est arrêté.</p>
 <p>Il en reste une mesure utile : la nulle paraît tenir presque partout dans cette famille, mais elle repose sur un très grand nombre de prises différentes.</p>
 <p>Te6 est monté jusqu’à 333 positions ouvertes, puis il est redescendu à 158 vers 5 h 30. Les cœurs libres prouvent maintenant ce qui le bloque.</p>
-<h2>27 décembre à 5 h 30 : où on en est</h2>
-<div class="defile"><table><thead><tr><th>Mesure, à 5 h 30</th><th class="n">Valeur</th></tr></thead><tbody><tr><td>Positions prouvées et vérifiées</td><td class="n">38 333 116</td></tr><tr><td>Positions acquises depuis, à revérifier à la fin</td><td class="n">environ 113 300 000</td></tr><tr><td>Coups noirs réglés dans la position 32, qui ferme aussi la 31</td><td class="n">10 sur 15, dont 4 à +3 près ; pour Rc5, il ne manque que Rd6</td></tr><tr><td>Feuilles F encore à prouver</td><td class="n">1 840 au plus, dont beaucoup ne serviront pas</td></tr></tbody></table></div>
+<h3>Te6 descend à 82, puis remonte</h3>
+<p>À 7 h 07, Te6 n’avait plus que 82 positions ouvertes. À 7 h 33, il en a 204. Une finale à 6 pièces explique l’essentiel de la hausse : elle en compte 89 à elle seule. Les positions de 13 pièces et plus sont restées à 40. Te6 n’est pas fermé.</p>
+<p>Les cœurs libres prouvent entre 2 et 13 des positions qui le bloquent à chaque tour d’un quart d’heure. Les autres résistent.</p>
+<h2>27 décembre à 7 h 30 : où on en est</h2>
+<div class="defile"><table><thead><tr><th>Mesure, à 7 h 30</th><th class="n">Valeur</th></tr></thead><tbody><tr><td>Positions prouvées et vérifiées</td><td class="n">38 333 116</td></tr><tr><td>Positions acquises depuis, à revérifier à la fin</td><td class="n">environ 120 400 000</td></tr><tr><td>Coups noirs réglés dans la position 32, qui ferme aussi la 31</td><td class="n">10 sur 15, dont 4 à +3 près ; pour Rc5, il ne manque que Rd6</td></tr><tr><td>Feuilles F encore à prouver</td><td class="n">1 882 au plus, dont beaucoup ne serviront pas</td></tr></tbody></table></div>
 <p>Le nombre de positions ouvertes monte et descend par vagues : ouvrir une grosse position fait apparaître des finales, qui se ferment ensuite. Le nombre de coups noirs réglés dit mieux le chemin parcouru. L’ordinateur s’est arrêté le 25 de 12 h 20 à 18 h 25 : aucun résultat perdu, mais six heures de calcul en moins.</p>
 <h2>Ensuite</h2>
 <ol><li>Vider la liste, revérifier l’ensemble et fermer les positions 31 et 32 sous condition.</li><li>Remonter jusqu’au premier coup de la partie modèle.</li><li>Prouver les feuilles F mises de côté.</li><li>Faire le même travail pour les Noirs, contre chacun des 10 premiers coups blancs.</li></ol>
