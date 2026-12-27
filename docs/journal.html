@@ -4,7 +4,7 @@
 <header><nav><span class="titre">Résoudre Los Alamos chess</span><a href="index.html">Accueil</a><a href="methode.html">Méthode</a><a href="tailles.html">Tailles</a><a href="essais.html">Essais et erreurs</a><a href="calcul.html">Calcul</a><a href="baby.html">Baby 5x5</a><a href="journal.html" aria-current=page>Journal</a><a href="en/log.html" lang="en">English</a></nav></header>
 <main>
 <h1>Journal</h1>
-<p class="chapeau">Ce qui a été fait, dans l’ordre, avec les échecs. Dernière mise à jour : 27 décembre 2026, 7 h 30.</p>
+<p class="chapeau">Ce qui a été fait, dans l’ordre, avec les échecs. Dernière mise à jour : 27 décembre 2026, 9 h 30.</p>
 <div class="etat"><p><strong>30 positions prouvées sur 48.</strong> La 31<sup>e</sup> n’est pas fermée.</p>
 <p>Prouvé pour de bon : 11 de ses 16 coups noirs. Sous condition, voir plus bas : 15 sur 16. Il manque le coup de cavalier Cc6, qui se réglera avec la position 32.</p></div>
 <h2>22 et 23 décembre : la première méthode</h2>
@@ -155,8 +155,15 @@
 <h3>Te6 descend à 82, puis remonte</h3>
 <p>À 7 h 07, Te6 n’avait plus que 82 positions ouvertes. À 7 h 33, il en a 204. Une finale à 6 pièces explique l’essentiel de la hausse : elle en compte 89 à elle seule. Les positions de 13 pièces et plus sont restées à 40. Te6 n’est pas fermé.</p>
 <p>Les cœurs libres prouvent entre 2 et 13 des positions qui le bloquent à chaque tour d’un quart d’heure. Les autres résistent.</p>
-<h2>27 décembre à 7 h 30 : où on en est</h2>
-<div class="defile"><table><thead><tr><th>Mesure, à 7 h 30</th><th class="n">Valeur</th></tr></thead><tbody><tr><td>Positions prouvées et vérifiées</td><td class="n">38 333 116</td></tr><tr><td>Positions acquises depuis, à revérifier à la fin</td><td class="n">environ 120 400 000</td></tr><tr><td>Coups noirs réglés dans la position 32, qui ferme aussi la 31</td><td class="n">10 sur 15, dont 4 à +3 près ; pour Rc5, il ne manque que Rd6</td></tr><tr><td>Feuilles F encore à prouver</td><td class="n">1 882 au plus, dont beaucoup ne serviront pas</td></tr></tbody></table></div>
+<h3>Revenir aux mêmes placements : idée essayée, écartée</h3>
+<p>Quand les pions sont bloqués, les Blancs pourraient toujours revenir aux mêmes placements de pièces, au lieu d’en explorer de nouveaux. Une option du prouveur favorise ces retours. Essai sur des positions qui bloquent Te6, à 12 pièces ou plus, 90 secondes chacune :</p>
+<table><tr><th>Sur les 22 mêmes positions</th><th>Prouvées</th></tr><tr><td>Prouveur actuel</td><td>10</td></tr><tr><td>Avec l’option, réglage le plus faible</td><td>7, aucune nouvelle</td></tr></table>
+<p>L’option est aussi environ 10 % plus lente. Les deux réglages plus forts n’ont pas été essayés.</p>
+<h3>Toute la machine sur une position à la fois</h3>
+<p>Cet essai a montré autre chose : les grosses positions cèdent quand tous les cœurs travaillent sur une seule. Le calcul principal leur donnait 3 secondes sur un seul fil. Te6, arrêté à 64 positions ouvertes, est donc repris ainsi depuis 9 h 15. À 9 h 31, 19 des 22 premières sont <strong>prouvées</strong>, à +3 près et à vérifier, dont 11 à 13 ou 14 pièces.</p>
+<p>Te6 n’est pas fermé. Il reprendra avec ces preuves, et il peut encore ouvrir de nouvelles positions.</p>
+<h2>27 décembre à 9 h 30 : où on en est</h2>
+<div class="defile"><table><thead><tr><th>Mesure, à 9 h 30</th><th class="n">Valeur</th></tr></thead><tbody><tr><td>Positions prouvées et vérifiées</td><td class="n">38 333 116</td></tr><tr><td>Positions acquises depuis, à revérifier à la fin</td><td class="n">environ 123 700 000</td></tr><tr><td>Coups noirs réglés dans la position 32, qui ferme aussi la 31</td><td class="n">10 sur 15, dont 4 à +3 près ; pour Rc5, il ne manque que Rd6</td></tr><tr><td>Feuilles F encore à prouver</td><td class="n">1 940 au plus, dont beaucoup ne serviront pas</td></tr></tbody></table></div>
 <p>Le nombre de positions ouvertes monte et descend par vagues : ouvrir une grosse position fait apparaître des finales, qui se ferment ensuite. Le nombre de coups noirs réglés dit mieux le chemin parcouru. L’ordinateur s’est arrêté le 25 de 12 h 20 à 18 h 25 : aucun résultat perdu, mais six heures de calcul en moins.</p>
 <h2>Ensuite</h2>
 <ol><li>Vider la liste, revérifier l’ensemble et fermer les positions 31 et 32 sous condition.</li><li>Remonter jusqu’au premier coup de la partie modèle.</li><li>Prouver les feuilles F mises de côté.</li><li>Faire le même travail pour les Noirs, contre chacun des 10 premiers coups blancs.</li></ol>

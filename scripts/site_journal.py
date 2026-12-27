@@ -3,7 +3,7 @@ def corps(fr, nb, tab, fig):
     PORTE = '3r2/3n2/P3R1/1P2k1/1K3N/6'
     if fr: return f'''
 <h1>Journal</h1>
-<p class="chapeau">Ce qui a été fait, dans l’ordre, avec les échecs. Dernière mise à jour : 27 décembre 2026, 7 h 30.</p>
+<p class="chapeau">Ce qui a été fait, dans l’ordre, avec les échecs. Dernière mise à jour : 27 décembre 2026, 9 h 30.</p>
 <div class="etat"><p><strong>30 positions prouvées sur 48.</strong> La 31<sup>e</sup> n’est pas fermée.</p>
 <p>Prouvé pour de bon : 11 de ses 16 coups noirs. Sous condition, voir plus bas : 15 sur 16. Il manque le coup de cavalier Cc6, qui se réglera avec la position 32.</p></div>
 <h2>22 et 23 décembre : la première méthode</h2>
@@ -159,19 +159,26 @@ def corps(fr, nb, tab, fig):
 <h3>Te6 descend à 82, puis remonte</h3>
 <p>À 7 h 07, Te6 n’avait plus que 82 positions ouvertes. À 7 h 33, il en a 204. Une finale à 6 pièces explique l’essentiel de la hausse : elle en compte 89 à elle seule. Les positions de 13 pièces et plus sont restées à 40. Te6 n’est pas fermé.</p>
 <p>Les cœurs libres prouvent entre 2 et 13 des positions qui le bloquent à chaque tour d’un quart d’heure. Les autres résistent.</p>
-<h2>27 décembre à 7 h 30 : où on en est</h2>
-{tab(['Mesure, à 7 h 30','Valeur'],[
+<h3>Revenir aux mêmes placements : idée essayée, écartée</h3>
+<p>Quand les pions sont bloqués, les Blancs pourraient toujours revenir aux mêmes placements de pièces, au lieu d’en explorer de nouveaux. Une option du prouveur favorise ces retours. Essai sur des positions qui bloquent Te6, à 12 pièces ou plus, 90 secondes chacune :</p>
+<table><tr><th>Sur les 22 mêmes positions</th><th>Prouvées</th></tr><tr><td>Prouveur actuel</td><td>10</td></tr><tr><td>Avec l’option, réglage le plus faible</td><td>7, aucune nouvelle</td></tr></table>
+<p>L’option est aussi environ 10 % plus lente. Les deux réglages plus forts n’ont pas été essayés.</p>
+<h3>Toute la machine sur une position à la fois</h3>
+<p>Cet essai a montré autre chose : les grosses positions cèdent quand tous les cœurs travaillent sur une seule. Le calcul principal leur donnait 3 secondes sur un seul fil. Te6, arrêté à 64 positions ouvertes, est donc repris ainsi depuis 9 h 15. À 9 h 31, 19 des 22 premières sont <strong>prouvées</strong>, à +3 près et à vérifier, dont 11 à 13 ou 14 pièces.</p>
+<p>Te6 n’est pas fermé. Il reprendra avec ces preuves, et il peut encore ouvrir de nouvelles positions.</p>
+<h2>27 décembre à 9 h 30 : où on en est</h2>
+{tab(['Mesure, à 9 h 30','Valeur'],[
 ['Positions prouvées et vérifiées',nb(38333116)],
-['Positions acquises depuis, à revérifier à la fin','environ '+nb(120400000)],
+['Positions acquises depuis, à revérifier à la fin','environ '+nb(123700000)],
 ['Coups noirs réglés dans la position 32, qui ferme aussi la 31','10 sur 15, dont 4 à +3 près ; pour Rc5, il ne manque que Rd6'],
-['Feuilles F encore à prouver',nb(1882)+' au plus, dont beaucoup ne serviront pas']],(1,))}
+['Feuilles F encore à prouver',nb(1940)+' au plus, dont beaucoup ne serviront pas']],(1,))}
 <p>Le nombre de positions ouvertes monte et descend par vagues : ouvrir une grosse position fait apparaître des finales, qui se ferment ensuite. Le nombre de coups noirs réglés dit mieux le chemin parcouru. L’ordinateur s’est arrêté le 25 de 12 h 20 à 18 h 25 : aucun résultat perdu, mais six heures de calcul en moins.</p>
 <h2>Ensuite</h2>
 <ol><li>Vider la liste, revérifier l’ensemble et fermer les positions 31 et 32 sous condition.</li><li>Remonter jusqu’au premier coup de la partie modèle.</li><li>Prouver les feuilles F mises de côté.</li><li>Faire le même travail pour les Noirs, contre chacun des 10 premiers coups blancs.</li></ol>
 '''
     return f'''
 <h1>Log</h1>
-<p class="chapeau">What was done, in order, failures included. Last update: 27 December 2026, 7:30 am.</p>
+<p class="chapeau">What was done, in order, failures included. Last update: 27 December 2026, 9:30 am.</p>
 <div class="etat"><p><strong>30 of 48 positions proved.</strong> The 31st is not closed.</p>
 <p>Proved outright: 11 of its 16 Black moves. Conditionally, see below: 15 of 16. The missing one is the knight move Nc6, which will be settled together with position 32.</p></div>
 <h2>22 and 23 December: the first method</h2>
@@ -327,12 +334,19 @@ def corps(fr, nb, tab, fig):
 <h3>Re6 goes down to 82, then up again</h3>
 <p>At 7:07 am, Re6 had only 82 open positions left. At 7:33 am it has 204. A 6-piece endgame explains most of the rise: it accounts for 89 of them. Positions with 13 pieces or more stayed at 40. Re6 is not closed.</p>
 <p>The free cores prove between 2 and 13 of the positions that block it in each quarter-hour round. The others resist.</p>
-<h2>27 December, 7:30 am: where things stand</h2>
-{tab(['Measure, at 7:30 am','Value'],[
+<h3>Returning to the same setups: tried, dropped</h3>
+<p>When the pawns are blocked, White could keep returning to the same piece setups instead of exploring new ones. An option of the prover favours such returns. Test on positions that block Re6, with 12 pieces or more, 90 seconds each:</p>
+<table><tr><th>On the same 22 positions</th><th>Proved</th></tr><tr><td>Current prover</td><td>10</td></tr><tr><td>With the option, weakest setting</td><td>7, none of them new</td></tr></table>
+<p>The option is also about 10% slower. The two stronger settings were not tried.</p>
+<h3>The whole machine on one position at a time</h3>
+<p>This test showed something else: big positions give way when every core works on a single one. The main computation gave them 3 seconds on one thread. So Re6, stopped at 64 open positions, has been handled this way since 9:15 am. At 9:31 am, 19 of the first 22 are <strong>proved</strong>, with the +3 cut and still to be verified, 11 of them with 13 or 14 pieces.</p>
+<p>Re6 is not closed. It will resume with these proofs, and it may still open new positions.</p>
+<h2>27 December, 9:30 am: where things stand</h2>
+{tab(['Measure, at 9:30 am','Value'],[
 ['Positions proved and verified',nb(38333116)],
-['Positions settled since, to be verified again at the end','about '+nb(120400000)],
+['Positions settled since, to be verified again at the end','about '+nb(123700000)],
 ['Black moves settled in position 32, which also closes 31','10 of 15, 4 of them with the +3 cut; for Kc5, only Kd6 is missing'],
-['F leaves still to be proved',nb(1882)+' at most, many of which will not be needed']],(1,))}
+['F leaves still to be proved',nb(1940)+' at most, many of which will not be needed']],(1,))}
 <p>The number of open positions rises and falls in waves: opening a large position brings up endgames, which then close. The number of Black moves settled is a better measure of progress. The computer was off on the 25th from 12:20 to 6:25 pm: no result lost, but six hours of computing missed.</p>
 <h2>Next</h2>
 <ol><li>Empty the list, verify everything again and close positions 31 and 32 conditionally.</li><li>Climb to the first move of the model game.</li><li>Prove the F leaves that were set aside.</li><li>Do the same work for Black, against each of White’s 10 first moves.</li></ol>
