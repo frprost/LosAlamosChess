@@ -26,6 +26,7 @@ from Stockfish, a program that builds oracles, and the current state of the proo
 | `oracle/lemmes/` | closed oracles, without accepted leaves |
 | `oracle/essais/` | oracles that are not closed, and settings |
 | `oracle/journaux/` | logs of all trials |
+| `gardner/` | Gardner minichess 5x5: the 2013 proof corrected, checked and replayable |
 | `docs/` | site in French, and in English in `docs/en/` |
 | `parties/`, `data/`, `scripts/` | games, test openings, Python tools |
 

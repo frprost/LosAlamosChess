@@ -26,6 +26,7 @@ Stockfish, un programme qui construit des oracles, et l'état actuel de la preuv
 | `oracle/lemmes/` | oracles fermés, sans feuille acceptée |
 | `oracle/essais/` | oracles non fermés et réglages |
 | `oracle/journaux/` | journaux de tous les essais |
+| `gardner/` | échecs de Gardner 5x5 : la preuve de 2013 corrigée, vérifiée et rejouable |
 | `docs/` | site : méthode, tailles, essais et erreurs (anglais dans `docs/en/`) |
 | `parties/`, `data/`, `scripts/` | parties, ouvertures de test, outils Python |
 

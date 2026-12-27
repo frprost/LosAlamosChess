@@ -5,8 +5,8 @@ sys.path.insert(0,'scripts'); import site_calcul as sc
 E=[r for r in csv.DictReader(open('5x5/etapes.tsv'),delimiter='\t')]; R=json.load(open('5x5/resultat.json')) if os.path.exists('5x5/resultat.json') else None
 C=[r for r in csv.DictReader(open('5x5/coups.tsv'),delimiter='\t')] if os.path.exists('5x5/coups.tsv') else []
 CUN=863055; CUNR=1210498
-NAV={1:[('index.html','Accueil'),('methode.html','Méthode'),('tailles.html','Tailles'),('essais.html','Essais et erreurs'),('calcul.html','Calcul'),('baby.html','Baby 5x5'),('journal.html','Journal')],
-     0:[('index.html','Home'),('method.html','Method'),('sizes.html','Sizes'),('trials.html','Trials and errors'),('compute.html','Compute'),('baby.html','Baby 5x5'),('log.html','Log')]}
+NAV={1:[('index.html','Accueil'),('methode.html','Méthode'),('tailles.html','Tailles'),('essais.html','Essais et erreurs'),('calcul.html','Calcul'),('baby.html','Baby 5x5'),('gardner.html','Gardner 5x5'),('journal.html','Journal')],
+     0:[('index.html','Home'),('method.html','Method'),('sizes.html','Sizes'),('trials.html','Trials and errors'),('compute.html','Compute'),('baby.html','Baby 5x5'),('gardner.html','Gardner 5x5'),('log.html','Log')]}
 def page(fr):
     q=lambda a,b:a if fr else b
     nb=lambda x:f'{int(x):,}'.replace(',','\u202f') if fr else f'{int(x):,}'

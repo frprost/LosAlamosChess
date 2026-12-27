@@ -1,8 +1,8 @@
 import re
 D='docs/'
 def lier(t): return re.sub(r'(?<=\d) (?=\d{3}(?!\d))','\u202f',t)
-nav=[('index.html','Accueil'),('methode.html','Méthode'),('tailles.html','Tailles'),('essais.html','Essais et erreurs'),('calcul.html','Calcul'),('baby.html','Baby 5x5'),('journal.html','Journal')]
-EN={'index.html':'index.html','methode.html':'method.html','tailles.html':'sizes.html','essais.html':'trials.html','calcul.html':'compute.html','baby.html':'baby.html','journal.html':'log.html'}
+nav=[('index.html','Accueil'),('methode.html','Méthode'),('tailles.html','Tailles'),('essais.html','Essais et erreurs'),('calcul.html','Calcul'),('baby.html','Baby 5x5'),('gardner.html','Gardner 5x5'),('journal.html','Journal')]
+EN={'index.html':'index.html','methode.html':'method.html','tailles.html':'sizes.html','essais.html':'trials.html','calcul.html':'compute.html','baby.html':'baby.html','gardner.html':'gardner.html','journal.html':'log.html'}
 # Pages modifiées à la main depuis le 25 décembre : ne pas les régénérer.
 MAIN=('index.html','tailles.html')
 def page(f,titre,corps):
@@ -106,7 +106,7 @@ page('tailles.html','Tailles',f'''
 <h2>Résolution faible : l’hypothèse du facteur 1 000</h2>
 <p>Un oracle ne garde qu’un coup pour le camp qu’il défend. Dans le cas idéal, où le bon coup est choisi du premier coup, la preuve grandit comme la racine carrée de l’espace. Entre Gardner et Los Alamos, l’espace est multiplié par 550 000 à 2,8 millions, donc la preuve par 740 à 1 670.</p>
 {tab(['','Gardner, coups cités dans l’article','Cible Los Alamos (× 1 000)'],[['Oracle blanc','≈ 150','≈ 150 000 positions'],['Oracles noirs','≈ 2 000','≈ 2 millions'],['Total','≈ 2 200','<strong>≈ 2 millions</strong>']],(1,2))}
-<p><strong>Cette cible est un espoir, pas une prévision,</strong> et l’oracle blanc la dépasse déjà. Les deux preuves ne comptent pas la même chose : l’article juge certaines nulles à l’œil et écarte les coups déraisonnables, alors qu’ici tous les coups noirs sont développés. Une comparaison juste demanderait de refaire Gardner avec le même programme. Deux autres jeux 5x5 ont été prouvés nuls par Michael Cunningham avec 15 et 18 millions de positions : la cible de 2 millions est sans doute beaucoup trop optimiste.</p>
+<p><strong>Cette cible est un espoir, pas une prévision,</strong> et l’oracle blanc la dépasse déjà. Les deux preuves ne comptent pas la même chose : l’article juge certaines nulles à l’œil et écarte les coups déraisonnables, alors qu’ici tous les coups noirs sont développés. Nous avons depuis <a href="gardner.html">refait Gardner</a> avec le même programme : l’oracle blanc compte 3,3 millions de positions et les oracles noirs 15 millions, très loin des coups cités. Deux autres jeux 5x5 ont été prouvés nuls par Michael Cunningham avec 15 et 18 millions de positions : la cible de 2 millions est sans doute beaucoup trop optimiste.</p>
 <h2>Tout dépend du facteur par étape</h2>
 <p>Il y a 47 étapes entre la position finale et le début de la chaîne. À chaque étape, l’oracle grandit d’un certain pourcentage. La première position s’est fermée à environ 200 000 positions :</p>
 {tab(['Croissance par étape','Oracle blanc final','Sur disque, compressé','Mémoire, programme actuel'],rows,(0,1,2,3))}

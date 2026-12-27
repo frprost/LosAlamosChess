@@ -1,7 +1,7 @@
 # English version of the site: python3 scripts/site.py && python3 scripts/site_en.py
 D='docs/en/'
-nav=[('index.html','Home'),('method.html','Method'),('sizes.html','Sizes'),('trials.html','Trials and errors'),('compute.html','Compute'),('baby.html','Baby 5x5'),('log.html','Log')]
-FR={'index.html':'index.html','method.html':'methode.html','sizes.html':'tailles.html','trials.html':'essais.html','compute.html':'calcul.html','baby.html':'baby.html','log.html':'journal.html'}
+nav=[('index.html','Home'),('method.html','Method'),('sizes.html','Sizes'),('trials.html','Trials and errors'),('compute.html','Compute'),('baby.html','Baby 5x5'),('gardner.html','Gardner 5x5'),('log.html','Log')]
+FR={'index.html':'index.html','method.html':'methode.html','sizes.html':'tailles.html','trials.html':'essais.html','compute.html':'calcul.html','baby.html':'baby.html','gardner.html':'gardner.html','log.html':'journal.html'}
 # Pages edited by hand since 25 December: do not regenerate them.
 MAIN=('index.html','sizes.html')
 def page(f,title,body):
@@ -101,7 +101,7 @@ page('sizes.html','Sizes',f'''
 <h2>Weak solution: the factor 1,000 hypothesis</h2>
 <p>An oracle keeps only one move for the side it defends. In the ideal case, where the right move is chosen at once, the proof grows like the square root of the space. From Gardner to Los Alamos, the space is multiplied by 550,000 to 2.8 million, so the proof by 740 to 1,670.</p>
 {tab(['','Gardner, moves quoted in the paper','Los Alamos target (× 1,000)'],[['White oracle','≈ 150','≈ 150,000 positions'],['Black oracles','≈ 2,000','≈ 2 million'],['Total','≈ 2,200','<strong>≈ 2 million</strong>']],(1,2))}
-<p><strong>This target is a hope, not a forecast,</strong> and the White oracle is already past it. The two proofs do not count the same thing: the paper judges some draws by eye and leaves out unreasonable moves, while here every Black move is expanded. A fair comparison would mean solving Gardner again with this program. Michael Cunningham proved two other 5x5 games to be draws with 15 and 18 million positions: the target of 2 million is probably far too optimistic.</p>
+<p><strong>This target is a hope, not a forecast,</strong> and the White oracle is already past it. The two proofs do not count the same thing: the paper judges some draws by eye and leaves out unreasonable moves, while here every Black move is expanded. We have since <a href="gardner.html">redone Gardner</a> with this program: the White oracle holds 3.3 million positions and the Black oracles 15 million, far more than the moves quoted. Michael Cunningham proved two other 5x5 games to be draws with 15 and 18 million positions: the target of 2 million is probably far too optimistic.</p>
 <h2>Everything depends on the growth per step</h2>
 <p>There are 47 steps between the final position and the start of the chain. At each step the oracle grows by some percentage. The first position closed at about 200,000 positions:</p>
 {tab(['Growth per step','Final White oracle','On disk, compressed','Memory, current program'],rows,(0,1,2,3))}
