@@ -4,7 +4,7 @@
 <header><nav><span class="titre">Résoudre Los Alamos chess</span><a href="index.html">Accueil</a><a href="methode.html">Méthode</a><a href="tailles.html">Tailles</a><a href="essais.html">Essais et erreurs</a><a href="calcul.html">Calcul</a><a href="baby.html">Baby 5x5</a><a href="journal.html" aria-current=page>Journal</a><a href="en/log.html" lang="en">English</a></nav></header>
 <main>
 <h1>Journal</h1>
-<p class="chapeau">Ce qui a été fait, dans l’ordre, avec les échecs. Dernière mise à jour : 27 décembre 2026, 13 h 30.</p>
+<p class="chapeau">Ce qui a été fait, dans l’ordre, avec les échecs. Dernière mise à jour : 27 décembre 2026, 16 h.</p>
 <div class="etat"><p><strong>30 positions prouvées sur 48.</strong> La 31<sup>e</sup> n’est pas fermée.</p>
 <p>Prouvé pour de bon : 11 de ses 16 coups noirs. Sous condition, voir plus bas : 15 sur 16. Il manque le coup de cavalier Cc6, qui se réglera avec la position 32.</p></div>
 <h2>22 et 23 décembre : la première méthode</h2>
@@ -172,8 +172,13 @@
 <p>Un petit programme cherche maintenant ces portes tout seul : pour chaque position suivie, il compte les positions ouvertes que l’on n’atteint que par elle. Il répond en quelques secondes. Il en a trouvé une deuxième, le coup a3, qui commandait 44 des 63 positions ouvertes. Elle a été fermée à 13 h 32.</p>
 <table><tr><th>Fin du tour de Te6</th><th>Positions ouvertes</th></tr><tr><td>11 h 55</td><td>157</td></tr><tr><td>12 h 58, porte Cxb6 fermée</td><td>31</td></tr><tr><td>13 h 31</td><td>58</td></tr></table>
 <p>Rayer un coup ne prouve rien et ne fausse rien : les Blancs doivent simplement trouver une autre réponse. Te6 n’est pas fermé. La recherche des portes passera désormais avant les passages en force.</p>
-<h2>27 décembre à 13 h 30 : où on en est</h2>
-<div class="defile"><table><thead><tr><th>Mesure, à 13 h 30</th><th class="n">Valeur</th></tr></thead><tbody><tr><td>Positions prouvées et vérifiées</td><td class="n">38 333 116</td></tr><tr><td>Positions acquises depuis, à revérifier à la fin</td><td class="n">environ 149 400 000</td></tr><tr><td>Coups noirs réglés dans la position 32, qui ferme aussi la 31</td><td class="n">10 sur 15, dont 4 à +3 près ; pour Rc5, il ne manque que Rd6</td></tr><tr><td>Feuilles F encore à prouver</td><td class="n">2 038 au plus, dont beaucoup ne serviront pas</td></tr></tbody></table></div>
+<h3>L’outil des portes se trompait de porte</h3>
+<p>Rayer le coup a3 n’a pas suffi : Te6 est remonté jusqu’à 185 positions ouvertes. Un quatrième passage en force en a prouvé 42 sur 77, et la liste s’est aussitôt remplie.</p>
+<p>Première piste : des gains oubliés. Le prouveur réfléchit de 0,4 à 4 secondes par réponse, puis garde le coup choisi. En relisant toutes ses réponses, le moteur a trouvé 167 endroits où les Blancs avaient un coup à +3 ou plus. Ils ont été admis en feuilles F, et cela n’a presque rien changé : de 175 à 167 positions ouvertes.</p>
+<p>La vraie cause était dans notre outil. Il cherchait par où passer pour atteindre les positions ouvertes, sans savoir quels coups noirs avaient déjà une réponse prouvée ou admise. Une fois ces chemins retirés, une seule réponse blanche commandait 158 positions sur 174, et le moteur ne la classait pas parmi ses cinq premiers choix. Une autre donnait un cavalier et commandait 100 petites finales, alors que les Blancs étaient à +2,5 avec un autre coup.</p>
+<p>Ces deux portes ont été fermées vers 15 h 52 : Te6 est passé de <strong>174 à 16</strong> positions ouvertes. Il n’est pas fermé et remontera sans doute en explorant les nouvelles réponses.</p>
+<h2>27 décembre à 16 h : où on en est</h2>
+<div class="defile"><table><thead><tr><th>Mesure, à 16 h</th><th class="n">Valeur</th></tr></thead><tbody><tr><td>Positions prouvées et vérifiées</td><td class="n">38 333 116</td></tr><tr><td>Positions acquises depuis, à revérifier à la fin</td><td class="n">environ 156 600 000</td></tr><tr><td>Coups noirs réglés dans la position 32, qui ferme aussi la 31</td><td class="n">10 sur 15, dont 4 à +3 près ; pour Rc5, il ne manque que Rd6</td></tr><tr><td>Feuilles F encore à prouver</td><td class="n">2 229 au plus, dont beaucoup ne serviront pas</td></tr></tbody></table></div>
 <p>Le nombre de positions ouvertes monte et descend par vagues : ouvrir une grosse position fait apparaître des finales, qui se ferment ensuite. Le nombre de coups noirs réglés dit mieux le chemin parcouru. L’ordinateur s’est arrêté le 25 de 12 h 20 à 18 h 25 : aucun résultat perdu, mais six heures de calcul en moins.</p>
 <h2>Ensuite</h2>
 <ol><li>Vider la liste, revérifier l’ensemble et fermer les positions 31 et 32 sous condition.</li><li>Remonter jusqu’au premier coup de la partie modèle.</li><li>Prouver les feuilles F mises de côté.</li><li>Faire le même travail pour les Noirs, contre chacun des 10 premiers coups blancs.</li></ol>

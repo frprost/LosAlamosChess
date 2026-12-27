@@ -3,7 +3,7 @@ def corps(fr, nb, tab, fig):
     PORTE = '3r2/3n2/P3R1/1P2k1/1K3N/6'
     if fr: return f'''
 <h1>Journal</h1>
-<p class="chapeau">Ce qui a été fait, dans l’ordre, avec les échecs. Dernière mise à jour : 27 décembre 2026, 13 h 30.</p>
+<p class="chapeau">Ce qui a été fait, dans l’ordre, avec les échecs. Dernière mise à jour : 27 décembre 2026, 16 h.</p>
 <div class="etat"><p><strong>30 positions prouvées sur 48.</strong> La 31<sup>e</sup> n’est pas fermée.</p>
 <p>Prouvé pour de bon : 11 de ses 16 coups noirs. Sous condition, voir plus bas : 15 sur 16. Il manque le coup de cavalier Cc6, qui se réglera avec la position 32.</p></div>
 <h2>22 et 23 décembre : la première méthode</h2>
@@ -176,19 +176,24 @@ def corps(fr, nb, tab, fig):
 <p>Un petit programme cherche maintenant ces portes tout seul : pour chaque position suivie, il compte les positions ouvertes que l’on n’atteint que par elle. Il répond en quelques secondes. Il en a trouvé une deuxième, le coup a3, qui commandait 44 des 63 positions ouvertes. Elle a été fermée à 13 h 32.</p>
 <table><tr><th>Fin du tour de Te6</th><th>Positions ouvertes</th></tr><tr><td>11 h 55</td><td>157</td></tr><tr><td>12 h 58, porte Cxb6 fermée</td><td>31</td></tr><tr><td>13 h 31</td><td>58</td></tr></table>
 <p>Rayer un coup ne prouve rien et ne fausse rien : les Blancs doivent simplement trouver une autre réponse. Te6 n’est pas fermé. La recherche des portes passera désormais avant les passages en force.</p>
-<h2>27 décembre à 13 h 30 : où on en est</h2>
-{tab(['Mesure, à 13 h 30','Valeur'],[
+<h3>L’outil des portes se trompait de porte</h3>
+<p>Rayer le coup a3 n’a pas suffi : Te6 est remonté jusqu’à 185 positions ouvertes. Un quatrième passage en force en a prouvé 42 sur 77, et la liste s’est aussitôt remplie.</p>
+<p>Première piste : des gains oubliés. Le prouveur réfléchit de 0,4 à 4 secondes par réponse, puis garde le coup choisi. En relisant toutes ses réponses, le moteur a trouvé 167 endroits où les Blancs avaient un coup à +3 ou plus. Ils ont été admis en feuilles F, et cela n’a presque rien changé : de 175 à 167 positions ouvertes.</p>
+<p>La vraie cause était dans notre outil. Il cherchait par où passer pour atteindre les positions ouvertes, sans savoir quels coups noirs avaient déjà une réponse prouvée ou admise. Une fois ces chemins retirés, une seule réponse blanche commandait 158 positions sur 174, et le moteur ne la classait pas parmi ses cinq premiers choix. Une autre donnait un cavalier et commandait 100 petites finales, alors que les Blancs étaient à +2,5 avec un autre coup.</p>
+<p>Ces deux portes ont été fermées vers 15 h 52 : Te6 est passé de <strong>174 à 16</strong> positions ouvertes. Il n’est pas fermé et remontera sans doute en explorant les nouvelles réponses.</p>
+<h2>27 décembre à 16 h : où on en est</h2>
+{tab(['Mesure, à 16 h','Valeur'],[
 ['Positions prouvées et vérifiées',nb(38333116)],
-['Positions acquises depuis, à revérifier à la fin','environ '+nb(149400000)],
+['Positions acquises depuis, à revérifier à la fin','environ '+nb(156600000)],
 ['Coups noirs réglés dans la position 32, qui ferme aussi la 31','10 sur 15, dont 4 à +3 près ; pour Rc5, il ne manque que Rd6'],
-['Feuilles F encore à prouver',nb(2038)+' au plus, dont beaucoup ne serviront pas']],(1,))}
+['Feuilles F encore à prouver',nb(2229)+' au plus, dont beaucoup ne serviront pas']],(1,))}
 <p>Le nombre de positions ouvertes monte et descend par vagues : ouvrir une grosse position fait apparaître des finales, qui se ferment ensuite. Le nombre de coups noirs réglés dit mieux le chemin parcouru. L’ordinateur s’est arrêté le 25 de 12 h 20 à 18 h 25 : aucun résultat perdu, mais six heures de calcul en moins.</p>
 <h2>Ensuite</h2>
 <ol><li>Vider la liste, revérifier l’ensemble et fermer les positions 31 et 32 sous condition.</li><li>Remonter jusqu’au premier coup de la partie modèle.</li><li>Prouver les feuilles F mises de côté.</li><li>Faire le même travail pour les Noirs, contre chacun des 10 premiers coups blancs.</li></ol>
 '''
     return f'''
 <h1>Log</h1>
-<p class="chapeau">What was done, in order, failures included. Last update: 27 December 2026, 1:30 pm.</p>
+<p class="chapeau">What was done, in order, failures included. Last update: 27 December 2026, 4 pm.</p>
 <div class="etat"><p><strong>30 of 48 positions proved.</strong> The 31st is not closed.</p>
 <p>Proved outright: 11 of its 16 Black moves. Conditionally, see below: 15 of 16. The missing one is the knight move Nc6, which will be settled together with position 32.</p></div>
 <h2>22 and 23 December: the first method</h2>
@@ -361,12 +366,17 @@ def corps(fr, nb, tab, fig):
 <p>A small program now finds these doors by itself: for each position being followed, it counts the open positions that can only be reached through it. It answers in a few seconds. It found a second one, the move a3, which controlled 44 of the 63 open positions. It was closed at 1:32 pm.</p>
 <table><tr><th>End of Re6’s turn</th><th>Open positions</th></tr><tr><td>11:55 am</td><td>157</td></tr><tr><td>12:58 pm, door Nxb6 closed</td><td>31</td></tr><tr><td>1:31 pm</td><td>58</td></tr></table>
 <p>Ruling out a move proves nothing and makes nothing wrong: White just has to find another answer. Re6 is not closed. From now on, the search for doors comes before brute-force passes.</p>
-<h2>27 December, 1:30 pm: where things stand</h2>
-{tab(['Measure, at 1:30 pm','Value'],[
+<h3>The door finder was pointing at the wrong door</h3>
+<p>Ruling out a3 was not enough: Re6 climbed back to 185 open positions. A fourth brute-force pass proved 42 out of 77, and the list filled up again at once.</p>
+<p>First lead: missed wins. The prover thinks for 0.4 to 4 seconds per answer, then keeps the move it chose. Going over all its answers, the engine found 167 places where White had a move worth +3 or more. They were accepted as F leaves, and that changed almost nothing: from 175 to 167 open positions.</p>
+<p>The real cause was in our own tool. It looked for the paths leading to the open positions without knowing which Black moves already had a proved or accepted answer. Once those paths were removed, a single White answer controlled 158 positions out of 174, and the engine did not rank it among its top five choices. Another gave up a knight and controlled 100 small endgames, although White stood at +2.5 with a different move.</p>
+<p>Both doors were closed at about 3:52 pm: Re6 went from <strong>174 to 16</strong> open positions. It is not closed, and will probably climb again while exploring the new answers.</p>
+<h2>27 December, 4 pm: where things stand</h2>
+{tab(['Measure, at 4 pm','Value'],[
 ['Positions proved and verified',nb(38333116)],
-['Positions settled since, to be verified again at the end','about '+nb(149400000)],
+['Positions settled since, to be verified again at the end','about '+nb(156600000)],
 ['Black moves settled in position 32, which also closes 31','10 of 15, 4 of them with the +3 cut; for Kc5, only Kd6 is missing'],
-['F leaves still to be proved',nb(2038)+' at most, many of which will not be needed']],(1,))}
+['F leaves still to be proved',nb(2229)+' at most, many of which will not be needed']],(1,))}
 <p>The number of open positions rises and falls in waves: opening a large position brings up endgames, which then close. The number of Black moves settled is a better measure of progress. The computer was off on the 25th from 12:20 to 6:25 pm: no result lost, but six hours of computing missed.</p>
 <h2>Next</h2>
 <ol><li>Empty the list, verify everything again and close positions 31 and 32 conditionally.</li><li>Climb to the first move of the model game.</li><li>Prove the F leaves that were set aside.</li><li>Do the same work for Black, against each of White’s 10 first moves.</li></ol>
