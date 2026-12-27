@@ -20,6 +20,8 @@ while [ -n "$reste" ]; do
     for x in acquis bannies finales gains; do ln -sfn e32.$x $n.$x; done
     # Positions prouvées ailleurs, déposées dans aide/a-ajouter : versées aux acquis ici, quand aucun prouveur n'écrit.
     for a in ../aide/a-ajouter/*.set; do [ -s "$a" ] || continue; sed 's/$/ - - 0 1/' "$a" >> e32.acquis; echo "$(date +%H:%M:%S) acquis ajoutes : $(wc -l < "$a")"; mv "$a" "$a.fait"; done
+    # Avant chaque tour : les gains que les Blancs ont manqués sont admis en feuilles F (cueille_gains.sh), si la liste reste courte.
+    [ -s $n.front ] && [ $(stat -c %s $n.front) -lt 2000000 ] && CUEILLE=1 ../../scripts/cueille_gains.sh ${c//:/-} "$f" | grep -v "gains manques admis"
     rm -f $n.coupes; { echo "F $R32 b - - 0 1 ; 0"; for d in $tous; do [ $d = $c ] || echo "F $(fen $d) b - - 0 1 ; 0"; done; cat e32.coupes; } > $n.coupes
     k=$(wc -l < $n.coupes); ln -sfn /dev/shm/laf-e32.tt /dev/shm/laf-$n.tt
     echo "$(date +%H:%M:%S) $c : debut (hypotheses : 32 et les autres coups)"

@@ -45,7 +45,8 @@ struct Connues {                                             // ensemble d'empre
     bool has(const Key& k) const { if (!mask) return false; u64 x = h(k); for (u64 i = x & mask;; i = (i + 1) & mask) { u64 v = t[i].load(memory_order_relaxed); if (v == x) return true; if (!v) return false; } }
 };
 static Connues connues, refus;
-static bool egal(const Board& z) { int v = 0; const int val[4] = {1, 3, 5, 9}; for (int p = 0; p < 4; p++) v += val[p] * (cnt(z.of(W, p)) - cnt(z.of(B, p))); return v >= 0; }
+static int pieces = 36;   // pieces N : aucune sortie supposée tenue au-delà de N pièces
+static bool egal(const Board& z) { int v = 0; const int val[4] = {1, 3, 5, 9}; for (int p = 0; p < 4; p++) v += val[p] * (cnt(z.of(W, p)) - cnt(z.of(B, p))); return v >= 0 && cnt(z.occ()) <= pieces; }
 static void lire(const vector<string>& noms) {
     vector<pair<const char*, size_t>> m; size_t total = 0;
     for (auto& s : noms) { int f = open(s.c_str(), O_RDONLY); struct stat st; if (f < 0 || fstat(f, &st)) throw runtime_error("illisible " + s); if (!st.st_size) continue; void* p = mmap(nullptr, size_t(st.st_size), PROT_READ, MAP_PRIVATE, f, 0); if (p == MAP_FAILED) throw runtime_error("mmap " + s); close(f); m.push_back({(const char*)p, size_t(st.st_size)}); total += size_t(st.st_size); }
@@ -80,9 +81,9 @@ struct Ici { const Structure* s; Bloc* b; int c; };
 static bool tenu(const Board& z, const Ici& t, bool interieur) {   // z, trait aux Noirs, est-elle tenue ? interieur : le coup blanc reste dans le bloc en cours
     if (interieur) return lisbit(*t.b, indice(*t.s, z));
     if (harmless(z)) return true;
-    u64 i; if (Bloc* b = ou(z, i); b && lisbit(*b, i)) return true;
+    u64 i; Bloc* b = ou(z, i); if (b && lisbit(*b, i)) return true;
     if (!z.any(B)) return true;
-    Key k = z.key(B); return connues.has(k) || (optimiste && egal(z) && !refus.has(k));
+    Key k = z.key(B); return connues.has(k) || (optimiste && !(b && b->libre) && egal(z) && !refus.has(k));   // un bloc optimiste déjà fait a répondu : pas de seconde chance
 }
 static bool couverte(const Board& z, const Ici& t) {
     Move l[256], w[256]; int n = z.gen(B, l);
@@ -226,7 +227,7 @@ struct Choix {
 int main(int c, char** v) try {
     init(); if (c < 6) { cerr << "usage : voir l'en-tete" << endl; return 2; }
     int opt = 0; string dir = v[1], tire, choix; Choix ch; vector<string> kn, cb; struct D { string p, w, b; }; vector<D> ds;
-    for (int i = 2; i < c;) { string k = v[i]; if (k == "pions" && i + 3 < c) { ds.push_back({v[i + 1], v[i + 2], v[i + 3]}); i += 4; continue; } if (i + 1 >= c) throw runtime_error("option " + k); string x = v[i + 1]; i += 2; if (k == "fils") fils = stoi(x); else if (k == "connues") kn.push_back(x); else if (k == "cibles") cb.push_back(x); else if (k == "tire") tire = x; else if (k == "choix") choix = x; else if (k == "plafond") ch.plafond = stoull(x); else if (k == "optimiste") opt = stoi(x); else if (k == "refus") { ifstream f(x); refus.taille(1 << 20); string l; int sd; while (getline(f, l)) if (l.size() > 9) refus.add(Board::parse(l[1] == ' ' ? l.substr(2) : l, sd).key(B)); } else throw runtime_error("option " + k); }
+    for (int i = 2; i < c;) { string k = v[i]; if (k == "pions" && i + 3 < c) { ds.push_back({v[i + 1], v[i + 2], v[i + 3]}); i += 4; continue; } if (i + 1 >= c) throw runtime_error("option " + k); string x = v[i + 1]; i += 2; if (k == "fils") fils = stoi(x); else if (k == "connues") kn.push_back(x); else if (k == "cibles") cb.push_back(x); else if (k == "tire") tire = x; else if (k == "choix") choix = x; else if (k == "plafond") ch.plafond = stoull(x); else if (k == "optimiste") opt = stoi(x); else if (k == "pieces") pieces = stoi(x); else if (k == "refus") { ifstream f(x); refus.taille(1 << 20); string l; int sd; while (getline(f, l)) if (l.size() > 9) refus.add(Board::parse(l[1] == ' ' ? l.substr(2) : l, sd).key(B)); } else throw runtime_error("option " + k); }
     if (!kn.empty()) lire(kn);
     for (auto& d : ds) {
         u64 wp = 0, bp = 0; { int f = 0, r = 5; for (char ch : d.p) { if (ch == '/') { f = 0; r--; } else if (ch >= '1' && ch <= '6') f += ch - '0'; else if (ch == 'P' || ch == 'p') { if (r < 1 || r > 4 || f > 5) throw runtime_error("pions " + d.p); (ch == 'P' ? wp : bp) |= bit(6 * r + f++); } else throw runtime_error("pions " + d.p); } }

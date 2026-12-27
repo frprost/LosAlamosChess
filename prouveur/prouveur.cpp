@@ -781,6 +781,9 @@ static int front(Store& db, Work& tt, const Opt& o, Engine& e, const Board* root
         got.push_back(k); db.add(k); if (db.full) db.fit(db.bits + 1); if (l[0] == 'F') leaves[k] = 0; } }
     for (auto& k : got) if (!leaves.count(k) && uncovered(db, Board::from(k))) { leaves[k] = 0; undone++; }
     auto pieces = [](const Board& b) { return cnt(b.c[W] | b.c[B]); };
+    // À 13 pièces et plus, un coup nettement moins bon que le premier choix du moteur ouvre des branches entières à prouver : il coûte plus cher.
+    // Cela change l'ordre des essais, jamais ce qui compte comme preuve.
+    auto behind = [&](const Board& z, int top, int score) { return pieces(z) >= 13 ? max(0, min(min(top, 300) - min(score, 300), 80)) / 2 : 0; };
     using Item = pair<pair<int, long>, Key>; auto after = [](const Item& a, const Item& b) { return a.first > b.first; };
     priority_queue<Item, vector<Item>, decltype(after)> todo(after); long seq = 0;
     auto push = [&](const Key& k) { Board b = Board::from(k); todo.push({{3 * pieces(b) + uncovered(db, b), --seq}, k}); };
@@ -955,7 +958,7 @@ static int front(Store& db, Work& tt, const Opt& o, Engine& e, const Board* root
                                 for (auto& [score, s] : tips) for (int q = 0; q < cw; q++) if (score >= -40 && name(w[q]) == s) {
                                     Board z = y.play(W, w[q]); Key x = z.key(B); if (banned.count(x)) continue;
                                     if (barred(x)) { if (score < 150 && uncovered(db, z)) continue; fine.insert(x); gain.push_back(x); }
-                                    int cost = 3 * uncovered(db, z) + 4 * pieces(z) - min(score, 300) / (score >= 150 ? 20 : 100) + max(0, -score) / 3 + 6 * max(0, material(z, B) - material(z, W)) - simplify(y, z) - (o.cut && score >= o.cut ? 2000 : 0);
+                                    int cost = 3 * uncovered(db, z) + 4 * pieces(z) - min(score, 300) / (score >= 150 ? 20 : 100) + max(0, -score) / 3 + 6 * max(0, material(z, B) - material(z, W)) - simplify(y, z) - (o.cut && score >= o.cut ? 2000 : 0) + behind(z, tips.front().first, score);
                                     if (cost < best) { best = cost; to = x; }
                                 }
                                 for (auto& x : gain) ofstream(out + ".gains", ios::app) << Board::from(x).fen(B) << "\n";
@@ -1071,7 +1074,7 @@ static int front(Store& db, Work& tt, const Opt& o, Engine& e, const Board* root
                         if (banned.count(k) || (score < 150 && uncovered(db, z))) continue;
                         fine.insert(k); ofstream(out + ".gains", ios::app) << z.fen(B) << "\n";
                     }
-                    int cost = 3 * uncovered(db, z) + 4 * pieces(z) - min(score, 300) / (score >= 150 ? 20 : 100) + max(0, -score) / 3 + 6 * max(0, material(z, B) - material(z, W)) - simplify(y, z) - (o.cut && score >= o.cut ? 2000 : 0);
+                    int cost = 3 * uncovered(db, z) + 4 * pieces(z) - min(score, 300) / (score >= 150 ? 20 : 100) + max(0, -score) / 3 + 6 * max(0, material(z, B) - material(z, W)) - simplify(y, z) - (o.cut && score >= o.cut ? 2000 : 0) + behind(z, x.tips.front().first, score);
                     if (cost < best) { best = cost; pick = k; }
                 }
             }
