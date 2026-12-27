@@ -4,7 +4,7 @@
 <header><nav><span class="titre">Solving Los Alamos chess</span><a href="index.html">Home</a><a href="method.html">Method</a><a href="sizes.html">Sizes</a><a href="trials.html">Trials and errors</a><a href="compute.html">Compute</a><a href="baby.html">Baby 5x5</a><a href="log.html" aria-current=page>Log</a><a href="../journal.html" lang="fr">Français</a></nav></header>
 <main>
 <h1>Log</h1>
-<p class="chapeau">What was done, in order, failures included. Last update: 27 December 2026, 9:30 am.</p>
+<p class="chapeau">What was done, in order, failures included. Last update: 27 December 2026, 11:30 am.</p>
 <div class="etat"><p><strong>30 of 48 positions proved.</strong> The 31st is not closed.</p>
 <p>Proved outright: 11 of its 16 Black moves. Conditionally, see below: 15 of 16. The missing one is the knight move Nc6, which will be settled together with position 32.</p></div>
 <h2>22 and 23 December: the first method</h2>
@@ -162,8 +162,12 @@
 <h3>The whole machine on one position at a time</h3>
 <p>This test showed something else: big positions give way when every core works on a single one. The main computation gave them 3 seconds on one thread. So Re6, stopped at 64 open positions, has been handled this way since 9:15 am. At 9:31 am, 19 of the first 22 are <strong>proved</strong>, with the +3 cut and still to be verified, 11 of them with 13 or 14 pieces.</p>
 <p>Re6 is not closed. It will resume with these proofs, and it may still open new positions.</p>
-<h2>27 December, 9:30 am: where things stand</h2>
-<div class="defile"><table><thead><tr><th>Measure, at 9:30 am</th><th class="n">Value</th></tr></thead><tbody><tr><td>Positions proved and verified</td><td class="n">38,333,116</td></tr><tr><td>Positions settled since, to be verified again at the end</td><td class="n">about 123,700,000</td></tr><tr><td>Black moves settled in position 32, which also closes 31</td><td class="n">10 of 15, 4 of them with the +3 cut; for Kc5, only Kd6 is missing</td></tr><tr><td>F leaves still to be proved</td><td class="n">1,940 at most, many of which will not be needed</td></tr></tbody></table></div>
+<h3>Two passes on Re6: useful, not enough yet</h3>
+<table><tr><th>Pass</th><th>Time per position</th><th>Proved</th><th>Re6 afterwards, at its lowest</th></tr><tr><td>Morning, test included</td><td>90 s</td><td>36 of 60</td><td>9 open positions</td></tr><tr><td>10:23 to 11:17 am</td><td>60 s</td><td>70 of 108</td><td>14 open positions</td></tr></table>
+<p>In between, Re6 had climbed back to 108 while studying what follows its big positions. At 11:32 am it stands at 69. It is not closed. Positions with 14 pieces or more hold out best: none of the 17 in the second pass gave way.</p>
+<p>After the first pass, the verifier reported 4 Black moves without an answer. They lead back to position 32 and to the one after Kd6, which are assumed to hold during this study, and the check did not count them. Once these assumptions were added, it read 180 million positions with no error. The result is still conditional.</p>
+<h2>27 December, 11:30 am: where things stand</h2>
+<div class="defile"><table><thead><tr><th>Measure, at 11:30 am</th><th class="n">Value</th></tr></thead><tbody><tr><td>Positions proved and verified</td><td class="n">38,333,116</td></tr><tr><td>Positions settled since, to be verified again at the end</td><td class="n">about 140,900,000</td></tr><tr><td>Black moves settled in position 32, which also closes 31</td><td class="n">10 of 15, 4 of them with the +3 cut; for Kc5, only Kd6 is missing</td></tr><tr><td>F leaves still to be proved</td><td class="n">1,980 at most, many of which will not be needed</td></tr></tbody></table></div>
 <p>The number of open positions rises and falls in waves: opening a large position brings up endgames, which then close. The number of Black moves settled is a better measure of progress. The computer was off on the 25th from 12:20 to 6:25 pm: no result lost, but six hours of computing missed.</p>
 <h2>Next</h2>
 <ol><li>Empty the list, verify everything again and close positions 31 and 32 conditionally.</li><li>Climb to the first move of the model game.</li><li>Prove the F leaves that were set aside.</li><li>Do the same work for Black, against each of White’s 10 first moves.</li></ol>

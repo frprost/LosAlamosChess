@@ -40,7 +40,7 @@ page('index.html','Accueil',f'''
 
 page('methode.html','Méthode',f'''
 <h1>Méthode</h1>
-<p class="note">Mise à jour le 26 décembre 2026. Le principe n’a pas changé depuis le début, mais les règles, si : les anciennes sont gardées en bas de page, avec ce qu’il en reste. Les résultats sont sur la page <a href="calcul.html">Calcul</a>.</p>
+<p class="note">Mise à jour le 27 décembre 2026. Le principe n’a pas changé depuis le début, mais les règles, si : les anciennes sont gardées en bas de page, avec ce qu’il en reste. Les résultats sont sur la page <a href="calcul.html">Calcul</a>.</p>
 <p class="chapeau">On ne cherche pas le meilleur coup. On cherche celui qui termine la preuve le plus vite.</p>
 <h2>Résoudre sans tout parcourir</h2>
 <p>Une résolution <em>forte</em> donnerait la valeur de toutes les positions. Une résolution <em>faible</em> ne donne que celle de la position de départ, avec une stratégie pour chaque camp. C’est ce second but qui est visé, comme dans l’article de Mehdi Mhalla et Frédéric Prost, <a href="https://arxiv.org/abs/1307.7118">Gardner’s Minichess Variant is solved</a> (2013).</p>
@@ -55,7 +55,7 @@ page('methode.html','Méthode',f'''
 <h2>Les règles actuelles pour les Blancs</h2>
 <p>Le prouveur tient une liste de positions que les Blancs sont supposés tenir, et cherche une réponse à chaque coup noir :</p>
 <ol><li><strong>Partie finie ou position déjà prouvée.</strong> Mat, pat, Noirs sans matériel pour mater, ou retour dans l’oracle : rien à ajouter.</li>
-<li><strong>Preuve directe.</strong> Le prouveur cherche seul, sans avis du moteur : 3 secondes, ou 30 secondes à 10 pièces ou moins. Il essaie d’abord les coups blancs qui mènent près de positions déjà prouvées. Cela change l’ordre des essais, jamais ce qui compte comme preuve.</li>
+<li><strong>Preuve directe.</strong> Le prouveur cherche seul, sans avis du moteur : 3 secondes, ou 30 secondes à 10 pièces ou moins. Il essaie d’abord les coups blancs qui mènent près de positions déjà prouvées. Cela change l’ordre des essais, jamais ce qui compte comme preuve. Quand un coup reste bloqué, ses positions ouvertes sont reprises une par une avec presque toute la machine, 60 à 90 secondes chacune.</li>
 <li><strong>Avis du moteur.</strong> Sinon, le moteur propose plusieurs coups. Le programme retient celui qui tient et qui ajoute le moins de travail : peu de pièces, peu de coups noirs sans réponse, pas de matériel donné.</li>
 <li><strong>Simplifier les finales.</strong> À 10 pièces ou moins, il préfère prendre ou attaquer les derniers pions noirs, et échanger les tours. Sans pion ni tour, un cavalier seul ne mate pas.</li>
 <li><strong>Finales interdites.</strong> Une finale perdante ou trop vaste est évitée, sauf si les Blancs y gagnent.</li>

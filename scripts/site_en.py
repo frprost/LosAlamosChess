@@ -39,7 +39,7 @@ page('index.html','Home',f'''
 
 page('method.html','Method',f'''
 <h1>Method</h1>
-<p class="note">Updated on 26 December 2026. The principle has not changed since the start, but the rules have: the old ones are kept at the bottom of the page, with what remains of them. The results are on the <a href="compute.html">Compute</a> page.</p>
+<p class="note">Updated on 27 December 2026. The principle has not changed since the start, but the rules have: the old ones are kept at the bottom of the page, with what remains of them. The results are on the <a href="compute.html">Compute</a> page.</p>
 <p class="chapeau">We do not look for the best move. We look for the one that finishes the proof soonest.</p>
 <h2>Solving without searching everything</h2>
 <p>A <em>strong</em> solution would give the value of every position. A <em>weak</em> solution gives only that of the starting position, with a strategy for each side. The second is the goal here, as in the paper by Mehdi Mhalla and Frédéric Prost, <a href="https://arxiv.org/abs/1307.7118">Gardner’s Minichess Variant is solved</a> (2013).</p>
@@ -54,7 +54,7 @@ page('method.html','Method',f'''
 <h2>The current rules for White</h2>
 <p>The prover keeps a list of positions that White is assumed to hold, and looks for an answer to every Black move:</p>
 <ol><li><strong>Game over, or position already proved.</strong> Mate, stalemate, Black without mating material, or a return into the oracle: nothing to add.</li>
-<li><strong>Direct proof.</strong> The prover searches on its own, without the engine: 3 seconds, or 30 seconds with 10 pieces or fewer. It first tries the White moves that lead near positions already proved. This changes the order of the attempts, never what counts as proof.</li>
+<li><strong>Direct proof.</strong> The prover searches on its own, without the engine: 3 seconds, or 30 seconds with 10 pieces or fewer. It first tries the White moves that lead near positions already proved. This changes the order of the attempts, never what counts as proof. When a move stays stuck, its open positions are taken up one by one with almost the whole machine, 60 to 90 seconds each.</li>
 <li><strong>Engine advice.</strong> Otherwise the engine suggests several moves. The program keeps the one that holds and adds the least work: few pieces, few unanswered Black moves, no material given away.</li>
 <li><strong>Simplify endgames.</strong> With 10 pieces or fewer, it prefers to take or attack Black’s last pawns and to exchange rooks. With no pawn and no rook, a lone knight cannot mate.</li>
 <li><strong>Forbidden endgames.</strong> A losing or oversized endgame is avoided, unless White is winning in it.</li>
