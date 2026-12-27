@@ -4,7 +4,7 @@
 <header><nav><span class="titre">Solving Los Alamos chess</span><a href="index.html">Home</a><a href="method.html">Method</a><a href="sizes.html">Sizes</a><a href="trials.html">Trials and errors</a><a href="compute.html">Compute</a><a href="baby.html">Baby 5x5</a><a href="log.html" aria-current=page>Log</a><a href="../journal.html" lang="fr">Français</a></nav></header>
 <main>
 <h1>Log</h1>
-<p class="chapeau">What was done, in order, failures included. Last update: 27 December 2026, 4 am.</p>
+<p class="chapeau">What was done, in order, failures included. Last update: 27 December 2026, 5:30 am.</p>
 <div class="etat"><p><strong>30 of 48 positions proved.</strong> The 31st is not closed.</p>
 <p>Proved outright: 11 of its 16 Black moves. Conditionally, see below: 15 of 16. The missing one is the knight move Nc6, which will be settled together with position 32.</p></div>
 <h2>22 and 23 December: the first method</h2>
@@ -148,8 +148,12 @@
 <p>But the 12-piece exits resist: none of the 25 tried is proved in 30 seconds. A new choice needs 462 of them. Without them, millions of smaller exits would have to be proved.</p>
 <p>Those 462 exits have only <strong>five different pawn structures</strong>, all reached by pushing pawns. So the program chains the blocks: the most advanced structures first, then the one of b4. The computation is running.</p>
 <p>Re6 is spreading in turn: from 35 open positions after midnight, it rose to 249 at 3:30 am.</p>
-<h2>27 December, 4 am: where things stand</h2>
-<div class="defile"><table><thead><tr><th>Measure, at 3:30 am</th><th class="n">Value</th></tr></thead><tbody><tr><td>Positions proved and verified</td><td class="n">38,333,116</td></tr><tr><td>Positions settled since, to be verified again at the end</td><td class="n">about 104,200,000</td></tr><tr><td>Black moves settled in position 32, which also closes 31</td><td class="n">10 of 15, 4 of them with the +3 cut; for Kc5, only Kd6 is missing</td></tr><tr><td>F leaves still to be proved</td><td class="n">1,796 at most, many of which will not be needed</td></tr></tbody></table></div>
+<h3>Chained blocks: dropped for b4, the idea remains</h3>
+<p>Once these five structures are chained to the one of b4, 80 of the 88 target positions hold, if all the assumed exits are good. But three ways of choosing those exits each go past a million positions. Proving them one by one is out of reach. The 72 structures reached by pushing pawns would have taken seven more hours, probably to get stuck at the same place: the computation is stopped.</p>
+<p>One useful measure remains: the draw seems to hold almost everywhere in this family, but it rests on a very large number of different captures.</p>
+<p>Re6 rose to 333 open positions, then came back down to 158 around 5:30 am. The free cores now prove what blocks it.</p>
+<h2>27 December, 5:30 am: where things stand</h2>
+<div class="defile"><table><thead><tr><th>Measure, at 5:30 am</th><th class="n">Value</th></tr></thead><tbody><tr><td>Positions proved and verified</td><td class="n">38,333,116</td></tr><tr><td>Positions settled since, to be verified again at the end</td><td class="n">about 113,300,000</td></tr><tr><td>Black moves settled in position 32, which also closes 31</td><td class="n">10 of 15, 4 of them with the +3 cut; for Kc5, only Kd6 is missing</td></tr><tr><td>F leaves still to be proved</td><td class="n">1,840 at most, many of which will not be needed</td></tr></tbody></table></div>
 <p>The number of open positions rises and falls in waves: opening a large position brings up endgames, which then close. The number of Black moves settled is a better measure of progress. The computer was off on the 25th from 12:20 to 6:25 pm: no result lost, but six hours of computing missed.</p>
 <h2>Next</h2>
 <ol><li>Empty the list, verify everything again and close positions 31 and 32 conditionally.</li><li>Climb to the first move of the model game.</li><li>Prove the F leaves that were set aside.</li><li>Do the same work for Black, against each of White’s 10 first moves.</li></ol>
