@@ -81,6 +81,9 @@ Placements comptés exactement, puis tirage au hasard et filtres de légalité (
 
 ### Cible pour la taille de la preuve : facteur 1 000 par rapport à Gardner
 
+**Remplacée le 27 décembre 2026.** Notre preuve complète de Gardner compte 3 310 121 positions pour les Blancs et 15 050 146 pour les Noirs.
+La même règle donne alors 14 à 31 milliards de positions en 6x6, dans le cas idéal. Voir `docs/tailles.html`. Le texte qui suit est l'ancienne cible.
+
 Hypothèse de travail, pas une prévision : la preuve grandit comme la racine carrée de l'espace, soit 770
 (avec promotions) à 1 680 (sans). C'est le cas idéal, où le bon coup est choisi du premier coup. Les retours
 en arrière et des pions qui se bloquent moins vite peuvent faire bien pire.
