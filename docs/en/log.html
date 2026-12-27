@@ -4,7 +4,7 @@
 <header><nav><span class="titre">Solving Los Alamos chess</span><a href="index.html">Home</a><a href="method.html">Method</a><a href="sizes.html">Sizes</a><a href="trials.html">Trials and errors</a><a href="compute.html">Compute</a><a href="baby.html">Baby 5x5</a><a href="gardner.html">Gardner 5x5</a><a href="log.html" aria-current=page>Log</a><a href="../journal.html" lang="fr">Français</a></nav></header>
 <main>
 <h1>Log</h1>
-<p class="chapeau">What was done, in order, failures included. Last update: 27 December 2026, 6 pm.</p>
+<p class="chapeau">What was done, in order, failures included. Last update: 27 December 2026, 8 pm.</p>
 <div class="etat"><p><strong>30 of 48 positions proved.</strong> The 31st is not closed.</p>
 <p>Proved outright: 11 of its 16 Black moves. Conditionally, see below: 15 of 16. The missing one is the knight move Nc6, which will be settled together with position 32.</p></div>
 <h2>22 and 23 December: the first method</h2>
@@ -182,8 +182,12 @@
 <table><tr><th>Time</th><th>Door closed: positions depending on it</th><th>List before</th><th>List after</th></tr><tr><td>4:26 pm</td><td>207 of 215</td><td>202</td><td>9</td></tr><tr><td>5:14 pm</td><td>51 of 58</td><td>49</td><td>7</td></tr><tr><td>5:56 pm</td><td>96 of 127, and another 19 of 127</td><td>118</td><td>8</td></tr></table>
 <p>Falling to 8 does not mean that Re6 is 8 positions away from the end. White has to play something else, and every line after that new move still has to be proved. So the list climbs again each time; late in the afternoon it climbed less high.</p>
 <p>The search for missed wins now runs before every turn. It had a flaw: it skipped the positions that were still open. Once corrected, it accepted 256 of them at once at 5:55 pm, nearly all in a branch that was ruled out just afterwards. Many will not be needed: from now on, doors come first.</p>
-<h2>27 December, 6 pm: where things stand</h2>
-<div class="defile"><table><thead><tr><th>Measure, at 6 pm</th><th class="n">Value</th></tr></thead><tbody><tr><td>Positions proved and verified</td><td class="n">38,333,116</td></tr><tr><td>Positions settled since, to be verified again at the end</td><td class="n">about 162,600,000</td></tr><tr><td>Black moves settled in position 32, which also closes 31</td><td class="n">10 of 15, 4 of them with the +3 cut; for Kc5, only Kd6 is missing</td></tr><tr><td>F leaves still to be proved</td><td class="n">2,559 at most, many of which will not be needed</td></tr></tbody></table></div>
+<h3>Why the prover kept opening these doors</h3>
+<p>Closing doors one by one treats the symptom. The cause lies in how moves are chosen: the prover preferred the answer that adds the least work right away, almost ignoring the engine’s score. In a small endgame, that is a good choice. With 13 pieces or more, a clearly weaker move opens a whole branch.</p>
+<p>Since 6:29 pm, in these large positions, moving away from the engine’s first choice costs more. This changes the order of the attempts, never what counts as proof. During the first hour the list peaked at 64 positions, against 214 and 118 in two of the earlier turns.</p>
+<p><strong>It was not enough.</strong> Three more doors have been closed since, the last at 8:07 pm, and one of them controlled 56 of the 74 open positions. And the latest route keeps almost all the pieces: at 8 pm the list was back up to 88, of which 66 had 13 pieces or more.</p>
+<h2>27 December, 8 pm: where things stand</h2>
+<div class="defile"><table><thead><tr><th>Measure, at 8 pm</th><th class="n">Value</th></tr></thead><tbody><tr><td>Positions proved and verified</td><td class="n">38,333,116</td></tr><tr><td>Positions settled since, to be verified again at the end</td><td class="n">about 165,400,000</td></tr><tr><td>Black moves settled in position 32, which also closes 31</td><td class="n">10 of 15, 4 of them with the +3 cut; for Kc5, only Kd6 is missing</td></tr><tr><td>F leaves still to be proved</td><td class="n">2,787 at most, many of which will not be needed</td></tr></tbody></table></div>
 <p>The number of open positions rises and falls in waves: opening a large position brings up endgames, which then close. The number of Black moves settled is a better measure of progress. The computer was off on the 25th from 12:20 to 6:25 pm: no result lost, but six hours of computing missed.</p>
 <h2>Next</h2>
 <ol><li>Empty the list, verify everything again and close positions 31 and 32 conditionally.</li><li>Climb to the first move of the model game.</li><li>Prove the F leaves that were set aside.</li><li>Do the same work for Black, against each of White’s 10 first moves.</li></ol>
