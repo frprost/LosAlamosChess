@@ -4,7 +4,7 @@
 <header><nav><span class="titre">Résoudre Los Alamos chess</span><a href="index.html">Accueil</a><a href="methode.html">Méthode</a><a href="tailles.html">Tailles</a><a href="essais.html">Essais et erreurs</a><a href="calcul.html">Calcul</a><a href="baby.html">Baby 5x5</a><a href="journal.html" aria-current=page>Journal</a><a href="en/log.html" lang="en">English</a></nav></header>
 <main>
 <h1>Journal</h1>
-<p class="chapeau">Ce qui a été fait, dans l’ordre, avec les échecs. Dernière mise à jour : 26 décembre 2026, 23 h 30.</p>
+<p class="chapeau">Ce qui a été fait, dans l’ordre, avec les échecs. Dernière mise à jour : 27 décembre 2026, 1 h 30.</p>
 <div class="etat"><p><strong>30 positions prouvées sur 48.</strong> La 31<sup>e</sup> n’est pas fermée.</p>
 <p>Prouvé pour de bon : 11 de ses 16 coups noirs. Sous condition, voir plus bas : 15 sur 16. Il manque le coup de cavalier Cc6, qui se réglera avec la position 32.</p></div>
 <h2>22 et 23 décembre : la première méthode</h2>
@@ -139,11 +139,15 @@
 <p>La relecture a rejoué 10,2 millions de coups noirs en 31 secondes, sans mat des Blancs, et le vérificateur a accepté l’oracle réécrit. Un contrôle par un programme indépendant reste à faire. Le fichier et son lecteur sont dans le dossier <code>coups</code> du dépôt. Cela aide à publier, pas à chercher.</p>
 <h3>Une idée essayée, pas encore adoptée</h3>
 <p>Chaque lot de positions attend la plus lente, et des fils restent inoccupés. Une version sans attente a été essayée sur cinq finales : pas de gain net sur ces listes courtes. Elle sera réessayée sur un gros coup.</p>
-<h2>26 décembre à 23 h 30 : où on en est</h2>
-<div class="defile"><table><thead><tr><th>Mesure, à 23 h 30</th><th class="n">Valeur</th></tr></thead><tbody><tr><td>Positions prouvées et vérifiées</td><td class="n">38 333 116</td></tr><tr><td>Positions acquises depuis, à revérifier à la fin</td><td class="n">environ 86 800 000</td></tr><tr><td>Coups noirs réglés dans la position 32, qui ferme aussi la 31</td><td class="n">10 sur 15, dont 4 à +3 près ; pour Rc5, il ne manque que Rd6</td></tr><tr><td>Feuilles F encore à prouver</td><td class="n">1 515 au plus, dont beaucoup ne serviront pas</td></tr></tbody></table></div>
+<h2>27 décembre, dans la nuit : choisir les sorties</h2>
+<p>Les 25 structures de pions sont calculées, puis celle qui bloque b4. Elle passe de 1,7 à 2,6 % de positions tenues, et aucune des 102 positions ouvertes de b4 concernées n’est fermée. Les structures voisines manquent elles aussi de sorties prouvées. Cette voie seule ne suffit pas.</p>
+<p>Un second programme choisit donc un petit nombre de sorties qui suffirait : 1 010 pour 72 positions ouvertes de b4. Le prouveur les prend une par une, 30 secondes chacune. À 1 h 30, sur 373 essayées, <strong>215 sont prouvées</strong>, 127 résistent et 31 sont perdantes pour les Blancs. Il suffit d’en remplacer certaines par d’autres : le programme refera son choix sans elles. Rien n’est fermé pour l’instant.</p>
+<p>De son côté, Te6 a varié entre 35 et 88 positions ouvertes en deux heures. Il en avait 138 à sa mise en pause. Le nombre de feuilles F augmente aussi : 1 729 à prouver au plus, contre 1 515 deux heures plus tôt.</p>
+<h2>27 décembre à 1 h 30 : où on en est</h2>
+<div class="defile"><table><thead><tr><th>Mesure, à 1 h 30</th><th class="n">Valeur</th></tr></thead><tbody><tr><td>Positions prouvées et vérifiées</td><td class="n">38 333 116</td></tr><tr><td>Positions acquises depuis, à revérifier à la fin</td><td class="n">environ 92 300 000</td></tr><tr><td>Coups noirs réglés dans la position 32, qui ferme aussi la 31</td><td class="n">10 sur 15, dont 4 à +3 près ; pour Rc5, il ne manque que Rd6</td></tr><tr><td>Feuilles F encore à prouver</td><td class="n">1 729 au plus, dont beaucoup ne serviront pas</td></tr></tbody></table></div>
 <p>Le nombre de positions ouvertes monte et descend par vagues : ouvrir une grosse position fait apparaître des finales, qui se ferment ensuite. Le nombre de coups noirs réglés dit mieux le chemin parcouru. L’ordinateur s’est arrêté le 25 de 12 h 20 à 18 h 25 : aucun résultat perdu, mais six heures de calcul en moins.</p>
 <h2>Ensuite</h2>
 <ol><li>Vider la liste, revérifier l’ensemble et fermer les positions 31 et 32 sous condition.</li><li>Remonter jusqu’au premier coup de la partie modèle.</li><li>Prouver les feuilles F mises de côté.</li><li>Faire le même travail pour les Noirs, contre chacun des 10 premiers coups blancs.</li></ol>
 </main>
-<footer>État au 26 décembre 2026. Moteur dérivé de Stockfish, licence GPL v3. Sources et données : <a href="https://github.com/frprost/LosAlamosChess">dépôt du projet</a>.</footer>
+<footer>État au 27 décembre 2026. Moteur dérivé de Stockfish, licence GPL v3. Sources et données : <a href="https://github.com/frprost/LosAlamosChess">dépôt du projet</a>.</footer>
 <script src="plateau.js"></script></body></html>
