@@ -3,7 +3,7 @@ def corps(fr, nb, tab, fig):
     PORTE = '3r2/3n2/P3R1/1P2k1/1K3N/6'
     if fr: return f'''
 <h1>Journal</h1>
-<p class="chapeau">Ce qui a été fait, dans l’ordre, avec les échecs. Dernière mise à jour : 27 décembre 2026, 1 h 30.</p>
+<p class="chapeau">Ce qui a été fait, dans l’ordre, avec les échecs. Dernière mise à jour : 27 décembre 2026, 4 h.</p>
 <div class="etat"><p><strong>30 positions prouvées sur 48.</strong> La 31<sup>e</sup> n’est pas fermée.</p>
 <p>Prouvé pour de bon : 11 de ses 16 coups noirs. Sous condition, voir plus bas : 15 sur 16. Il manque le coup de cavalier Cc6, qui se réglera avec la position 32.</p></div>
 <h2>22 et 23 décembre : la première méthode</h2>
@@ -147,19 +147,24 @@ def corps(fr, nb, tab, fig):
 <p>Les 25 structures de pions sont calculées, puis celle qui bloque b4. Elle passe de 1,7 à 2,6 % de positions tenues, et aucune des 102 positions ouvertes de b4 concernées n’est fermée. Les structures voisines manquent elles aussi de sorties prouvées. Cette voie seule ne suffit pas.</p>
 <p>Un second programme choisit donc un petit nombre de sorties qui suffirait : 1 010 pour 72 positions ouvertes de b4. Le prouveur les prend une par une, 30 secondes chacune. À 1 h 30, sur 373 essayées, <strong>215 sont prouvées</strong>, 127 résistent et 31 sont perdantes pour les Blancs. Il suffit d’en remplacer certaines par d’autres : le programme refera son choix sans elles. Rien n’est fermé pour l’instant.</p>
 <p>De son côté, Te6 a varié entre 35 et 88 positions ouvertes en deux heures. Il en avait 138 à sa mise en pause. Le nombre de feuilles F augmente aussi : 1 729 à prouver au plus, contre 1 515 deux heures plus tôt.</p>
-<h2>27 décembre à 1 h 30 : où on en est</h2>
-{tab(['Mesure, à 1 h 30','Valeur'],[
+<h3>Presque toutes les sorties difficiles viennent de cinq structures</h3>
+<p>Le premier tour s’est arrêté à la sortie 491 : une ancienne base de positions connues avait été donnée au prouveur. Son autocontrôle a signalé une position sans réponse. La réponse existait dans la bonne base. En tout, 492 sorties sont maintenant prouvées, à +3 près et à revérifier.</p>
+<p>Mais les sorties à 12 pièces résistent : aucune des 25 essayées ne se prouve en 30 secondes. Un nouveau choix en demande 462. Sans elles, il faudrait prouver des millions de sorties plus petites.</p>
+<p>Ces 462 sorties n’ont que <strong>cinq structures de pions</strong> différentes, toutes obtenues en poussant des pions. Le programme enchaîne donc les blocs : d’abord les structures les plus avancées, puis celle de b4. Le calcul est en cours.</p>
+<p>Te6 s’étale à son tour : de 35 positions ouvertes à minuit passé, il est monté à 249 à 3 h 30.</p>
+<h2>27 décembre à 4 h : où on en est</h2>
+{tab(['Mesure, à 3 h 30','Valeur'],[
 ['Positions prouvées et vérifiées',nb(38333116)],
-['Positions acquises depuis, à revérifier à la fin','environ '+nb(92300000)],
+['Positions acquises depuis, à revérifier à la fin','environ '+nb(104200000)],
 ['Coups noirs réglés dans la position 32, qui ferme aussi la 31','10 sur 15, dont 4 à +3 près ; pour Rc5, il ne manque que Rd6'],
-['Feuilles F encore à prouver',nb(1729)+' au plus, dont beaucoup ne serviront pas']],(1,))}
+['Feuilles F encore à prouver',nb(1796)+' au plus, dont beaucoup ne serviront pas']],(1,))}
 <p>Le nombre de positions ouvertes monte et descend par vagues : ouvrir une grosse position fait apparaître des finales, qui se ferment ensuite. Le nombre de coups noirs réglés dit mieux le chemin parcouru. L’ordinateur s’est arrêté le 25 de 12 h 20 à 18 h 25 : aucun résultat perdu, mais six heures de calcul en moins.</p>
 <h2>Ensuite</h2>
 <ol><li>Vider la liste, revérifier l’ensemble et fermer les positions 31 et 32 sous condition.</li><li>Remonter jusqu’au premier coup de la partie modèle.</li><li>Prouver les feuilles F mises de côté.</li><li>Faire le même travail pour les Noirs, contre chacun des 10 premiers coups blancs.</li></ol>
 '''
     return f'''
 <h1>Log</h1>
-<p class="chapeau">What was done, in order, failures included. Last update: 27 December 2026, 1:30 am.</p>
+<p class="chapeau">What was done, in order, failures included. Last update: 27 December 2026, 4 am.</p>
 <div class="etat"><p><strong>30 of 48 positions proved.</strong> The 31st is not closed.</p>
 <p>Proved outright: 11 of its 16 Black moves. Conditionally, see below: 15 of 16. The missing one is the knight move Nc6, which will be settled together with position 32.</p></div>
 <h2>22 and 23 December: the first method</h2>
@@ -303,12 +308,17 @@ def corps(fr, nb, tab, fig):
 <p>The 25 pawn structures are computed, then the one that blocks b4. It goes from 1.7 to 2.6% of positions held, and none of the 102 open b4 positions concerned is closed. The neighbouring structures lack proved exits too. This path alone is not enough.</p>
 <p>So a second program picks a small number of exits that would be enough: 1,010 for 72 open positions of b4. The prover takes them one by one, 30 seconds each. At 1:30 am, out of 373 tried, <strong>215 are proved</strong>, 127 resist and 31 are losing for White. Some only need to be replaced by others: the program will choose again without them. Nothing is closed yet.</p>
 <p>Meanwhile, Re6 has varied between 35 and 88 open positions in two hours. It had 138 when it was put on hold. The number of F leaves grows too: at most 1,729 to prove, against 1,515 two hours earlier.</p>
-<h2>27 December, 1:30 am: where things stand</h2>
-{tab(['Measure, at 1:30 am','Value'],[
+<h3>Almost all the hard exits come from five structures</h3>
+<p>The first round stopped at exit 491: an old base of known positions had been given to the prover. Its self-check reported a position without an answer. The answer was in the right base. In all, 492 exits are now proved, up to +3 and to be verified again.</p>
+<p>But the 12-piece exits resist: none of the 25 tried is proved in 30 seconds. A new choice needs 462 of them. Without them, millions of smaller exits would have to be proved.</p>
+<p>Those 462 exits have only <strong>five different pawn structures</strong>, all reached by pushing pawns. So the program chains the blocks: the most advanced structures first, then the one of b4. The computation is running.</p>
+<p>Re6 is spreading in turn: from 35 open positions after midnight, it rose to 249 at 3:30 am.</p>
+<h2>27 December, 4 am: where things stand</h2>
+{tab(['Measure, at 3:30 am','Value'],[
 ['Positions proved and verified',nb(38333116)],
-['Positions settled since, to be verified again at the end','about '+nb(92300000)],
+['Positions settled since, to be verified again at the end','about '+nb(104200000)],
 ['Black moves settled in position 32, which also closes 31','10 of 15, 4 of them with the +3 cut; for Kc5, only Kd6 is missing'],
-['F leaves still to be proved',nb(1729)+' at most, many of which will not be needed']],(1,))}
+['F leaves still to be proved',nb(1796)+' at most, many of which will not be needed']],(1,))}
 <p>The number of open positions rises and falls in waves: opening a large position brings up endgames, which then close. The number of Black moves settled is a better measure of progress. The computer was off on the 25th from 12:20 to 6:25 pm: no result lost, but six hours of computing missed.</p>
 <h2>Next</h2>
 <ol><li>Empty the list, verify everything again and close positions 31 and 32 conditionally.</li><li>Climb to the first move of the model game.</li><li>Prove the F leaves that were set aside.</li><li>Do the same work for Black, against each of White’s 10 first moves.</li></ol>
