@@ -4,7 +4,7 @@
 <header><nav><span class="titre">Solving Los Alamos chess</span><a href="index.html">Home</a><a href="method.html">Method</a><a href="sizes.html">Sizes</a><a href="trials.html">Trials and errors</a><a href="compute.html">Compute</a><a href="baby.html">Baby 5x5</a><a href="gardner.html">Gardner 5x5</a><a href="log.html" aria-current=page>Log</a><a href="../journal.html" lang="fr">Français</a></nav></header>
 <main>
 <h1>Log</h1>
-<p class="chapeau">What was done, in order, failures included. Last update: 28 December 2026, 4:45 pm.</p>
+<p class="chapeau">What was done, in order, failures included. Last update: 28 December 2026, 7:05 pm.</p>
 <div class="etat"><p><strong>30 of 48 positions proved.</strong> The 31st is not closed.</p>
 <p>Proved outright: 11 of its 16 Black moves. Conditionally, see below: 15 of 16. The missing one is the knight move Nc6, which will be settled together with position 32.</p></div>
 <h2>22 and 23 December: the first method</h2>
@@ -239,8 +239,15 @@
 <p>Four key positions out of six were proved conditionally by 3:37 pm, including a 10-piece ending that the two sessions closed together. One had settled 13 of Black’s 14 replies, the other proved the missing position.</p>
 <p>A second set of key positions had been lost for lack of memory at 3:27 pm. The real cause has been found: a 4 GB engine table stayed in memory without being used. It is now stored on disk while key positions are computed, and the next set ran to the end.</p>
 <p>At most 2,870 F leaves are left to prove, against 2,611 at 2:45 pm: 314 wins have just been added, faster than proofs were checked.</p>
-<h2>28 December, 4:45 pm: where things stand</h2>
-<div class="defile"><table><thead><tr><th>Measure, at 4:45 pm</th><th class="n">Value</th></tr></thead><tbody><tr><td>Positions proved and verified</td><td class="n">38,333,116</td></tr><tr><td>Positions settled since, to be verified again at the end</td><td class="n">about 240,500,000</td></tr><tr><td>Black moves settled in position 32, which also closes 31</td><td class="n">10 of 15, 4 of them with the +3 cut; for Kc5, only Kd6 is missing</td></tr><tr><td>F leaves still to be proved</td><td class="n">2,870 at most, many of which will not be needed</td></tr></tbody></table></div>
+<h3>28 December, 7:05 pm: Kd6 restarts from 8 positions, but still ends at 82</h3>
+<p><strong>Kd6 is not closed, and we remain at 30 steps out of 48.</strong> No move of position 32 has closed since Ka5, on 26 December. Each turn restarts from a lower point, then the list grows again.</p>
+<table><tr><th>Kd6</th><th>Start of turn</th><th>End</th></tr><tr><td>Fifth turn, 5:43 pm</td><td>16</td><td>90</td></tr><tr><td>Sixth turn, 7:05 pm</td><td>8</td><td>82</td></tr></table>
+<p>Between the two turns, the 90 open positions were taken up again one by one, for at most 45 seconds each: 66 were proved conditionally. The check found 0 errors over 296,615,552 positions.</p>
+<p>While this computation goes on, the other session studies the blocking positions ahead of time and proves White’s wins. After Rc5, the move chosen at 4:30 pm, 12 of Black’s 14 replies are now proved and checked.</p>
+<p>In the sixth turn, one branch controlled 33 of the 51 positions with no proved answer in the 6:44 pm reading. At 7:05 pm, White switched there from Kc1 to a3: the engine gives 0 to both moves after 45 seconds, but it sees only two serious Black replies after a3.</p>
+<p>There are 2,521 F leaves left to prove, against at most 2,870 at 4:45 pm. The wins from the sixth turn will be added to them.</p>
+<h2>28 December, 7:05 pm: where things stand</h2>
+<div class="defile"><table><thead><tr><th>Measure, at 7:05 pm</th><th class="n">Value</th></tr></thead><tbody><tr><td>Positions proved and verified</td><td class="n">38,333,116</td></tr><tr><td>Positions settled since, to be verified again at the end</td><td class="n">about 249,200,000</td></tr><tr><td>Black moves settled in position 32, which also closes 31</td><td class="n">10 of 15, 4 of them with the +3 cut; for Kc5, only Kd6 is missing</td></tr><tr><td>F leaves still to be proved</td><td class="n">2,521 at most, many of which will not be needed</td></tr></tbody></table></div>
 <p>The number of open positions rises and falls in waves: opening a large position brings up endgames, which then close. The number of Black moves settled is a better measure of progress. The computer was off on the 25th from 12:20 to 6:25 pm: no result lost, but six hours of computing missed.</p>
 <h2>Next</h2>
 <ol><li>Empty the list, verify everything again and close positions 31 and 32 conditionally.</li><li>Climb to the first move of the model game.</li><li>Prove the F leaves that were set aside.</li><li>Do the same work for Black, against each of White’s 10 first moves.</li></ol>

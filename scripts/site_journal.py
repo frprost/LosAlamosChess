@@ -3,7 +3,7 @@ def corps(fr, nb, tab, fig):
     PORTE = '3r2/3n2/P3R1/1P2k1/1K3N/6'
     if fr: return f'''
 <h1>Journal</h1>
-<p class="chapeau">Ce qui a été fait, dans l’ordre, avec les échecs. Dernière mise à jour : 28 décembre 2026, 16 h 45.</p>
+<p class="chapeau">Ce qui a été fait, dans l’ordre, avec les échecs. Dernière mise à jour : 28 décembre 2026, 19 h 05.</p>
 <div class="etat"><p><strong>30 positions prouvées sur 48.</strong> La 31<sup>e</sup> n’est pas fermée.</p>
 <p>Prouvé pour de bon : 11 de ses 16 coups noirs. Sous condition, voir plus bas : 15 sur 16. Il manque le coup de cavalier Cc6, qui se réglera avec la position 32.</p></div>
 <h2>22 et 23 décembre : la première méthode</h2>
@@ -243,19 +243,26 @@ def corps(fr, nb, tab, fig):
 <p>Quatre nœuds sur six ont été prouvés sous condition à 15 h 37, dont une finale de 10 pièces que les deux sessions ont fermée ensemble. L’une avait réglé 13 des 14 réponses noires, l’autre a prouvé la position qui manquait.</p>
 <p>Une deuxième série de nœuds avait été perdue faute de mémoire à 15 h 27. La vraie cause est trouvée : une table du moteur de 4 Go restait en mémoire sans servir. Elle est maintenant rangée sur le disque pendant les nœuds, et la série suivante est allée au bout.</p>
 <p>Il reste 2 870 feuilles F au plus à prouver, contre 2 611 à 14 h 45 : 314 gains viennent de s’y ajouter, plus vite que les preuves n’ont été vérifiées.</p>
-<h2>28 décembre à 16 h 45 : où on en est</h2>
-{tab(['Mesure, à 16 h 45','Valeur'],[
+<h3>28 décembre, 19 h 05 : Rd6 repart de 8 positions, mais finit encore à 82</h3>
+<p><strong>Rd6 n’est pas fermé, et on reste à 30 étapes sur 48.</strong> Aucun coup de la position 32 ne s’est fermé depuis Ra5, le 26 décembre. Chaque tour repart de plus bas, puis la liste remonte.</p>
+<table><tr><th>Rd6</th><th>Au départ du tour</th><th>À la fin</th></tr><tr><td>Cinquième tour, 17 h 43</td><td>16</td><td>90</td></tr><tr><td>Sixième tour, 19 h 05</td><td>8</td><td>82</td></tr></table>
+<p>Entre les deux tours, les 90 positions ouvertes ont été reprises une par une, 45 secondes chacune au plus : 66 ont été prouvées sous condition. La vérification a trouvé 0 erreur sur 296 615 552 positions.</p>
+<p>Pendant que ce calcul avance, l’autre session étudie d’avance les positions qui bloquent et prouve les gains des Blancs. Après Tc5, le coup choisi à 16 h 30, 12 des 14 réponses noires sont maintenant prouvées et vérifiées.</p>
+<p>Au sixième tour, une branche commandait 33 des 51 positions sans réponse prouvée au relevé de 18 h 44. À 19 h 05, les Blancs y sont passés de Rc1 à a3 : le moteur donne 0 aux deux coups après 45 secondes, mais il ne voit que deux réponses noires sérieuses après a3.</p>
+<p>Il reste 2 521 feuilles F à prouver, contre 2 870 au plus à 16 h 45. Les gains du sixième tour s’y ajouteront.</p>
+<h2>28 décembre à 19 h 05 : où on en est</h2>
+{tab(['Mesure, à 19 h 05','Valeur'],[
 ['Positions prouvées et vérifiées',nb(38333116)],
-['Positions acquises depuis, à revérifier à la fin','environ '+nb(240500000)],
+['Positions acquises depuis, à revérifier à la fin','environ '+nb(249200000)],
 ['Coups noirs réglés dans la position 32, qui ferme aussi la 31','10 sur 15, dont 4 à +3 près ; pour Rc5, il ne manque que Rd6'],
-['Feuilles F encore à prouver',nb(2870)+' au plus, dont beaucoup ne serviront pas']],(1,))}
+['Feuilles F encore à prouver',nb(2521)+' au plus, dont beaucoup ne serviront pas']],(1,))}
 <p>Le nombre de positions ouvertes monte et descend par vagues : ouvrir une grosse position fait apparaître des finales, qui se ferment ensuite. Le nombre de coups noirs réglés dit mieux le chemin parcouru. L’ordinateur s’est arrêté le 25 de 12 h 20 à 18 h 25 : aucun résultat perdu, mais six heures de calcul en moins.</p>
 <h2>Ensuite</h2>
 <ol><li>Vider la liste, revérifier l’ensemble et fermer les positions 31 et 32 sous condition.</li><li>Remonter jusqu’au premier coup de la partie modèle.</li><li>Prouver les feuilles F mises de côté.</li><li>Faire le même travail pour les Noirs, contre chacun des 10 premiers coups blancs.</li></ol>
 '''
     return f'''
 <h1>Log</h1>
-<p class="chapeau">What was done, in order, failures included. Last update: 28 December 2026, 4:45 pm.</p>
+<p class="chapeau">What was done, in order, failures included. Last update: 28 December 2026, 7:05 pm.</p>
 <div class="etat"><p><strong>30 of 48 positions proved.</strong> The 31st is not closed.</p>
 <p>Proved outright: 11 of its 16 Black moves. Conditionally, see below: 15 of 16. The missing one is the knight move Nc6, which will be settled together with position 32.</p></div>
 <h2>22 and 23 December: the first method</h2>
@@ -495,12 +502,19 @@ def corps(fr, nb, tab, fig):
 <p>Four key positions out of six were proved conditionally by 3:37 pm, including a 10-piece ending that the two sessions closed together. One had settled 13 of Black’s 14 replies, the other proved the missing position.</p>
 <p>A second set of key positions had been lost for lack of memory at 3:27 pm. The real cause has been found: a 4 GB engine table stayed in memory without being used. It is now stored on disk while key positions are computed, and the next set ran to the end.</p>
 <p>At most 2,870 F leaves are left to prove, against 2,611 at 2:45 pm: 314 wins have just been added, faster than proofs were checked.</p>
-<h2>28 December, 4:45 pm: where things stand</h2>
-{tab(['Measure, at 4:45 pm','Value'],[
+<h3>28 December, 7:05 pm: Kd6 restarts from 8 positions, but still ends at 82</h3>
+<p><strong>Kd6 is not closed, and we remain at 30 steps out of 48.</strong> No move of position 32 has closed since Ka5, on 26 December. Each turn restarts from a lower point, then the list grows again.</p>
+<table><tr><th>Kd6</th><th>Start of turn</th><th>End</th></tr><tr><td>Fifth turn, 5:43 pm</td><td>16</td><td>90</td></tr><tr><td>Sixth turn, 7:05 pm</td><td>8</td><td>82</td></tr></table>
+<p>Between the two turns, the 90 open positions were taken up again one by one, for at most 45 seconds each: 66 were proved conditionally. The check found 0 errors over 296,615,552 positions.</p>
+<p>While this computation goes on, the other session studies the blocking positions ahead of time and proves White’s wins. After Rc5, the move chosen at 4:30 pm, 12 of Black’s 14 replies are now proved and checked.</p>
+<p>In the sixth turn, one branch controlled 33 of the 51 positions with no proved answer in the 6:44 pm reading. At 7:05 pm, White switched there from Kc1 to a3: the engine gives 0 to both moves after 45 seconds, but it sees only two serious Black replies after a3.</p>
+<p>There are 2,521 F leaves left to prove, against at most 2,870 at 4:45 pm. The wins from the sixth turn will be added to them.</p>
+<h2>28 December, 7:05 pm: where things stand</h2>
+{tab(['Measure, at 7:05 pm','Value'],[
 ['Positions proved and verified',nb(38333116)],
-['Positions settled since, to be verified again at the end','about '+nb(240500000)],
+['Positions settled since, to be verified again at the end','about '+nb(249200000)],
 ['Black moves settled in position 32, which also closes 31','10 of 15, 4 of them with the +3 cut; for Kc5, only Kd6 is missing'],
-['F leaves still to be proved',nb(2870)+' at most, many of which will not be needed']],(1,))}
+['F leaves still to be proved',nb(2521)+' at most, many of which will not be needed']],(1,))}
 <p>The number of open positions rises and falls in waves: opening a large position brings up endgames, which then close. The number of Black moves settled is a better measure of progress. The computer was off on the 25th from 12:20 to 6:25 pm: no result lost, but six hours of computing missed.</p>
 <h2>Next</h2>
 <ol><li>Empty the list, verify everything again and close positions 31 and 32 conditionally.</li><li>Climb to the first move of the model game.</li><li>Prove the F leaves that were set aside.</li><li>Do the same work for Black, against each of White’s 10 first moves.</li></ol>
