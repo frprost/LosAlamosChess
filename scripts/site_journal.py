@@ -3,7 +3,7 @@ def corps(fr, nb, tab, fig):
     PORTE = '3r2/3n2/P3R1/1P2k1/1K3N/6'
     if fr: return f'''
 <h1>Journal</h1>
-<p class="chapeau">Ce qui a été fait, dans l’ordre, avec les échecs. Dernière mise à jour : 28 décembre 2026, 12 h 45.</p>
+<p class="chapeau">Ce qui a été fait, dans l’ordre, avec les échecs. Dernière mise à jour : 28 décembre 2026, 14 h 45.</p>
 <div class="etat"><p><strong>30 positions prouvées sur 48.</strong> La 31<sup>e</sup> n’est pas fermée.</p>
 <p>Prouvé pour de bon : 11 de ses 16 coups noirs. Sous condition, voir plus bas : 15 sur 16. Il manque le coup de cavalier Cc6, qui se réglera avec la position 32.</p></div>
 <h2>22 et 23 décembre : la première méthode</h2>
@@ -230,19 +230,25 @@ def corps(fr, nb, tab, fig):
 <table><tr><th>Rd6</th><th>Positions ouvertes</th></tr><tr><td>Ancienne liste</td><td>246</td></tr><tr><td>Reprise à 11 h 46</td><td>13</td></tr><tr><td>Fin du premier tour, 12 h 22</td><td>57</td></tr></table>
 <p>La liste est restée entre 21 et 58 pendant presque tout le tour, sans s’emballer comme celle de Te6. Mais il reste 18 grosses positions, de 13 à 16 pièces. Rd6 n’est pas fermé non plus.</p>
 <p>Au départ, 574 gains vus par le moteur avaient été admis en feuilles F pour Rd6. En moins d’une heure, 569 ont été prouvés <strong>sans aucune condition</strong> et vérifiés. Le total des feuilles F à prouver baisse donc, malgré ces ajouts.</p>
-<h2>28 décembre à 12 h 45 : où on en est</h2>
-{tab(['Mesure, à 12 h 45','Valeur'],[
+<h3>28 décembre, 14 h 45 : la branche qui bloquait Rd6 est prouvée</h3>
+<p><strong>Rd6 n’est pas fermé, et on reste à 30 étapes sur 48.</strong> Mais la position de 14 pièces qui pesait le plus lourd, une finale de tours et de cavaliers, est tombée. Au milieu du deuxième tour, elle commandait 29 des 49 positions sans réponse prouvée.</p>
+<table><tr><th>Rd6</th><th>Positions ouvertes</th></tr><tr><td>Fin du premier tour, 12 h 22</td><td>57</td></tr><tr><td>Fin du deuxième tour, 13 h 50</td><td>72</td></tr><tr><td>Reprise à 14 h 40, après 4 nœuds prouvés sur 7</td><td>13</td></tr></table>
+<p>La série précédente n’avait donné que 2 nœuds sur 8. Une famille de finales a donc été évitée : les Blancs placent leur tour ailleurs, pour la même note du moteur. Les preuves des nœuds restent sous condition, car elles peuvent s’appuyer sur des feuilles F.</p>
+<p>Le travail est maintenant partagé entre deux sessions. L’une fait avancer Rd6 et choisit le chemin des Blancs. L’autre prouve les feuilles F, à +3 selon AlamosFish2, sans aucune condition. Il en restait 3 480 au plus à 8 h ; il en reste 2 611, alors que 1 680 gains s’y sont ajoutés entre-temps.</p>
+<p>À 14 h 01, une série de nœuds a été perdue faute de mémoire : trop de calculs tournaient en même temps. Les vérifications attendent désormais qu’il y ait assez de place.</p>
+<h2>28 décembre à 14 h 45 : où on en est</h2>
+{tab(['Mesure, à 14 h 45','Valeur'],[
 ['Positions prouvées et vérifiées',nb(38333116)],
-['Positions acquises depuis, à revérifier à la fin','environ '+nb(226800000)],
+['Positions acquises depuis, à revérifier à la fin','environ '+nb(237000000)],
 ['Coups noirs réglés dans la position 32, qui ferme aussi la 31','10 sur 15, dont 4 à +3 près ; pour Rc5, il ne manque que Rd6'],
-['Feuilles F encore à prouver',nb(2808)+' au plus, dont beaucoup ne serviront pas']],(1,))}
+['Feuilles F encore à prouver',nb(2611)+' au plus, dont beaucoup ne serviront pas']],(1,))}
 <p>Le nombre de positions ouvertes monte et descend par vagues : ouvrir une grosse position fait apparaître des finales, qui se ferment ensuite. Le nombre de coups noirs réglés dit mieux le chemin parcouru. L’ordinateur s’est arrêté le 25 de 12 h 20 à 18 h 25 : aucun résultat perdu, mais six heures de calcul en moins.</p>
 <h2>Ensuite</h2>
 <ol><li>Vider la liste, revérifier l’ensemble et fermer les positions 31 et 32 sous condition.</li><li>Remonter jusqu’au premier coup de la partie modèle.</li><li>Prouver les feuilles F mises de côté.</li><li>Faire le même travail pour les Noirs, contre chacun des 10 premiers coups blancs.</li></ol>
 '''
     return f'''
 <h1>Log</h1>
-<p class="chapeau">What was done, in order, failures included. Last update: 28 December 2026, 12:45 pm.</p>
+<p class="chapeau">What was done, in order, failures included. Last update: 28 December 2026, 2:45 pm.</p>
 <div class="etat"><p><strong>30 of 48 positions proved.</strong> The 31st is not closed.</p>
 <p>Proved outright: 11 of its 16 Black moves. Conditionally, see below: 15 of 16. The missing one is the knight move Nc6, which will be settled together with position 32.</p></div>
 <h2>22 and 23 December: the first method</h2>
@@ -469,12 +475,18 @@ def corps(fr, nb, tab, fig):
 <table><tr><th>Kd6</th><th>Open positions</th></tr><tr><td>Old list</td><td>246</td></tr><tr><td>Restart at 11:46 am</td><td>13</td></tr><tr><td>End of the first turn, 12:22 pm</td><td>57</td></tr></table>
 <p>The list stayed between 21 and 58 for almost the whole turn, without running away as it did for Re6. But 18 large positions remain, with 13 to 16 pieces. Kd6 is not closed either.</p>
 <p>At the start, 574 wins seen by the engine had been accepted as F leaves for Kd6. In less than an hour, 569 of them were proved <strong>with no condition at all</strong> and checked. So the total number of F leaves to prove is going down despite these additions.</p>
-<h2>28 December, 12:45 pm: where things stand</h2>
-{tab(['Measure, at 12:45 pm','Value'],[
+<h3>28 December, 2:45 pm: the branch that was blocking Kd6 is proved</h3>
+<p><strong>Kd6 is not closed, and we remain at 30 steps out of 48.</strong> But the 14-piece position that weighed the most, an ending with rooks and knights, has fallen. Halfway through the second turn, it controlled 29 of the 49 positions with no proved answer.</p>
+<table><tr><th>Kd6</th><th>Open positions</th></tr><tr><td>End of the first turn, 12:22 pm</td><td>57</td></tr><tr><td>End of the second turn, 1:50 pm</td><td>72</td></tr><tr><td>Restart at 2:40 pm, after 4 key positions out of 7 were proved</td><td>13</td></tr></table>
+<p>The previous set had proved only 2 key positions out of 8. One family of endings was therefore avoided: White puts the rook elsewhere, for the same engine score. The proofs of key positions remain conditional, since they may rely on F leaves.</p>
+<p>The work is now shared between two sessions. One moves Kd6 forward and chooses White’s path. The other proves the F leaves, rated +3 by AlamosFish2, with no condition at all. At most 3,480 were left at 8 am; 2,611 are left now, even though 1,680 wins were added in the meantime.</p>
+<p>At 2:01 pm, a set of key positions was lost for lack of memory: too many computations were running at once. Checks now wait until there is enough room.</p>
+<h2>28 December, 2:45 pm: where things stand</h2>
+{tab(['Measure, at 2:45 pm','Value'],[
 ['Positions proved and verified',nb(38333116)],
-['Positions settled since, to be verified again at the end','about '+nb(226800000)],
+['Positions settled since, to be verified again at the end','about '+nb(237000000)],
 ['Black moves settled in position 32, which also closes 31','10 of 15, 4 of them with the +3 cut; for Kc5, only Kd6 is missing'],
-['F leaves still to be proved',nb(2808)+' at most, many of which will not be needed']],(1,))}
+['F leaves still to be proved',nb(2611)+' at most, many of which will not be needed']],(1,))}
 <p>The number of open positions rises and falls in waves: opening a large position brings up endgames, which then close. The number of Black moves settled is a better measure of progress. The computer was off on the 25th from 12:20 to 6:25 pm: no result lost, but six hours of computing missed.</p>
 <h2>Next</h2>
 <ol><li>Empty the list, verify everything again and close positions 31 and 32 conditionally.</li><li>Climb to the first move of the model game.</li><li>Prove the F leaves that were set aside.</li><li>Do the same work for Black, against each of White’s 10 first moves.</li></ol>
