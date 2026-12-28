@@ -3,7 +3,7 @@ def corps(fr, nb, tab, fig):
     PORTE = '3r2/3n2/P3R1/1P2k1/1K3N/6'
     if fr: return f'''
 <h1>Journal</h1>
-<p class="chapeau">Ce qui a été fait, dans l’ordre, avec les échecs. Dernière mise à jour : 28 décembre 2026, 6 h.</p>
+<p class="chapeau">Ce qui a été fait, dans l’ordre, avec les échecs. Dernière mise à jour : 28 décembre 2026, 8 h.</p>
 <div class="etat"><p><strong>30 positions prouvées sur 48.</strong> La 31<sup>e</sup> n’est pas fermée.</p>
 <p>Prouvé pour de bon : 11 de ses 16 coups noirs. Sous condition, voir plus bas : 15 sur 16. Il manque le coup de cavalier Cc6, qui se réglera avec la position 32.</p></div>
 <h2>22 et 23 décembre : la première méthode</h2>
@@ -214,19 +214,25 @@ def corps(fr, nb, tab, fig):
 <p>Elle a reçu cinq minutes au lieu de 45 secondes, avec presque toute la machine. <strong>Elle a été prouvée en 4 min 43 s, sous condition</strong>, et trois positions au-dessus d’elle, jusqu’à 16 pièces, sont tombées aussitôt.</p>
 <p>La méthode est maintenant automatique. Avant chaque tour, le programme repère jusqu’à huit nœuds de ce genre et leur donne cinq minutes chacun. Quand aucun nœud ne se dégage, il revient aux 45 secondes par position.</p>
 <p>Te6 n’est pas fermé : à 6 h, il restait 49 positions ouvertes, surtout à 13 et 14 pièces, dans la partie voisine de la même branche.</p>
-<h2>28 décembre à 6 h : où on en est</h2>
-{tab(['Mesure, à 6 h','Valeur'],[
+<h3>28 décembre, 8 h : le bilan de la nuit</h3>
+<p><strong>Te6 n’est pas fermé, et on est toujours à 30 étapes sur 48.</strong> En fin de tour, la liste est passée de 94 positions ouvertes à 22 h 07 à 54 à 7 h 23, avec un minimum de 34 à 3 h 31.</p>
+<table><tr><th>Série de nœuds, cinq minutes chacun</th><th>Essayés</th><th>Prouvés sous condition</th></tr><tr><td>4 h 45</td><td>10</td><td>6</td></tr><tr><td>6 h 08</td><td>8</td><td>4</td></tr><tr><td>7 h 40</td><td>8</td><td>6</td></tr></table>
+<p>Une branche de 14 pièces a pourtant résisté à chaque essai. Elle commandait 44 des 71 positions sans réponse prouvée. À 7 h 38, son entrée a été rayée : les Blancs doivent jouer autre chose plus haut. Ce n’est pas une erreur corrigée, car le moteur donne les autres coups à égalité. C’est un changement de route, réversible.</p>
+<p>Une partie du calcul est perdue : ce qui a été prouvé dans les branches rayées reste juste, mais ne servira peut-être pas. Si la liste ne descend pas nettement sous 30 dans la matinée, une autre réponse des Blancs à Te6 sera essayée.</p>
+<p>Depuis 1 h, 226 autres positions que le moteur dit gagnantes, dont 54 feuilles F tirées au hasard, ont été prouvées <strong>sans aucune condition</strong> et vérifiées.</p>
+<h2>28 décembre à 8 h : où on en est</h2>
+{tab(['Mesure, à 8 h','Valeur'],[
 ['Positions prouvées et vérifiées',nb(38333116)],
-['Positions acquises depuis, à revérifier à la fin','environ '+nb(206900000)],
+['Positions acquises depuis, à revérifier à la fin','environ '+nb(212200000)],
 ['Coups noirs réglés dans la position 32, qui ferme aussi la 31','10 sur 15, dont 4 à +3 près ; pour Rc5, il ne manque que Rd6'],
-['Feuilles F encore à prouver',nb(3301)+' au plus, dont beaucoup ne serviront pas']],(1,))}
+['Feuilles F encore à prouver',nb(3480)+' au plus, dont beaucoup ne serviront pas']],(1,))}
 <p>Le nombre de positions ouvertes monte et descend par vagues : ouvrir une grosse position fait apparaître des finales, qui se ferment ensuite. Le nombre de coups noirs réglés dit mieux le chemin parcouru. L’ordinateur s’est arrêté le 25 de 12 h 20 à 18 h 25 : aucun résultat perdu, mais six heures de calcul en moins.</p>
 <h2>Ensuite</h2>
 <ol><li>Vider la liste, revérifier l’ensemble et fermer les positions 31 et 32 sous condition.</li><li>Remonter jusqu’au premier coup de la partie modèle.</li><li>Prouver les feuilles F mises de côté.</li><li>Faire le même travail pour les Noirs, contre chacun des 10 premiers coups blancs.</li></ol>
 '''
     return f'''
 <h1>Log</h1>
-<p class="chapeau">What was done, in order, failures included. Last update: 28 December 2026, 6 am.</p>
+<p class="chapeau">What was done, in order, failures included. Last update: 28 December 2026, 8 am.</p>
 <div class="etat"><p><strong>30 of 48 positions proved.</strong> The 31st is not closed.</p>
 <p>Proved outright: 11 of its 16 Black moves. Conditionally, see below: 15 of 16. The missing one is the knight move Nc6, which will be settled together with position 32.</p></div>
 <h2>22 and 23 December: the first method</h2>
@@ -437,12 +443,18 @@ def corps(fr, nb, tab, fig):
 <p>It was given five minutes instead of 45 seconds, with almost the whole machine. <strong>It was proved in 4 min 43 s, conditionally</strong>, and three positions above it, with up to 16 pieces, fell at once.</p>
 <p>The method is now automatic. Before each turn, the program finds up to eight such key positions and gives them five minutes each. When none stands out, it goes back to 45 seconds per position.</p>
 <p>Re6 is not closed: at 6 am, 49 positions were open, mostly with 13 and 14 pieces, in the neighbouring part of the same branch.</p>
-<h2>28 December, 6 am: where things stand</h2>
-{tab(['Measure, at 6 am','Value'],[
+<h3>28 December, 8 am: the night in review</h3>
+<p><strong>Re6 is not closed, and we are still at 30 steps out of 48.</strong> At the end of each turn, the list went from 94 open positions at 10:07 pm to 54 at 7:23 am, with a low of 34 at 3:31 am.</p>
+<table><tr><th>Set of key positions, five minutes each</th><th>Tried</th><th>Proved conditionally</th></tr><tr><td>4:45 am</td><td>10</td><td>6</td></tr><tr><td>6:08 am</td><td>8</td><td>4</td></tr><tr><td>7:40 am</td><td>8</td><td>6</td></tr></table>
+<p>One branch with 14 pieces still held out every time. It controlled 44 of the 71 positions with no proved answer. At 7:38 am its entry was crossed out: White has to play something else higher up. This does not correct a mistake, since the engine rates the other moves as equal. It is a change of route, and it can be undone.</p>
+<p>Part of the computation is lost: what was proved in the crossed-out branches is still correct, but may never be used. If the list does not drop well below 30 during the morning, another White answer to Re6 will be tried.</p>
+<p>Since 1 am, 226 other positions that the engine calls winning, 54 of them F leaves drawn at random, were proved <strong>with no condition at all</strong> and checked.</p>
+<h2>28 December, 8 am: where things stand</h2>
+{tab(['Measure, at 8 am','Value'],[
 ['Positions proved and verified',nb(38333116)],
-['Positions settled since, to be verified again at the end','about '+nb(206900000)],
+['Positions settled since, to be verified again at the end','about '+nb(212200000)],
 ['Black moves settled in position 32, which also closes 31','10 of 15, 4 of them with the +3 cut; for Kc5, only Kd6 is missing'],
-['F leaves still to be proved',nb(3301)+' at most, many of which will not be needed']],(1,))}
+['F leaves still to be proved',nb(3480)+' at most, many of which will not be needed']],(1,))}
 <p>The number of open positions rises and falls in waves: opening a large position brings up endgames, which then close. The number of Black moves settled is a better measure of progress. The computer was off on the 25th from 12:20 to 6:25 pm: no result lost, but six hours of computing missed.</p>
 <h2>Next</h2>
 <ol><li>Empty the list, verify everything again and close positions 31 and 32 conditionally.</li><li>Climb to the first move of the model game.</li><li>Prove the F leaves that were set aside.</li><li>Do the same work for Black, against each of White’s 10 first moves.</li></ol>
