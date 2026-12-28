@@ -4,9 +4,9 @@
 <header><nav><span class="titre">Solving Los Alamos chess</span><a href="index.html">Home</a><a href="method.html">Method</a><a href="sizes.html">Sizes</a><a href="trials.html">Trials and errors</a><a href="compute.html">Compute</a><a href="baby.html">Baby 5x5</a><a href="gardner.html">Gardner 5x5</a><a href="log.html" aria-current=page>Log</a><a href="../journal.html" lang="fr">Français</a></nav></header>
 <main>
 <h1>Log</h1>
-<p class="chapeau">What was done, in order, failures included. Last update: 28 December 2026, 7:05 pm.</p>
-<div class="etat"><p><strong>30 of 48 positions proved.</strong> The 31st is not closed.</p>
-<p>Proved outright: 11 of its 16 Black moves. Conditionally, see below: 15 of 16. The missing one is the knight move Nc6, which will be settled together with position 32.</p></div>
+<p class="chapeau">What was done, in order, failures included. Last update: 28 December 2026, 9:07 pm.</p>
+<div class="etat"><p><strong>30 of 48 positions proved.</strong> The 31st is closed conditionally, with the +3 cut.</p>
+<p>Proved outright: 11 of its 16 Black moves. Conditionally, see below: all 16. The F leaves are still to be proved.</p></div>
 <h2>22 and 23 December: the first method</h2>
 <p>Twenty-two trials on the final position of the model game, and none of them closed. The engine decided which branches to drop. Details are on the <a href="trials.html">Trials and errors</a> page.</p>
 <h2>24 December: a new prover</h2>
@@ -246,11 +246,17 @@
 <p>While this computation goes on, the other session studies the blocking positions ahead of time and proves White’s wins. After Rc5, the move chosen at 4:30 pm, 12 of Black’s 14 replies are now proved and checked.</p>
 <p>In the sixth turn, one branch controlled 33 of the 51 positions with no proved answer in the 6:44 pm reading. At 7:05 pm, White switched there from Kc1 to a3: the engine gives 0 to both moves after 45 seconds, but it sees only two serious Black replies after a3.</p>
 <p>There are 2,521 F leaves left to prove, against at most 2,870 at 4:45 pm. The wins from the sixth turn will be added to them.</p>
-<h2>28 December, 7:05 pm: where things stand</h2>
-<div class="defile"><table><thead><tr><th>Measure, at 7:05 pm</th><th class="n">Value</th></tr></thead><tbody><tr><td>Positions proved and verified</td><td class="n">38,333,116</td></tr><tr><td>Positions settled since, to be verified again at the end</td><td class="n">about 249,200,000</td></tr><tr><td>Black moves settled in position 32, which also closes 31</td><td class="n">10 of 15, 4 of them with the +3 cut; for Kc5, only Kd6 is missing</td></tr><tr><td>F leaves still to be proved</td><td class="n">2,521 at most, many of which will not be needed</td></tr></tbody></table></div>
+<h3>28 December, 9:07 pm: step 31 is closed with the +3 cut, without position 32</h3>
+<p><strong>Step 31 is closed conditionally.</strong> It is not a full proof yet: F leaves remain, positions the engine scores at +3 or more for White and that still have to be proved. The steps proved outright are still 30 out of 48.</p>
+<p>Position 32 had been resisting for three days. The user suggested going back only one move and looking for a transposition into the model game. Just before position 32, White now plays <strong>Nxc6 instead of Nc2</strong>.</p>
+<table><tr><th>After</th><th>Black replies</th><th>Already proved elsewhere</th></tr><tr><td>Nxc6</td><td>12</td><td>11</td></tr><tr><td>Rxc6, then f3</td><td>19</td><td>17</td></tr></table>
+<p>The two replies left after f3 were settled during the evening. A first attempt had wrongly dropped f3: an ending with one pawn less was forbidden to White in advance. Once reopened, it was proved in 35 seconds.</p>
+<p>The final check covers 306,132,220 positions and 1,529,184,607 Black moves: 0 errors. It assumes neither position 32 nor Nxc6. Three older positions that depended on position 32 were removed before this check.</p>
+<h2>28 December, 9:07 pm: where things stand</h2>
+<div class="defile"><table><thead><tr><th>Measure, at 9:07 pm</th><th class="n">Value</th></tr></thead><tbody><tr><td>Positions proved and verified</td><td class="n">38,333,116</td></tr><tr><td>Positions verified conditionally on the F leaves, earlier ones included</td><td class="n">306,132,220</td></tr><tr><td>Black moves settled in position 31</td><td class="n">16 of 16, with the +3 cut</td></tr><tr><td>F leaves still to be proved</td><td class="n">list being computed: many are no longer needed without position 32</td></tr></tbody></table></div>
 <p>The number of open positions rises and falls in waves: opening a large position brings up endgames, which then close. The number of Black moves settled is a better measure of progress. The computer was off on the 25th from 12:20 to 6:25 pm: no result lost, but six hours of computing missed.</p>
 <h2>Next</h2>
-<ol><li>Empty the list, verify everything again and close positions 31 and 32 conditionally.</li><li>Climb to the first move of the model game.</li><li>Prove the F leaves that were set aside.</li><li>Do the same work for Black, against each of White’s 10 first moves.</li></ol>
+<ol><li>Climb to the first move of the model game.</li><li>Prove the F leaves that were set aside.</li><li>Do the same work for Black, against each of White’s 10 first moves.</li></ol>
 </main>
 <footer>Status on 27 December 2026. Engine derived from Stockfish, GPL v3 licence. Sources and data: <a href="https://github.com/frprost/LosAlamosChess">project repository</a>.</footer>
 <script src="../plateau.js"></script></body></html>
