@@ -3,7 +3,7 @@ def corps(fr, nb, tab, fig):
     PORTE = '3r2/3n2/P3R1/1P2k1/1K3N/6'
     if fr: return f'''
 <h1>Journal</h1>
-<p class="chapeau">Ce qui a été fait, dans l’ordre, avec les échecs. Dernière mise à jour : 28 décembre 2026, 14 h 45.</p>
+<p class="chapeau">Ce qui a été fait, dans l’ordre, avec les échecs. Dernière mise à jour : 28 décembre 2026, 16 h 45.</p>
 <div class="etat"><p><strong>30 positions prouvées sur 48.</strong> La 31<sup>e</sup> n’est pas fermée.</p>
 <p>Prouvé pour de bon : 11 de ses 16 coups noirs. Sous condition, voir plus bas : 15 sur 16. Il manque le coup de cavalier Cc6, qui se réglera avec la position 32.</p></div>
 <h2>22 et 23 décembre : la première méthode</h2>
@@ -236,19 +236,26 @@ def corps(fr, nb, tab, fig):
 <p>La série précédente n’avait donné que 2 nœuds sur 8. Une famille de finales a donc été évitée : les Blancs placent leur tour ailleurs, pour la même note du moteur. Les preuves des nœuds restent sous condition, car elles peuvent s’appuyer sur des feuilles F.</p>
 <p>Le travail est maintenant partagé entre deux sessions. L’une fait avancer Rd6 et choisit le chemin des Blancs. L’autre prouve les feuilles F, à +3 selon AlamosFish2, sans aucune condition. Il en restait 3 480 au plus à 8 h ; il en reste 2 611, alors que 1 680 gains s’y sont ajoutés entre-temps.</p>
 <p>À 14 h 01, une série de nœuds a été perdue faute de mémoire : trop de calculs tournaient en même temps. Les vérifications attendent désormais qu’il y ait assez de place.</p>
-<h2>28 décembre à 14 h 45 : où on en est</h2>
-{tab(['Mesure, à 14 h 45','Valeur'],[
+<h3>28 décembre, 16 h 45 : Rd6 remonte, les Blancs changent de coup</h3>
+<p><strong>Rd6 n’est pas fermé, et on reste à 30 étapes sur 48.</strong> L’élan de 14 h 45 n’a pas duré : une fois l’ancienne branche réglée, le calcul a ouvert une partie presque neuve.</p>
+<table><tr><th>Rd6, fin de tour</th><th>Positions ouvertes</th></tr><tr><td>Troisième tour, 15 h 16</td><td>75</td></tr><tr><td>Quatrième tour, 16 h 29</td><td>187</td></tr></table>
+<p>Au quatrième tour, une seule branche commandait 153 des 210 positions sans réponse prouvée. À 16 h 30, elle a été rayée : les Blancs joueront Tc5 au lieu de Cf3. Le moteur donne 0 aux deux coups après 45 secondes de réflexion. Une partie du calcul de ce tour ne servira peut-être pas.</p>
+<p>Quatre nœuds sur six ont été prouvés sous condition à 15 h 37, dont une finale de 10 pièces que les deux sessions ont fermée ensemble. L’une avait réglé 13 des 14 réponses noires, l’autre a prouvé la position qui manquait.</p>
+<p>Une deuxième série de nœuds avait été perdue faute de mémoire à 15 h 27. La vraie cause est trouvée : une table du moteur de 4 Go restait en mémoire sans servir. Elle est maintenant rangée sur le disque pendant les nœuds, et la série suivante est allée au bout.</p>
+<p>Il reste 2 870 feuilles F au plus à prouver, contre 2 611 à 14 h 45 : 314 gains viennent de s’y ajouter, plus vite que les preuves n’ont été vérifiées.</p>
+<h2>28 décembre à 16 h 45 : où on en est</h2>
+{tab(['Mesure, à 16 h 45','Valeur'],[
 ['Positions prouvées et vérifiées',nb(38333116)],
-['Positions acquises depuis, à revérifier à la fin','environ '+nb(237000000)],
+['Positions acquises depuis, à revérifier à la fin','environ '+nb(240500000)],
 ['Coups noirs réglés dans la position 32, qui ferme aussi la 31','10 sur 15, dont 4 à +3 près ; pour Rc5, il ne manque que Rd6'],
-['Feuilles F encore à prouver',nb(2611)+' au plus, dont beaucoup ne serviront pas']],(1,))}
+['Feuilles F encore à prouver',nb(2870)+' au plus, dont beaucoup ne serviront pas']],(1,))}
 <p>Le nombre de positions ouvertes monte et descend par vagues : ouvrir une grosse position fait apparaître des finales, qui se ferment ensuite. Le nombre de coups noirs réglés dit mieux le chemin parcouru. L’ordinateur s’est arrêté le 25 de 12 h 20 à 18 h 25 : aucun résultat perdu, mais six heures de calcul en moins.</p>
 <h2>Ensuite</h2>
 <ol><li>Vider la liste, revérifier l’ensemble et fermer les positions 31 et 32 sous condition.</li><li>Remonter jusqu’au premier coup de la partie modèle.</li><li>Prouver les feuilles F mises de côté.</li><li>Faire le même travail pour les Noirs, contre chacun des 10 premiers coups blancs.</li></ol>
 '''
     return f'''
 <h1>Log</h1>
-<p class="chapeau">What was done, in order, failures included. Last update: 28 December 2026, 2:45 pm.</p>
+<p class="chapeau">What was done, in order, failures included. Last update: 28 December 2026, 4:45 pm.</p>
 <div class="etat"><p><strong>30 of 48 positions proved.</strong> The 31st is not closed.</p>
 <p>Proved outright: 11 of its 16 Black moves. Conditionally, see below: 15 of 16. The missing one is the knight move Nc6, which will be settled together with position 32.</p></div>
 <h2>22 and 23 December: the first method</h2>
@@ -481,12 +488,19 @@ def corps(fr, nb, tab, fig):
 <p>The previous set had proved only 2 key positions out of 8. One family of endings was therefore avoided: White puts the rook elsewhere, for the same engine score. The proofs of key positions remain conditional, since they may rely on F leaves.</p>
 <p>The work is now shared between two sessions. One moves Kd6 forward and chooses White’s path. The other proves the F leaves, rated +3 by AlamosFish2, with no condition at all. At most 3,480 were left at 8 am; 2,611 are left now, even though 1,680 wins were added in the meantime.</p>
 <p>At 2:01 pm, a set of key positions was lost for lack of memory: too many computations were running at once. Checks now wait until there is enough room.</p>
-<h2>28 December, 2:45 pm: where things stand</h2>
-{tab(['Measure, at 2:45 pm','Value'],[
+<h3>28 December, 4:45 pm: Kd6 goes back up, White changes move</h3>
+<p><strong>Kd6 is not closed, and we remain at 30 steps out of 48.</strong> The momentum of 2:45 pm did not last: once the old branch was settled, the computation opened an almost new area.</p>
+<table><tr><th>Kd6, end of turn</th><th>Open positions</th></tr><tr><td>Third turn, 3:16 pm</td><td>75</td></tr><tr><td>Fourth turn, 4:29 pm</td><td>187</td></tr></table>
+<p>In the fourth turn, a single branch controlled 153 of the 210 positions with no proved answer. At 4:30 pm it was crossed out: White will play Rc5 instead of Nf3. The engine gives 0 to both moves after 45 seconds of thought. Part of this turn’s computation may never be used.</p>
+<p>Four key positions out of six were proved conditionally by 3:37 pm, including a 10-piece ending that the two sessions closed together. One had settled 13 of Black’s 14 replies, the other proved the missing position.</p>
+<p>A second set of key positions had been lost for lack of memory at 3:27 pm. The real cause has been found: a 4 GB engine table stayed in memory without being used. It is now stored on disk while key positions are computed, and the next set ran to the end.</p>
+<p>At most 2,870 F leaves are left to prove, against 2,611 at 2:45 pm: 314 wins have just been added, faster than proofs were checked.</p>
+<h2>28 December, 4:45 pm: where things stand</h2>
+{tab(['Measure, at 4:45 pm','Value'],[
 ['Positions proved and verified',nb(38333116)],
-['Positions settled since, to be verified again at the end','about '+nb(237000000)],
+['Positions settled since, to be verified again at the end','about '+nb(240500000)],
 ['Black moves settled in position 32, which also closes 31','10 of 15, 4 of them with the +3 cut; for Kc5, only Kd6 is missing'],
-['F leaves still to be proved',nb(2611)+' at most, many of which will not be needed']],(1,))}
+['F leaves still to be proved',nb(2870)+' at most, many of which will not be needed']],(1,))}
 <p>The number of open positions rises and falls in waves: opening a large position brings up endgames, which then close. The number of Black moves settled is a better measure of progress. The computer was off on the 25th from 12:20 to 6:25 pm: no result lost, but six hours of computing missed.</p>
 <h2>Next</h2>
 <ol><li>Empty the list, verify everything again and close positions 31 and 32 conditionally.</li><li>Climb to the first move of the model game.</li><li>Prove the F leaves that were set aside.</li><li>Do the same work for Black, against each of White’s 10 first moves.</li></ol>

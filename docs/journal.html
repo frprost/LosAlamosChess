@@ -4,7 +4,7 @@
 <header><nav><span class="titre">Résoudre Los Alamos chess</span><a href="index.html">Accueil</a><a href="methode.html">Méthode</a><a href="tailles.html">Tailles</a><a href="essais.html">Essais et erreurs</a><a href="calcul.html">Calcul</a><a href="baby.html">Baby 5x5</a><a href="gardner.html">Gardner 5x5</a><a href="journal.html" aria-current=page>Journal</a><a href="en/log.html" lang="en">English</a></nav></header>
 <main>
 <h1>Journal</h1>
-<p class="chapeau">Ce qui a été fait, dans l’ordre, avec les échecs. Dernière mise à jour : 28 décembre 2026, 14 h 45.</p>
+<p class="chapeau">Ce qui a été fait, dans l’ordre, avec les échecs. Dernière mise à jour : 28 décembre 2026, 16 h 45.</p>
 <div class="etat"><p><strong>30 positions prouvées sur 48.</strong> La 31<sup>e</sup> n’est pas fermée.</p>
 <p>Prouvé pour de bon : 11 de ses 16 coups noirs. Sous condition, voir plus bas : 15 sur 16. Il manque le coup de cavalier Cc6, qui se réglera avec la position 32.</p></div>
 <h2>22 et 23 décembre : la première méthode</h2>
@@ -232,8 +232,15 @@
 <p>La série précédente n’avait donné que 2 nœuds sur 8. Une famille de finales a donc été évitée : les Blancs placent leur tour ailleurs, pour la même note du moteur. Les preuves des nœuds restent sous condition, car elles peuvent s’appuyer sur des feuilles F.</p>
 <p>Le travail est maintenant partagé entre deux sessions. L’une fait avancer Rd6 et choisit le chemin des Blancs. L’autre prouve les feuilles F, à +3 selon AlamosFish2, sans aucune condition. Il en restait 3 480 au plus à 8 h ; il en reste 2 611, alors que 1 680 gains s’y sont ajoutés entre-temps.</p>
 <p>À 14 h 01, une série de nœuds a été perdue faute de mémoire : trop de calculs tournaient en même temps. Les vérifications attendent désormais qu’il y ait assez de place.</p>
-<h2>28 décembre à 14 h 45 : où on en est</h2>
-<div class="defile"><table><thead><tr><th>Mesure, à 14 h 45</th><th class="n">Valeur</th></tr></thead><tbody><tr><td>Positions prouvées et vérifiées</td><td class="n">38 333 116</td></tr><tr><td>Positions acquises depuis, à revérifier à la fin</td><td class="n">environ 237 000 000</td></tr><tr><td>Coups noirs réglés dans la position 32, qui ferme aussi la 31</td><td class="n">10 sur 15, dont 4 à +3 près ; pour Rc5, il ne manque que Rd6</td></tr><tr><td>Feuilles F encore à prouver</td><td class="n">2 611 au plus, dont beaucoup ne serviront pas</td></tr></tbody></table></div>
+<h3>28 décembre, 16 h 45 : Rd6 remonte, les Blancs changent de coup</h3>
+<p><strong>Rd6 n’est pas fermé, et on reste à 30 étapes sur 48.</strong> L’élan de 14 h 45 n’a pas duré : une fois l’ancienne branche réglée, le calcul a ouvert une partie presque neuve.</p>
+<table><tr><th>Rd6, fin de tour</th><th>Positions ouvertes</th></tr><tr><td>Troisième tour, 15 h 16</td><td>75</td></tr><tr><td>Quatrième tour, 16 h 29</td><td>187</td></tr></table>
+<p>Au quatrième tour, une seule branche commandait 153 des 210 positions sans réponse prouvée. À 16 h 30, elle a été rayée : les Blancs joueront Tc5 au lieu de Cf3. Le moteur donne 0 aux deux coups après 45 secondes de réflexion. Une partie du calcul de ce tour ne servira peut-être pas.</p>
+<p>Quatre nœuds sur six ont été prouvés sous condition à 15 h 37, dont une finale de 10 pièces que les deux sessions ont fermée ensemble. L’une avait réglé 13 des 14 réponses noires, l’autre a prouvé la position qui manquait.</p>
+<p>Une deuxième série de nœuds avait été perdue faute de mémoire à 15 h 27. La vraie cause est trouvée : une table du moteur de 4 Go restait en mémoire sans servir. Elle est maintenant rangée sur le disque pendant les nœuds, et la série suivante est allée au bout.</p>
+<p>Il reste 2 870 feuilles F au plus à prouver, contre 2 611 à 14 h 45 : 314 gains viennent de s’y ajouter, plus vite que les preuves n’ont été vérifiées.</p>
+<h2>28 décembre à 16 h 45 : où on en est</h2>
+<div class="defile"><table><thead><tr><th>Mesure, à 16 h 45</th><th class="n">Valeur</th></tr></thead><tbody><tr><td>Positions prouvées et vérifiées</td><td class="n">38 333 116</td></tr><tr><td>Positions acquises depuis, à revérifier à la fin</td><td class="n">environ 240 500 000</td></tr><tr><td>Coups noirs réglés dans la position 32, qui ferme aussi la 31</td><td class="n">10 sur 15, dont 4 à +3 près ; pour Rc5, il ne manque que Rd6</td></tr><tr><td>Feuilles F encore à prouver</td><td class="n">2 870 au plus, dont beaucoup ne serviront pas</td></tr></tbody></table></div>
 <p>Le nombre de positions ouvertes monte et descend par vagues : ouvrir une grosse position fait apparaître des finales, qui se ferment ensuite. Le nombre de coups noirs réglés dit mieux le chemin parcouru. L’ordinateur s’est arrêté le 25 de 12 h 20 à 18 h 25 : aucun résultat perdu, mais six heures de calcul en moins.</p>
 <h2>Ensuite</h2>
 <ol><li>Vider la liste, revérifier l’ensemble et fermer les positions 31 et 32 sous condition.</li><li>Remonter jusqu’au premier coup de la partie modèle.</li><li>Prouver les feuilles F mises de côté.</li><li>Faire le même travail pour les Noirs, contre chacun des 10 premiers coups blancs.</li></ol>
