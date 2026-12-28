@@ -12,7 +12,7 @@ def page(f,title,body):
 <title>{title} · Los Alamos chess</title><link rel="stylesheet" href="../style.css"><link rel="alternate" hreflang="fr" href="../{FR[f]}"></head><body>
 <header><nav><span class="titre">Solving Los Alamos chess</span>{n}<a href="../{FR[f]}" lang="fr">Français</a></nav></header>
 <main>{body}</main>
-<footer>Status on 27 December 2026. Engine derived from Stockfish, GPL v3 licence. Sources and data: <a href="https://github.com/frprost/LosAlamosChess">project repository</a>.</footer>
+<footer>Status on 28 December 2026. Engine derived from Stockfish, GPL v3 licence. Sources and data: <a href="https://github.com/frprost/LosAlamosChess">project repository</a>.</footer>
 <script src="../plateau.js"></script></body></html>''')
 def tab(h,rows,num=()):
     c=lambda i:' class="n"' if i in num else ''
@@ -25,7 +25,7 @@ page('index.html','Home',f'''
 <p class="chapeau">Los Alamos chess is played on a 6 by 6 board, without bishops. This project tries to prove that the game is a draw when both sides play well, using the method that solved Gardner’s 5x5 chess.</p>
 <div class="etat"><p><strong>The draw is not proved.</strong></p>
 <p>Closed: 30 of the 48 positions of a model game, for White. The latest oracle has {nb(1986700)} positions.</p>
-<p>The 31st, 32nd and 33rd are closed with the +3 cut only: some positions are still to be proved. The <a href="log.html">log</a> tells the story. The Black oracles will come after that.</p></div>
+<p>Steps 31 to 34 are closed with the +3 cut only: some positions are still to be proved. The <a href="log.html">log</a> tells the story. The Black oracles will come after that.</p></div>
 <div class="plateaux">{fig('rnqknr/pppppp/6/6/PPPPPP/RNQKNR','Starting position. No castling, no double step, no en passant.')}{fig('n5/r5/4p1/k3P1/2RKN1/6','Final position of the model game, Black to move. The proof starts here and climbs back to the beginning.')}</div>
 <h2>The idea in brief</h2>
 <p>To prove that White at least draws, it is enough to give White <em>one</em> good answer to <em>every</em> Black move. This set of answers is called an oracle. If it leaves no Black move unanswered, it is closed, and the draw is proved for White. The same must then be done for Black.</p>

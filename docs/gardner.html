@@ -41,7 +41,7 @@ for m in b4 c4 d4 e4 f4 Nb4 Nd4; do ./verify black-$m.gz b $m; done</pre>
 <h2>Sources</h2>
 <ul><li>L’article : M. Mhalla, F. Prost, <a href="https://arxiv.org/abs/1307.7118">Gardner’s Minichess Variant is solved</a>, 2013.</li><li>Les programmes de recherche et les données tirées de l’article : dossier <a href="https://github.com/frprost/LosAlamosChess/tree/master/gardner">gardner</a> du dépôt.</li><li>Cette page en PDF : <a href="gardner/gardner-fr.pdf">français</a>, <a href="gardner/gardner-en.pdf">anglais</a>.</li></ul>
 </main>
-<footer>État au 27 décembre 2026. Sources et données : <a href="https://github.com/frprost/LosAlamosChess">dépôt du projet</a>.</footer>
+<footer>État au 28 décembre 2026. Sources et données : <a href="https://github.com/frprost/LosAlamosChess">dépôt du projet</a>.</footer>
 <script src="plateau.js"></script><script>(()=>{const $=i=>document.getElementById(i),T={l:"fr-FR",up:"",stop:"Arrêté.",load:"Téléchargement…",err:"La vérification n’a pas pu se terminer : fichier introuvable ou mémoire insuffisante.",no:"ÉCHEC :",ok:"PASS. Ce camp ne perd jamais : #d positions, #r réponses adverses vérifiées, en #s s."};let w=null,t0;const f=x=>x.toLocaleString(T.l);
 const fin=()=>{if(w)w.terminate();w=null;$('go').disabled=false;$('stop').hidden=true;$('pr').hidden=true};
 $('stop').onclick=()=>{fin();$('dit').textContent=T.stop};

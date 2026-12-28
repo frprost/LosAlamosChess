@@ -89,7 +89,7 @@ w.postMessage({url:u,first:m})}})()</script>'''%('{l:"%s",up:"%s",stop:"%s",load
 <header><nav><span class="titre">{q('Résoudre Los Alamos chess','Solving Los Alamos chess')}</span>{n}{lang}</nav></header>
 <main><style>.plateau{{grid-template-columns:repeat(5,1fr)}}.rejoue{{font:15px/1.5 system-ui,sans-serif}}.rejoue select,.rejoue button{{font:inherit;padding:.35rem .7rem;margin:.2rem .3rem .2rem 0}}progress{{width:100%}}</style>
 {p}</main>
-<footer>{q('État au 27 décembre 2026. Sources et données :','As of 27 December 2026. Sources and data:')} <a href="https://github.com/frprost/LosAlamosChess">{q('dépôt du projet','project repository')}</a>.</footer>
+<footer>{q('État au 28 décembre 2026. Sources et données :','As of 27 December 2026. Sources and data:')} <a href="https://github.com/frprost/LosAlamosChess">{q('dépôt du projet','project repository')}</a>.</footer>
 <script src="{up}plateau.js"></script>{js}</body></html>'''
 def latex(fr):
     site='https://frprost.github.io/LosAlamosChess/'

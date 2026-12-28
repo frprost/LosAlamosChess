@@ -13,7 +13,7 @@ def page(f,titre,corps):
 <title>{titre} · Los Alamos chess</title><link rel="stylesheet" href="style.css"><link rel="alternate" hreflang="en" href="en/{EN[f]}"></head><body>
 <header><nav><span class="titre">Résoudre Los Alamos chess</span>{n}<a href="en/{EN[f]}" lang="en">English</a></nav></header>
 <main>{lier(corps)}</main>
-<footer>État au 27 décembre 2026. Moteur dérivé de Stockfish, licence GPL v3. Sources et données : <a href="https://github.com/frprost/LosAlamosChess">dépôt du projet</a>.</footer>
+<footer>État au 28 décembre 2026. Moteur dérivé de Stockfish, licence GPL v3. Sources et données : <a href="https://github.com/frprost/LosAlamosChess">dépôt du projet</a>.</footer>
 <script src="plateau.js"></script></body></html>''')
 def tab(h,rows,num=()):
     c=lambda i:' class="n"' if i in num else ''
@@ -26,7 +26,7 @@ page('index.html','Accueil',f'''
 <p class="chapeau">Los Alamos chess se joue sur un échiquier de 6 cases sur 6, sans fous. Ce projet cherche à prouver que la partie est nulle si les deux camps jouent bien, avec la méthode qui a résolu les échecs 5x5 de Gardner.</p>
 <div class="etat"><p><strong>La nulle n’est pas prouvée.</strong></p>
 <p>Fermées : 30 des 48 positions d’une partie modèle, pour les Blancs. Le dernier oracle a {nb(1986700)} positions.</p>
-<p>Les 31<sup>e</sup>, 32<sup>e</sup> et 33<sup>e</sup> sont fermées à +3 près : des positions restent à prouver. Le <a href="journal.html">journal</a> raconte la suite. Il restera ensuite les oracles des Noirs.</p></div>
+<p>Les étapes 31 à 34 sont fermées à +3 près : des positions restent à prouver. Le <a href="journal.html">journal</a> raconte la suite. Il restera ensuite les oracles des Noirs.</p></div>
 <div class="plateaux">{fig('rnqknr/pppppp/6/6/PPPPPP/RNQKNR','Position de départ. Pas de roque, pas de double pas, pas de prise en passant.')}{fig('n5/r5/4p1/k3P1/2RKN1/6','Position finale de la partie modèle, trait aux Noirs. La preuve part d’ici et remonte vers le début.')}</div>
 <h2>L’idée en bref</h2>
 <p>Pour prouver que les Blancs font au moins nulle, il suffit de leur donner <em>une</em> bonne réponse à <em>chaque</em> coup noir. L’ensemble de ces réponses s’appelle un oracle. S’il ne laisse aucun coup noir sans réponse, il est fermé, et la nulle est prouvée pour les Blancs. Il faut ensuite faire de même pour les Noirs.</p>
