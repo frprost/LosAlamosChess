@@ -4,7 +4,7 @@
 <header><nav><span class="titre">Solving Los Alamos chess</span><a href="index.html">Home</a><a href="method.html">Method</a><a href="sizes.html">Sizes</a><a href="trials.html">Trials and errors</a><a href="compute.html">Compute</a><a href="baby.html">Baby 5x5</a><a href="gardner.html">Gardner 5x5</a><a href="log.html" aria-current=page>Log</a><a href="../journal.html" lang="fr">Français</a></nav></header>
 <main>
 <h1>Log</h1>
-<p class="chapeau">What was done, in order, failures included. Last update: 28 December 2026, 10:30 am.</p>
+<p class="chapeau">What was done, in order, failures included. Last update: 28 December 2026, 12:45 pm.</p>
 <div class="etat"><p><strong>30 of 48 positions proved.</strong> The 31st is not closed.</p>
 <p>Proved outright: 11 of its 16 Black moves. Conditionally, see below: 15 of 16. The missing one is the knight move Nc6, which will be settled together with position 32.</p></div>
 <h2>22 and 23 December: the first method</h2>
@@ -221,8 +221,13 @@
 <table><tr><th>Time</th><th>Open positions in Re6</th></tr><tr><td>End of turn, 8:49 am</td><td>76</td></tr><tr><td>Restart at 9:32 am, after 5 key positions out of 8 were proved</td><td>5</td></tr><tr><td>End of turn, 10:05 am</td><td>111</td></tr></table>
 <p>The rise comes mostly from a single branch, where the rooks are exchanged and leave knight endings with 11 pieces. Halfway through the turn, it controlled 70 of the 75 positions with no proved answer. Six of its seven key positions were proved by 10:17 am, conditionally. The seventh, the entry to the branch with 14 pieces, held out for five minutes. A new turn has just started.</p>
 <p>As for the F leaves, 734 were proved <strong>with no condition at all</strong>, at ten seconds per position, and checked. That is slightly less than half of those tried, which have 7 to 11 pieces. The others are not refuted, only unresolved. The search for wins also adds new ones at every turn.</p>
-<h2>28 December, 10:30 am: where things stand</h2>
-<div class="defile"><table><thead><tr><th>Measure, at 10:30 am</th><th class="n">Value</th></tr></thead><tbody><tr><td>Positions proved and verified</td><td class="n">38,333,116</td></tr><tr><td>Positions settled since, to be verified again at the end</td><td class="n">about 218,100,000</td></tr><tr><td>Black moves settled in position 32, which also closes 31</td><td class="n">10 of 15, 4 of them with the +3 cut; for Kc5, only Kd6 is missing</td></tr><tr><td>F leaves still to be proved</td><td class="n">3,294 at most, many of which will not be needed</td></tr></tbody></table></div>
+<h3>28 December, 12:45 pm: Re6 paused, Kd6 takes over</h3>
+<p><strong>Re6 is not closed, and we remain at 30 steps out of 48.</strong> Its last turn ended with 163 open positions, most of them under a single branch. At 11:07 am that branch was crossed out: White will play Nc2, which the engine rates slightly higher. Re6 was then paused, with nothing lost, and the machine moved to Kd6, the king on d6 after Kc5.</p>
+<table><tr><th>Kd6</th><th>Open positions</th></tr><tr><td>Old list</td><td>246</td></tr><tr><td>Restart at 11:46 am</td><td>13</td></tr><tr><td>End of the first turn, 12:22 pm</td><td>57</td></tr></table>
+<p>The list stayed between 21 and 58 for almost the whole turn, without running away as it did for Re6. But 18 large positions remain, with 13 to 16 pieces. Kd6 is not closed either.</p>
+<p>At the start, 574 wins seen by the engine had been accepted as F leaves for Kd6. In less than an hour, 569 of them were proved <strong>with no condition at all</strong> and checked. So the total number of F leaves to prove is going down despite these additions.</p>
+<h2>28 December, 12:45 pm: where things stand</h2>
+<div class="defile"><table><thead><tr><th>Measure, at 12:45 pm</th><th class="n">Value</th></tr></thead><tbody><tr><td>Positions proved and verified</td><td class="n">38,333,116</td></tr><tr><td>Positions settled since, to be verified again at the end</td><td class="n">about 226,800,000</td></tr><tr><td>Black moves settled in position 32, which also closes 31</td><td class="n">10 of 15, 4 of them with the +3 cut; for Kc5, only Kd6 is missing</td></tr><tr><td>F leaves still to be proved</td><td class="n">2,808 at most, many of which will not be needed</td></tr></tbody></table></div>
 <p>The number of open positions rises and falls in waves: opening a large position brings up endgames, which then close. The number of Black moves settled is a better measure of progress. The computer was off on the 25th from 12:20 to 6:25 pm: no result lost, but six hours of computing missed.</p>
 <h2>Next</h2>
 <ol><li>Empty the list, verify everything again and close positions 31 and 32 conditionally.</li><li>Climb to the first move of the model game.</li><li>Prove the F leaves that were set aside.</li><li>Do the same work for Black, against each of White’s 10 first moves.</li></ol>
