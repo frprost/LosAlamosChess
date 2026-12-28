@@ -3,7 +3,7 @@ import sys,re,os
 import os; R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/'; sys.path.insert(0,R+'scripts'); import la
 src=open(R+'parties/partie-10s-pions-bloques.pgn').read()
 sans=[t for t in re.sub(r'\{[^}]*\}|\[[^\]]*\]','',src).split() if not re.match(r'^\d+\.|^\*|^1/2',t)]
-chain=[l.split()[0] for l in open(R+'oracle/chain.txt') if l.strip()]
+chain=[l.split()[0] for l in open(R+'oracle/chain.avant-c6.txt') if l.strip()]
 p=la.P('rnqknr/pppppp/6/6/PPPPPP/RNQKNR w - - 0 1'); where={}
 for i,san in enumerate(sans):
     s=san.rstrip('+#'); promo=''

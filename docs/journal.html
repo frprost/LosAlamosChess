@@ -4,9 +4,9 @@
 <header><nav><span class="titre">Résoudre Los Alamos chess</span><a href="index.html">Accueil</a><a href="methode.html">Méthode</a><a href="tailles.html">Tailles</a><a href="essais.html">Essais et erreurs</a><a href="calcul.html">Calcul</a><a href="baby.html">Baby 5x5</a><a href="gardner.html">Gardner 5x5</a><a href="journal.html" aria-current=page>Journal</a><a href="en/log.html" lang="en">English</a></nav></header>
 <main>
 <h1>Journal</h1>
-<p class="chapeau">Ce qui a été fait, dans l’ordre, avec les échecs. Dernière mise à jour : 28 décembre 2026, 21 h 07.</p>
-<div class="etat"><p><strong>30 positions prouvées sur 48.</strong> La 31<sup>e</sup> est fermée sous condition, à +3 près.</p>
-<p>Prouvé pour de bon : 11 de ses 16 coups noirs. Sous condition, voir plus bas : les 16. Il reste à prouver les feuilles F.</p></div>
+<p class="chapeau">Ce qui a été fait, dans l’ordre, avec les échecs. Dernière mise à jour : 28 décembre 2026, 22 h 05.</p>
+<div class="etat"><p><strong>30 positions prouvées sur 48.</strong> Les 31<sup>e</sup>, 32<sup>e</sup> et 33<sup>e</sup> sont fermées sous condition, à +3 près.</p>
+<p>Il reste à prouver leurs feuilles F : 37 pour l’étape 33, et la liste de l’étape 31 est en cours de calcul.</p></div>
 <h2>22 et 23 décembre : la première méthode</h2>
 <p>Vingt-deux essais sur la position finale de la partie modèle, sans en fermer un seul. Le moteur y décidait quelles branches abandonner. Le détail est sur la page <a href="essais.html">Essais et erreurs</a>.</p>
 <h2>24 décembre : un nouveau prouveur</h2>
@@ -252,8 +252,14 @@
 <table><tr><th>Après</th><th>Réponses noires</th><th>Déjà prouvées ailleurs</th></tr><tr><td>Cxc6</td><td>12</td><td>11</td></tr><tr><td>Txc6, puis f3</td><td>19</td><td>17</td></tr></table>
 <p>Les deux réponses qui restaient après f3 ont été réglées dans la soirée. Un premier essai avait écarté f3 à tort : une finale avec un pion de moins était interdite d’avance aux Blancs. Une fois rouverte, elle a été prouvée en 35 secondes.</p>
 <p>Le contrôle final porte sur 306 132 220 positions et 1 529 184 607 coups noirs : 0 erreur. Il ne suppose ni la position 32, ni Cxc6. Trois anciennes positions qui dépendaient de la 32 ont été retirées avant ce contrôle.</p>
-<h2>28 décembre à 21 h 07 : où on en est</h2>
-<div class="defile"><table><thead><tr><th>Mesure, à 21 h 07</th><th class="n">Valeur</th></tr></thead><tbody><tr><td>Positions prouvées et vérifiées</td><td class="n">38 333 116</td></tr><tr><td>Positions vérifiées sous condition des feuilles F, celles d’avant comprises</td><td class="n">306 132 220</td></tr><tr><td>Coups noirs réglés dans la position 31</td><td class="n">16 sur 16, à +3 près</td></tr><tr><td>Feuilles F encore à prouver</td><td class="n">liste en cours de calcul : beaucoup ne servent plus sans la position 32</td></tr></tbody></table></div>
+<h3>28 décembre, 21 h 57 : l’étape 33 est fermée à +3 près</h3>
+<p><strong>La partie modèle passe maintenant par Cxc6.</strong> L’étape 32 est donc la position après ce coup. Elle fait partie de l’ensemble déjà vérifié pour l’étape 31 : elle est fermée à +3 près elle aussi.</p>
+<p>L’étape 33 a 16 pièces et 15 réponses noires. Elle s’est fermée en 35 minutes.</p>
+<table><tr><th>Réponses noires</th><th>Nombre</th><th>État</th></tr><tr><td>Cc6, b4 et dix autres</td><td>12</td><td>prouvées sans condition</td></tr><tr><td>a4</td><td>1</td><td>mène à l’étape 31, à +3 près</td></tr><tr><td>Td6 et Cd3</td><td>2</td><td>fermées à +3 près</td></tr></table>
+<p>Contre Cd3, la dernière à résister, les Blancs peuvent jouer Tc2 : si les Noirs répondent Ce5, Tc1 ramène exactement à l’étape 33. C’est une répétition, donc une nulle.</p>
+<p>Le contrôle porte sur 66 029 651 positions et 237 487 378 coups noirs : 0 erreur. Il suppose l’étape 31 et 37 feuilles F. Une seconde session cherche à prouver ces 37 feuilles pendant que la première attaque l’étape 34.</p>
+<h2>28 décembre à 22 h 05 : où on en est</h2>
+<div class="defile"><table><thead><tr><th>Mesure, à 22 h 05</th><th class="n">Valeur</th></tr></thead><tbody><tr><td>Étapes prouvées sans condition</td><td class="n">30 sur 48</td></tr><tr><td>Étapes fermées à +3 près</td><td class="n">3 : les 31, 32 et 33</td></tr><tr><td>Positions prouvées et vérifiées</td><td class="n">65 971 342</td></tr><tr><td>Positions de l’ensemble qui ferme l’étape 31 à +3 près</td><td class="n">306 132 220</td></tr><tr><td>Feuilles F à prouver pour l’étape 33</td><td class="n">37</td></tr><tr><td>Feuilles F à prouver pour l’étape 31</td><td class="n">liste en cours de calcul</td></tr></tbody></table></div>
 <p>Le nombre de positions ouvertes monte et descend par vagues : ouvrir une grosse position fait apparaître des finales, qui se ferment ensuite. Le nombre de coups noirs réglés dit mieux le chemin parcouru. L’ordinateur s’est arrêté le 25 de 12 h 20 à 18 h 25 : aucun résultat perdu, mais six heures de calcul en moins.</p>
 <h2>Ensuite</h2>
 <ol><li>Remonter jusqu’au premier coup de la partie modèle.</li><li>Prouver les feuilles F mises de côté.</li><li>Faire le même travail pour les Noirs, contre chacun des 10 premiers coups blancs.</li></ol>

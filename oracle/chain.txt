@@ -29,7 +29,7 @@ r5/P1kn1p/2pNp1/4P1/4KP/2R3 b - - 0 1
 1k3r/3n1p/p1pNp1/P3P1/1P2KP/2R3 b - - 0 1
 1k3r/1p1n1p/p1NNp1/P3P1/1P2KP/1R4 b - - 0 1
 1k3r/1p1nnp/p2Np1/P3P1/1P1NKP/1R4 b - - 0 1
-1kn2r/1p1n1p/p3p1/P3P1/1PNNKP/1R4 b - - 0 1
+1kN2r/1p1n1p/p3p1/P3P1/1P1NKP/1R4 b - - 0 1
 1k3r/pp1nnp/3Np1/P3P1/1P1NKP/2R3 b - - 0 1
 1k3r/pp1n1p/3Np1/P2nP1/1P1NKP/1R4 b - - 0 1
 1k3r/pp1nnp/3Np1/P3P1/1P1NKP/3R2 b - - 0 1
