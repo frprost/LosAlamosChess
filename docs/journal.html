@@ -4,7 +4,7 @@
 <header><nav><span class="titre">Résoudre Los Alamos chess</span><a href="index.html">Accueil</a><a href="methode.html">Méthode</a><a href="tailles.html">Tailles</a><a href="essais.html">Essais et erreurs</a><a href="calcul.html">Calcul</a><a href="baby.html">Baby 5x5</a><a href="gardner.html">Gardner 5x5</a><a href="journal.html" aria-current=page>Journal</a><a href="en/log.html" lang="en">English</a></nav></header>
 <main>
 <h1>Journal</h1>
-<p class="chapeau">Ce qui a été fait, dans l’ordre, avec les échecs. Dernière mise à jour : 28 décembre 2026, 0 h.</p>
+<p class="chapeau">Ce qui a été fait, dans l’ordre, avec les échecs. Dernière mise à jour : 28 décembre 2026, 2 h.</p>
 <div class="etat"><p><strong>30 positions prouvées sur 48.</strong> La 31<sup>e</sup> n’est pas fermée.</p>
 <p>Prouvé pour de bon : 11 de ses 16 coups noirs. Sous condition, voir plus bas : 15 sur 16. Il manque le coup de cavalier Cc6, qui se réglera avec la position 32.</p></div>
 <h2>22 et 23 décembre : la première méthode</h2>
@@ -195,8 +195,13 @@
 <p><strong>Deux erreurs corrigées au passage.</strong> La recherche des gains oubliés était sautée quand le fichier de travail devenait trop gros, donc au moment où elle aurait le plus servi. Et la relecture proposait d’abord un autre coup, qui perdait en réalité une pièce : chaque coup proposé est maintenant joué puis réévalué avant d’être retenu.</p>
 <table><tr><th>Fin du tour de Te6</th><th>Positions ouvertes</th><th>Dont 13 pièces ou plus</th></tr><tr><td>22 h 07</td><td>94</td><td>63</td></tr><tr><td>23 h 47</td><td>73</td><td>9</td></tr></table>
 <p>Te6 n’est toujours pas fermé, mais il reste surtout des finales. Pour la nuit, un passage position par position et un tour de 30 minutes s’enchaînent sans intervention.</p>
-<h2>28 décembre à 0 h : où on en est</h2>
-<div class="defile"><table><thead><tr><th>Mesure, à 0 h</th><th class="n">Valeur</th></tr></thead><tbody><tr><td>Positions prouvées et vérifiées</td><td class="n">38 333 116</td></tr><tr><td>Positions acquises depuis, à revérifier à la fin</td><td class="n">environ 180 800 000</td></tr><tr><td>Coups noirs réglés dans la position 32, qui ferme aussi la 31</td><td class="n">10 sur 15, dont 4 à +3 près ; pour Rc5, il ne manque que Rd6</td></tr><tr><td>Feuilles F encore à prouver</td><td class="n">3 161 au plus, dont beaucoup ne serviront pas</td></tr></tbody></table></div>
+<h3>28 décembre, 2 h : une branche se vide, une autre s’ouvre</h3>
+<table><tr><th>Passage de la nuit sur Te6</th><th>Positions reprises</th><th>Prouvées sous condition</th><th>Ouvertes à la fin du tour suivant</th></tr><tr><td>Premier, à 23 h 48</td><td>73</td><td>47</td><td>64</td></tr><tr><td>Deuxième, à 1 h 03</td><td>64</td><td>32</td><td>86</td></tr></table>
+<p>À 1 h 03, une suite où les Blancs perdent la tour contre un cavalier commandait 47 des 59 positions sans réponse prouvée. Elle a été gardée : le moteur la juge égale, et elle simplifie. Une heure plus tard, elle ne pesait presque plus rien.</p>
+<p>La liste est pourtant remontée à 86, parce que le calcul est entré dans une autre branche. Les pions y sont bloqués et presque toutes les pièces restent sur l’échiquier. Le moteur la donne égale, et aucun autre coup blanc n’est nettement meilleur : rien à corriger, il faut la prouver.</p>
+<p>56 positions gagnantes selon le moteur, dont 52 à 8 ou 9 pièces, ont aussi été prouvées <strong>sans aucune condition</strong>, au lieu d’être mises de côté comme feuilles F. Ce qui est prouvé, c’est que les Blancs n’y perdent pas.</p>
+<h2>28 décembre à 2 h : où on en est</h2>
+<div class="defile"><table><thead><tr><th>Mesure, à 2 h</th><th class="n">Valeur</th></tr></thead><tbody><tr><td>Positions prouvées et vérifiées</td><td class="n">38 333 116</td></tr><tr><td>Positions acquises depuis, à revérifier à la fin</td><td class="n">environ 194 000 000</td></tr><tr><td>Coups noirs réglés dans la position 32, qui ferme aussi la 31</td><td class="n">10 sur 15, dont 4 à +3 près ; pour Rc5, il ne manque que Rd6</td></tr><tr><td>Feuilles F encore à prouver</td><td class="n">3 206 au plus, dont beaucoup ne serviront pas</td></tr></tbody></table></div>
 <p>Le nombre de positions ouvertes monte et descend par vagues : ouvrir une grosse position fait apparaître des finales, qui se ferment ensuite. Le nombre de coups noirs réglés dit mieux le chemin parcouru. L’ordinateur s’est arrêté le 25 de 12 h 20 à 18 h 25 : aucun résultat perdu, mais six heures de calcul en moins.</p>
 <h2>Ensuite</h2>
 <ol><li>Vider la liste, revérifier l’ensemble et fermer les positions 31 et 32 sous condition.</li><li>Remonter jusqu’au premier coup de la partie modèle.</li><li>Prouver les feuilles F mises de côté.</li><li>Faire le même travail pour les Noirs, contre chacun des 10 premiers coups blancs.</li></ol>

@@ -4,7 +4,7 @@
 <header><nav><span class="titre">Solving Los Alamos chess</span><a href="index.html">Home</a><a href="method.html">Method</a><a href="sizes.html">Sizes</a><a href="trials.html">Trials and errors</a><a href="compute.html">Compute</a><a href="baby.html">Baby 5x5</a><a href="gardner.html">Gardner 5x5</a><a href="log.html" aria-current=page>Log</a><a href="../journal.html" lang="fr">Français</a></nav></header>
 <main>
 <h1>Log</h1>
-<p class="chapeau">What was done, in order, failures included. Last update: 28 December 2026, midnight.</p>
+<p class="chapeau">What was done, in order, failures included. Last update: 28 December 2026, 2 am.</p>
 <div class="etat"><p><strong>30 of 48 positions proved.</strong> The 31st is not closed.</p>
 <p>Proved outright: 11 of its 16 Black moves. Conditionally, see below: 15 of 16. The missing one is the knight move Nc6, which will be settled together with position 32.</p></div>
 <h2>22 and 23 December: the first method</h2>
@@ -195,8 +195,13 @@
 <p><strong>Two mistakes corrected along the way.</strong> The search for missed wins was skipped when the working file grew too large, which is when it would have helped most. And the review first suggested another move, which in fact lost a piece: each suggested move is now played and evaluated again before it is accepted.</p>
 <table><tr><th>End of Re6’s turn</th><th>Open positions</th><th>With 13 pieces or more</th></tr><tr><td>10:07 pm</td><td>94</td><td>63</td></tr><tr><td>11:47 pm</td><td>73</td><td>9</td></tr></table>
 <p>Re6 is still not closed, but mostly endgames remain. Overnight, one-by-one passes and 30-minute turns alternate without supervision.</p>
-<h2>28 December, midnight: where things stand</h2>
-<div class="defile"><table><thead><tr><th>Measure, at midnight</th><th class="n">Value</th></tr></thead><tbody><tr><td>Positions proved and verified</td><td class="n">38,333,116</td></tr><tr><td>Positions settled since, to be verified again at the end</td><td class="n">about 180,800,000</td></tr><tr><td>Black moves settled in position 32, which also closes 31</td><td class="n">10 of 15, 4 of them with the +3 cut; for Kc5, only Kd6 is missing</td></tr><tr><td>F leaves still to be proved</td><td class="n">3,161 at most, many of which will not be needed</td></tr></tbody></table></div>
+<h3>28 December, 2 am: one branch empties, another opens</h3>
+<table><tr><th>Night pass on Re6</th><th>Positions taken up</th><th>Proved conditionally</th><th>Open at the end of the next turn</th></tr><tr><td>First, at 11:48 pm</td><td>73</td><td>47</td><td>64</td></tr><tr><td>Second, at 1:03 am</td><td>64</td><td>32</td><td>86</td></tr></table>
+<p>At 1:03 am, a line in which White loses the rook for a knight controlled 47 of the 59 positions with no proved answer. It was kept: the engine calls it equal, and it simplifies. An hour later it hardly mattered any more.</p>
+<p>The list still climbed back to 86, because the search entered another branch. The pawns there are blocked and almost all the pieces stay on the board. The engine calls it equal, and no other White move is clearly better: there is nothing to correct, it has to be proved.</p>
+<p>56 positions that the engine calls winning, 52 of them with 8 or 9 pieces, were also proved <strong>with no condition at all</strong>, instead of being set aside as F leaves. What is proved is that White does not lose them.</p>
+<h2>28 December, 2 am: where things stand</h2>
+<div class="defile"><table><thead><tr><th>Measure, at 2 am</th><th class="n">Value</th></tr></thead><tbody><tr><td>Positions proved and verified</td><td class="n">38,333,116</td></tr><tr><td>Positions settled since, to be verified again at the end</td><td class="n">about 194,000,000</td></tr><tr><td>Black moves settled in position 32, which also closes 31</td><td class="n">10 of 15, 4 of them with the +3 cut; for Kc5, only Kd6 is missing</td></tr><tr><td>F leaves still to be proved</td><td class="n">3,206 at most, many of which will not be needed</td></tr></tbody></table></div>
 <p>The number of open positions rises and falls in waves: opening a large position brings up endgames, which then close. The number of Black moves settled is a better measure of progress. The computer was off on the 25th from 12:20 to 6:25 pm: no result lost, but six hours of computing missed.</p>
 <h2>Next</h2>
 <ol><li>Empty the list, verify everything again and close positions 31 and 32 conditionally.</li><li>Climb to the first move of the model game.</li><li>Prove the F leaves that were set aside.</li><li>Do the same work for Black, against each of White’s 10 first moves.</li></ol>
