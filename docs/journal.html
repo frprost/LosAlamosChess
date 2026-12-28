@@ -4,9 +4,9 @@
 <header><nav><span class="titre">Résoudre Los Alamos chess</span><a href="index.html">Accueil</a><a href="methode.html">Méthode</a><a href="tailles.html">Tailles</a><a href="essais.html">Essais et erreurs</a><a href="calcul.html">Calcul</a><a href="baby.html">Baby 5x5</a><a href="gardner.html">Gardner 5x5</a><a href="journal.html" aria-current=page>Journal</a><a href="en/log.html" lang="en">English</a></nav></header>
 <main>
 <h1>Journal</h1>
-<p class="chapeau">Ce qui a été fait, dans l’ordre, avec les échecs. Dernière mise à jour : 28 décembre 2026, 22 h 25.</p>
-<div class="etat"><p><strong>30 positions prouvées sur 48.</strong> Les étapes 31 à 34 sont fermées sous condition, à +3 près.</p>
-<p>Leurs feuilles F sont à prouver : 7 pour les étapes 31 et 32, 37 pour la 33 et 53 de plus pour la 34.</p></div>
+<p class="chapeau">Ce qui a été fait, dans l’ordre, avec les échecs. Dernière mise à jour : 28 décembre 2026, 23 h 15.</p>
+<div class="etat"><p><strong>32 positions prouvées sur 48.</strong> Les étapes 33, 34 et 35 sont fermées sous condition, à +3 près.</p>
+<p>Il reste 83 feuilles F à prouver pour elles : 22 pour la 33, 53 pour la 34 et 8 pour la 35.</p></div>
 <h2>22 et 23 décembre : la première méthode</h2>
 <p>Vingt-deux essais sur la position finale de la partie modèle, sans en fermer un seul. Le moteur y décidait quelles branches abandonner. Le détail est sur la page <a href="essais.html">Essais et erreurs</a>.</p>
 <h2>24 décembre : un nouveau prouveur</h2>
@@ -261,8 +261,13 @@
 <h3>28 décembre, 22 h 25 : l’étape 34 est fermée à +3 près, et l’étape 31 n’a besoin que de 7 feuilles F</h3>
 <p>L’étape 34 s’est fermée en 22 minutes. Le contrôle porte sur 66 925 944 positions : 0 erreur, en supposant ses feuilles F et les étapes 31 à 33.</p>
 <p>L’ensemble de l’étape 31 contenait 7 686 feuilles F. En suivant un seul coup blanc par réponse noire et en s’arrêtant aux positions déjà prouvées, <strong>7 suffisent</strong>. L’ensemble réduit a été contrôlé à part : 83 675 543 positions, 0 erreur.</p>
-<h2>28 décembre à 22 h 25 : où on en est</h2>
-<div class="defile"><table><thead><tr><th>Mesure, à 22 h 25</th><th class="n">Valeur</th></tr></thead><tbody><tr><td>Étapes prouvées sans condition</td><td class="n">30 sur 48</td></tr><tr><td>Étapes fermées à +3 près</td><td class="n">4 : de la 31 à la 34</td></tr><tr><td>Positions prouvées et vérifiées</td><td class="n">66 820 817</td></tr><tr><td>Positions de l’ensemble réduit qui ferme l’étape 31 à +3 près</td><td class="n">83 675 543</td></tr><tr><td>Feuilles F à prouver pour l’étape 33</td><td class="n">37</td></tr><tr><td>Feuilles F à prouver pour les étapes 31 et 32</td><td class="n">7</td></tr><tr><td>Feuilles F de plus pour l’étape 34</td><td class="n">53</td></tr></tbody></table></div>
+<h3>28 décembre, 23 h 08 : les étapes 31 et 32 sont prouvées sans condition</h3>
+<p><strong>32 étapes sur 48 sont maintenant prouvées.</strong> Les 7 feuilles F qui manquaient ont été prouvées par la seconde session. Le contrôle final ne contient plus aucune feuille F : 86 257 049 positions, 365 494 506 coups noirs, 0 erreur.</p>
+<p>La dernière feuille a résisté à 15 minutes de calcul d’un seul bloc. Elle est tombée en 4 minutes quand les suites du coup conseillé par le moteur ont été prouvées une à une. Le moteur a seulement choisi l’ordre du travail : la preuve ne s’appuie pas sur ses notes.</p>
+<p>L’étape 35 s’est fermée à +3 près à 22 h 41, en 16 minutes, avec 0 erreur au contrôle. L’étape 36 est en cours et résiste davantage.</p>
+<p>L’oracle de l’étape 33 a été mesuré : environ 27 millions de positions, avant toute optimisation, contre 2 millions à l’étape 30.</p>
+<h2>28 décembre à 23 h 15 : où on en est</h2>
+<div class="defile"><table><thead><tr><th>Mesure, à 23 h 15</th><th class="n">Valeur</th></tr></thead><tbody><tr><td>Étapes prouvées sans condition</td><td class="n">32 sur 48</td></tr><tr><td>Étapes fermées à +3 près</td><td class="n">3 : les 33, 34 et 35</td></tr><tr><td>Positions prouvées et vérifiées</td><td class="n">86 257 049</td></tr><tr><td>Feuilles F encore à prouver pour les étapes 33 à 35</td><td class="n">83</td></tr></tbody></table></div>
 <p>Le nombre de positions ouvertes monte et descend par vagues : ouvrir une grosse position fait apparaître des finales, qui se ferment ensuite. Le nombre de coups noirs réglés dit mieux le chemin parcouru. L’ordinateur s’est arrêté le 25 de 12 h 20 à 18 h 25 : aucun résultat perdu, mais six heures de calcul en moins.</p>
 <h2>Ensuite</h2>
 <ol><li>Remonter jusqu’au premier coup de la partie modèle.</li><li>Prouver les feuilles F mises de côté.</li><li>Faire le même travail pour les Noirs, contre chacun des 10 premiers coups blancs.</li></ol>

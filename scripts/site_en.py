@@ -24,8 +24,8 @@ page('index.html','Home',f'''
 <h1>Can we prove that Los Alamos chess is a draw?</h1>
 <p class="chapeau">Los Alamos chess is played on a 6 by 6 board, without bishops. This project tries to prove that the game is a draw when both sides play well, using the method that solved Gardner’s 5x5 chess.</p>
 <div class="etat"><p><strong>The draw is not proved.</strong></p>
-<p>Closed: 30 of the 48 positions of a model game, for White. The latest oracle has {nb(1986700)} positions.</p>
-<p>Steps 31 to 34 are closed with the +3 cut only: some positions are still to be proved. The <a href="log.html">log</a> tells the story. The Black oracles will come after that.</p></div>
+<p>Proved: 32 of the 48 positions of a model game, for White. The oracle of step 30 has {nb(1986700)} positions, that of step 33 about 27 million before optimisation.</p>
+<p>Steps 33 to 35 are closed with the +3 cut only: some positions are still to be proved. The <a href="log.html">log</a> tells the story. The Black oracles will come after that.</p></div>
 <div class="plateaux">{fig('rnqknr/pppppp/6/6/PPPPPP/RNQKNR','Starting position. No castling, no double step, no en passant.')}{fig('n5/r5/4p1/k3P1/2RKN1/6','Final position of the model game, Black to move. The proof starts here and climbs back to the beginning.')}</div>
 <h2>The idea in brief</h2>
 <p>To prove that White at least draws, it is enough to give White <em>one</em> good answer to <em>every</em> Black move. This set of answers is called an oracle. If it leaves no Black move unanswered, it is closed, and the draw is proved for White. The same must then be done for Black.</p>
@@ -39,7 +39,7 @@ page('index.html','Home',f'''
 
 page('method.html','Method',f'''
 <h1>Method</h1>
-<p class="note">Updated on 27 December 2026. The principle has not changed since the start, but the rules have: the old ones are kept at the bottom of the page, with what remains of them. The results are on the <a href="compute.html">Compute</a> page.</p>
+<p class="note">Updated on 28 December 2026. The principle has not changed since the start, but the rules have: the old ones are kept at the bottom of the page, with what remains of them. The results are on the <a href="compute.html">Compute</a> page.</p>
 <p class="chapeau">We do not look for the best move. We look for the one that finishes the proof soonest.</p>
 <h2>Solving without searching everything</h2>
 <p>A <em>strong</em> solution would give the value of every position. A <em>weak</em> solution gives only that of the starting position, with a strategy for each side. The second is the goal here, as in the paper by Mehdi Mhalla and Frédéric Prost, <a href="https://arxiv.org/abs/1307.7118">Gardner’s Minichess Variant is solved</a> (2013).</p>
@@ -81,7 +81,7 @@ page('method.html','Method',f'''
 {tab(['Lemma','Starting endgames','Positions','Accepted leaves','Verifier errors'],[['Knights','knight against one or two knights',nb(279526),'0','0'],['Lone rook','Black has only a rook, against a rook, one or two knights, or rook and knight (contains the first lemma)',nb(716058),'0','0']],(2,3,4))}
 <p>A lemma contains only positions that were met and checked. It is not a table of all positions of an endgame.</p>
 <h2>What is still an assumption</h2>
-<ul><li>The F leaves, cut at +3, rest on the engine’s opinion. The first 30 positions contain none.</li>
+<ul><li>The F leaves, cut at +3, rest on the engine’s opinion. The proofs of the first 32 positions contain none.</li>
 <li>The new prover treats a Black knight as harmless only against a bare white king, where mate is impossible. The old one also did so when White still had pieces, which was not proved.</li>
 <li>The verifier uses the same move generator as the program. A check by an independent program is still to be done.</li></ul>
 ''')

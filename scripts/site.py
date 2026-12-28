@@ -25,8 +25,8 @@ page('index.html','Accueil',f'''
 <h1>Peut-on prouver que Los Alamos chess est nul ?</h1>
 <p class="chapeau">Los Alamos chess se joue sur un échiquier de 6 cases sur 6, sans fous. Ce projet cherche à prouver que la partie est nulle si les deux camps jouent bien, avec la méthode qui a résolu les échecs 5x5 de Gardner.</p>
 <div class="etat"><p><strong>La nulle n’est pas prouvée.</strong></p>
-<p>Fermées : 30 des 48 positions d’une partie modèle, pour les Blancs. Le dernier oracle a {nb(1986700)} positions.</p>
-<p>Les étapes 31 à 34 sont fermées à +3 près : des positions restent à prouver. Le <a href="journal.html">journal</a> raconte la suite. Il restera ensuite les oracles des Noirs.</p></div>
+<p>Prouvées : 32 des 48 positions d’une partie modèle, pour les Blancs. L’oracle de l’étape 30 a {nb(1986700)} positions, celui de l’étape 33 environ 27 millions avant optimisation.</p>
+<p>Les étapes 33 à 35 sont fermées à +3 près : des positions restent à prouver. Le <a href="journal.html">journal</a> raconte la suite. Il restera ensuite les oracles des Noirs.</p></div>
 <div class="plateaux">{fig('rnqknr/pppppp/6/6/PPPPPP/RNQKNR','Position de départ. Pas de roque, pas de double pas, pas de prise en passant.')}{fig('n5/r5/4p1/k3P1/2RKN1/6','Position finale de la partie modèle, trait aux Noirs. La preuve part d’ici et remonte vers le début.')}</div>
 <h2>L’idée en bref</h2>
 <p>Pour prouver que les Blancs font au moins nulle, il suffit de leur donner <em>une</em> bonne réponse à <em>chaque</em> coup noir. L’ensemble de ces réponses s’appelle un oracle. S’il ne laisse aucun coup noir sans réponse, il est fermé, et la nulle est prouvée pour les Blancs. Il faut ensuite faire de même pour les Noirs.</p>
@@ -40,7 +40,7 @@ page('index.html','Accueil',f'''
 
 page('methode.html','Méthode',f'''
 <h1>Méthode</h1>
-<p class="note">Mise à jour le 27 décembre 2026. Le principe n’a pas changé depuis le début, mais les règles, si : les anciennes sont gardées en bas de page, avec ce qu’il en reste. Les résultats sont sur la page <a href="calcul.html">Calcul</a>.</p>
+<p class="note">Mise à jour le 28 décembre 2026. Le principe n’a pas changé depuis le début, mais les règles, si : les anciennes sont gardées en bas de page, avec ce qu’il en reste. Les résultats sont sur la page <a href="calcul.html">Calcul</a>.</p>
 <p class="chapeau">On ne cherche pas le meilleur coup. On cherche celui qui termine la preuve le plus vite.</p>
 <h2>Résoudre sans tout parcourir</h2>
 <p>Une résolution <em>forte</em> donnerait la valeur de toutes les positions. Une résolution <em>faible</em> ne donne que celle de la position de départ, avec une stratégie pour chaque camp. C’est ce second but qui est visé, comme dans l’article de Mehdi Mhalla et Frédéric Prost, <a href="https://arxiv.org/abs/1307.7118">Gardner’s Minichess Variant is solved</a> (2013).</p>
@@ -82,7 +82,7 @@ page('methode.html','Méthode',f'''
 {tab(['Lemme','Finales de départ','Positions','Feuilles acceptées','Erreurs au vérificateur'],[['Cavaliers','cavalier contre un ou deux cavaliers',nb(279526),'0','0'],['Tour seule','les Noirs n’ont qu’une tour, contre une tour, un ou deux cavaliers, ou tour et cavalier (contient le premier lemme)',nb(716058),'0','0']],(2,3,4))}
 <p>Un lemme ne contient que des positions rencontrées et vérifiées. Ce n’est pas une table de toutes les positions d’une finale.</p>
 <h2>Ce qui reste une hypothèse</h2>
-<ul><li>Les feuilles F, coupées à +3, reposent sur l’avis du moteur. Les 30 premières positions n’en contiennent aucune.</li>
+<ul><li>Les feuilles F, coupées à +3, reposent sur l’avis du moteur. Les preuves des 32 premières positions n’en contiennent aucune.</li>
 <li>Le nouveau prouveur ne tient un cavalier noir pour inoffensif que face à un roi blanc seul, cas où le mat est impossible. L’ancien l’admettait aussi quand il restait des pièces blanches, ce qui n’était pas prouvé.</li>
 <li>Le vérificateur utilise le même générateur de coups que le programme. Une vérification par un programme indépendant reste à faire.</li></ul>
 ''')

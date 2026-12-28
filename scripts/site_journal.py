@@ -3,9 +3,9 @@ def corps(fr, nb, tab, fig):
     PORTE = '3r2/3n2/P3R1/1P2k1/1K3N/6'
     if fr: return f'''
 <h1>Journal</h1>
-<p class="chapeau">Ce qui a été fait, dans l’ordre, avec les échecs. Dernière mise à jour : 28 décembre 2026, 22 h 25.</p>
-<div class="etat"><p><strong>30 positions prouvées sur 48.</strong> Les étapes 31 à 34 sont fermées sous condition, à +3 près.</p>
-<p>Leurs feuilles F sont à prouver : 7 pour les étapes 31 et 32, 37 pour la 33 et 53 de plus pour la 34.</p></div>
+<p class="chapeau">Ce qui a été fait, dans l’ordre, avec les échecs. Dernière mise à jour : 28 décembre 2026, 23 h 15.</p>
+<div class="etat"><p><strong>32 positions prouvées sur 48.</strong> Les étapes 33, 34 et 35 sont fermées sous condition, à +3 près.</p>
+<p>Il reste 83 feuilles F à prouver pour elles : 22 pour la 33, 53 pour la 34 et 8 pour la 35.</p></div>
 <h2>22 et 23 décembre : la première méthode</h2>
 <p>Vingt-deux essais sur la position finale de la partie modèle, sans en fermer un seul. Le moteur y décidait quelles branches abandonner. Le détail est sur la page <a href="essais.html">Essais et erreurs</a>.</p>
 <h2>24 décembre : un nouveau prouveur</h2>
@@ -265,24 +265,26 @@ def corps(fr, nb, tab, fig):
 <h3>28 décembre, 22 h 25 : l’étape 34 est fermée à +3 près, et l’étape 31 n’a besoin que de 7 feuilles F</h3>
 <p>L’étape 34 s’est fermée en 22 minutes. Le contrôle porte sur 66 925 944 positions : 0 erreur, en supposant ses feuilles F et les étapes 31 à 33.</p>
 <p>L’ensemble de l’étape 31 contenait 7 686 feuilles F. En suivant un seul coup blanc par réponse noire et en s’arrêtant aux positions déjà prouvées, <strong>7 suffisent</strong>. L’ensemble réduit a été contrôlé à part : 83 675 543 positions, 0 erreur.</p>
-<h2>28 décembre à 22 h 25 : où on en est</h2>
-{tab(['Mesure, à 22 h 25','Valeur'],[
-['Étapes prouvées sans condition','30 sur 48'],
-['Étapes fermées à +3 près','4 : de la 31 à la 34'],
-['Positions prouvées et vérifiées',nb(66820817)],
-['Positions de l’ensemble réduit qui ferme l’étape 31 à +3 près',nb(83675543)],
-['Feuilles F à prouver pour l’étape 33','37'],
-['Feuilles F à prouver pour les étapes 31 et 32','7'],
-['Feuilles F de plus pour l’étape 34','53']],(1,))}
+<h3>28 décembre, 23 h 08 : les étapes 31 et 32 sont prouvées sans condition</h3>
+<p><strong>32 étapes sur 48 sont maintenant prouvées.</strong> Les 7 feuilles F qui manquaient ont été prouvées par la seconde session. Le contrôle final ne contient plus aucune feuille F : 86 257 049 positions, 365 494 506 coups noirs, 0 erreur.</p>
+<p>La dernière feuille a résisté à 15 minutes de calcul d’un seul bloc. Elle est tombée en 4 minutes quand les suites du coup conseillé par le moteur ont été prouvées une à une. Le moteur a seulement choisi l’ordre du travail : la preuve ne s’appuie pas sur ses notes.</p>
+<p>L’étape 35 s’est fermée à +3 près à 22 h 41, en 16 minutes, avec 0 erreur au contrôle. L’étape 36 est en cours et résiste davantage.</p>
+<p>L’oracle de l’étape 33 a été mesuré : environ 27 millions de positions, avant toute optimisation, contre 2 millions à l’étape 30.</p>
+<h2>28 décembre à 23 h 15 : où on en est</h2>
+{tab(['Mesure, à 23 h 15','Valeur'],[
+['Étapes prouvées sans condition','32 sur 48'],
+['Étapes fermées à +3 près','3 : les 33, 34 et 35'],
+['Positions prouvées et vérifiées',nb(86257049)],
+['Feuilles F encore à prouver pour les étapes 33 à 35','83']],(1,))}
 <p>Le nombre de positions ouvertes monte et descend par vagues : ouvrir une grosse position fait apparaître des finales, qui se ferment ensuite. Le nombre de coups noirs réglés dit mieux le chemin parcouru. L’ordinateur s’est arrêté le 25 de 12 h 20 à 18 h 25 : aucun résultat perdu, mais six heures de calcul en moins.</p>
 <h2>Ensuite</h2>
 <ol><li>Remonter jusqu’au premier coup de la partie modèle.</li><li>Prouver les feuilles F mises de côté.</li><li>Faire le même travail pour les Noirs, contre chacun des 10 premiers coups blancs.</li></ol>
 '''
     return f'''
 <h1>Log</h1>
-<p class="chapeau">What was done, in order, failures included. Last update: 28 December 2026, 10:25 pm.</p>
-<div class="etat"><p><strong>30 of 48 positions proved.</strong> Steps 31 to 34 are closed conditionally, with the +3 cut.</p>
-<p>Their F leaves are to be proved: 7 for steps 31 and 32, 37 for step 33 and 53 more for step 34.</p></div>
+<p class="chapeau">What was done, in order, failures included. Last update: 28 December 2026, 11:15 pm.</p>
+<div class="etat"><p><strong>32 of 48 positions proved.</strong> Steps 33, 34 and 35 are closed conditionally, with the +3 cut.</p>
+<p>They still need 83 F leaves to be proved: 22 for step 33, 53 for step 34 and 8 for step 35.</p></div>
 <h2>22 and 23 December: the first method</h2>
 <p>Twenty-two trials on the final position of the model game, and none of them closed. The engine decided which branches to drop. Details are on the <a href="trials.html">Trials and errors</a> page.</p>
 <h2>24 December: a new prover</h2>
@@ -542,15 +544,17 @@ def corps(fr, nb, tab, fig):
 <h3>28 December, 10:25 pm: step 34 is closed with the +3 cut, and step 31 needs only 7 F leaves</h3>
 <p>Step 34 closed in 22 minutes. The check covers 66,925,944 positions: 0 errors, assuming its F leaves and steps 31 to 33.</p>
 <p>The set for step 31 held 7,686 F leaves. Following a single White move per Black reply, and stopping at positions already proved, <strong>7 are enough</strong>. The reduced set was checked separately: 83,675,543 positions, 0 errors.</p>
-<h2>28 December, 10:25 pm: where things stand</h2>
-{tab(['Measure, at 10:25 pm','Value'],[
-['Steps proved unconditionally','30 of 48'],
-['Steps closed with the +3 cut','4: from the 31st to the 34th'],
-['Positions proved and verified',nb(66820817)],
-['Positions in the reduced set that closes step 31 with the +3 cut',nb(83675543)],
-['F leaves to prove for step 33','37'],
-['F leaves to prove for steps 31 and 32','7'],
-['Further F leaves for step 34','53']],(1,))}
+<h3>28 December, 11:08 pm: steps 31 and 32 are proved unconditionally</h3>
+<p><strong>32 of the 48 steps are now proved.</strong> The 7 missing F leaves were proved by the second session. The final check no longer contains any F leaf: 86,257,049 positions, 365,494,506 Black moves, 0 errors.</p>
+<p>The last leaf held out against 15 minutes of computing in one block. It fell in 4 minutes once the replies to the move suggested by the engine were proved one by one. The engine only chose the order of the work: the proof does not rely on its scores.</p>
+<p>Step 35 closed with the +3 cut at 10:41 pm, in 16 minutes, with 0 errors in the check. Step 36 is under way and resists more.</p>
+<p>The oracle of step 33 has been measured: about 27 million positions, before any optimisation, against 2 million at step 30.</p>
+<h2>28 December, 11:15 pm: where things stand</h2>
+{tab(['Measure, at 11:15 pm','Value'],[
+['Steps proved unconditionally','32 of 48'],
+['Steps closed with the +3 cut','3: the 33rd, 34th and 35th'],
+['Positions proved and verified',nb(86257049)],
+['F leaves still to be proved for steps 33 to 35','83']],(1,))}
 <p>The number of open positions rises and falls in waves: opening a large position brings up endgames, which then close. The number of Black moves settled is a better measure of progress. The computer was off on the 25th from 12:20 to 6:25 pm: no result lost, but six hours of computing missed.</p>
 <h2>Next</h2>
 <ol><li>Climb to the first move of the model game.</li><li>Prove the F leaves that were set aside.</li><li>Do the same work for Black, against each of White’s 10 first moves.</li></ol>
