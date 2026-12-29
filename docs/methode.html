@@ -4,7 +4,7 @@
 <header><nav><span class="titre">Résoudre Los Alamos chess</span><a href="index.html">Accueil</a><a href="methode.html" aria-current=page>Méthode</a><a href="tailles.html">Tailles</a><a href="essais.html">Essais et erreurs</a><a href="calcul.html">Calcul</a><a href="baby.html">Baby 5x5</a><a href="gardner.html">Gardner 5x5</a><a href="journal.html">Journal</a><a href="en/method.html" lang="en">English</a></nav></header>
 <main>
 <h1>Méthode</h1>
-<p class="note">Mise à jour le 28 décembre 2026. Le principe n’a pas changé depuis le début, mais les règles, si : les anciennes sont gardées en bas de page, avec ce qu’il en reste. Les résultats sont sur la page <a href="calcul.html">Calcul</a>.</p>
+<p class="note">Mise à jour le 29 décembre 2026. Le principe n’a pas changé depuis le début, mais les règles, si : les anciennes sont gardées en bas de page, avec ce qu’il en reste. Les résultats sont sur la page <a href="calcul.html">Calcul</a>.</p>
 <p class="chapeau">On ne cherche pas le meilleur coup. On cherche celui qui termine la preuve le plus vite.</p>
 <h2>Résoudre sans tout parcourir</h2>
 <p>Une résolution <em>forte</em> donnerait la valeur de toutes les positions. Une résolution <em>faible</em> ne donne que celle de la position de départ, avec une stratégie pour chaque camp. C’est ce second but qui est visé, comme dans l’article de Mehdi Mhalla et Frédéric Prost, <a href="https://arxiv.org/abs/1307.7118">Gardner’s Minichess Variant is solved</a> (2013).</p>
@@ -19,10 +19,11 @@
 <h2>Les règles actuelles pour les Blancs</h2>
 <p>Le prouveur tient une liste de positions que les Blancs sont supposés tenir, et cherche une réponse à chaque coup noir :</p>
 <ol><li><strong>Partie finie ou position déjà prouvée.</strong> Mat, pat, Noirs sans matériel pour mater, ou retour dans l’oracle : rien à ajouter.</li>
+<li><strong>Répétition.</strong> Les positions de la ligne principale sont supposées tenues. Un coup blanc qui ramène à l’une d’elles compte alors comme une nulle. Chaque supposition doit être couverte à son tour avant la fin, et le vérificateur contrôle le tout sans aucune supposition. C’est ce qui a débloqué les étapes 33 et 35.</li>
 <li><strong>Preuve directe.</strong> Le prouveur cherche seul, sans avis du moteur : 3 secondes, ou 30 secondes à 10 pièces ou moins. Il essaie d’abord les coups blancs qui mènent près de positions déjà prouvées. Cela change l’ordre des essais, jamais ce qui compte comme preuve. Quand un coup reste bloqué, ses positions ouvertes sont reprises une par une avec presque toute la machine, 45 à 90 secondes chacune. Celles qui en commandent beaucoup d’autres passent en premier et reçoivent cinq minutes.</li>
 <li><strong>Avis du moteur.</strong> Sinon, le moteur propose plusieurs coups. Le programme retient celui qui tient et qui ajoute le moins de travail : peu de pièces, peu de coups noirs sans réponse, pas de matériel donné.</li>
 <li><strong>Simplifier les finales.</strong> À 10 pièces ou moins, il préfère prendre ou attaquer les derniers pions noirs, et échanger les tours. Sans pion ni tour, un cavalier seul ne mate pas.</li>
-<li><strong>Finales interdites.</strong> Une finale perdante ou trop vaste est évitée, sauf si les Blancs y gagnent.</li>
+<li><strong>Finales interdites.</strong> Une finale perdante ou trop vaste est évitée, sauf si les Blancs y gagnent. La liste est rouverte quand une ligne reste bloquée : une interdiction trop sévère peut fermer le seul bon chemin.</li>
 <li><strong>Retour en arrière.</strong> Si aucun coup ne tient, ou si le moteur donne un point ou plus aux Noirs, la position est écartée après une réflexion plus longue, et le choix précédent est refait.</li>
 <li><strong>Chercher la porte.</strong> Quand la liste gonfle, on cherche la réponse blanche dont dépendent le plus de positions ouvertes. Si le moteur a mieux à proposer, on raye ce coup et les Blancs en essaient un autre. Cela ne prouve rien et ne fausse rien.</li></ol>
 <h2>Couper sur l’avis du moteur : une idée qui a évolué</h2>
