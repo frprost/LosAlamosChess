@@ -4,9 +4,9 @@
 <header><nav><span class="titre">Solving Los Alamos chess</span><a href="index.html">Home</a><a href="method.html">Method</a><a href="sizes.html">Sizes</a><a href="trials.html">Trials and errors</a><a href="compute.html">Compute</a><a href="baby.html">Baby 5x5</a><a href="gardner.html">Gardner 5x5</a><a href="log.html" aria-current=page>Log</a><a href="../journal.html" lang="fr">Français</a></nav></header>
 <main>
 <h1>Log</h1>
-<p class="chapeau">What was done, in order, failures included. Last update: 29 December 2026, 2 pm.</p>
-<div class="etat"><p><strong>34 of 48 positions proved.</strong> Step 35 is closed conditionally, with the +3 cut.</p>
-<p>They still need 53 F leaves to be proved: 44 for step 34 and 9 more for step 35.</p></div>
+<p class="chapeau">What was done, in order, failures included. Last update: 29 December 2026, 3:15 pm.</p>
+<div class="etat"><p><strong>35 of 48 positions proved.</strong> Step 36 is in progress.</p>
+<p>The proofs of the first 35 contain no F leaf.</p></div>
 <h2>22 and 23 December: the first method</h2>
 <p>Twenty-two trials on the final position of the model game, and none of them closed. The engine decided which branches to drop. Details are on the <a href="trials.html">Trials and errors</a> page.</p>
 <h2>24 December: a new prover</h2>
@@ -278,10 +278,15 @@
 <p>The oracles of steps 31 to 33 have been measured: 29.7, 25.0 and 33.2 million positions, without optimisation. The charts are on the <a href="compute.html">Compute</a> page.</p>
 <h3>29 December, 1:49 pm: step 34 is proved unconditionally</h3>
 <p><strong>34 of the 48 steps are now proved.</strong> The final check covers 103,285,582 positions and 417,688,641 Black moves, with 0 errors and no F leaf.</p>
-<p>The second session proved 51 of the 53 F leaves of steps 34 and 35. The one left for step 34 is avoided: one move earlier, White captures on b4 and reaches a position that is already proved. A first check found four missing answers, all in won endgames; they were proved in less than a second.</p>
+<p>The second session proved 51 of the 53 F leaves of steps 34 and 35. The one left for step 34 is avoided: one move earlier, White captures on e4 and reaches a position that is already proved. A first check found four missing answers, all in won endgames; they were proved in less than a second.</p>
 <p>The oracle of step 34 has about 36.7 million positions, without optimisation. Step 35 now lacks a single leaf. Step 36 still resists: six Black replies remain open, with the +3 cut.</p>
-<h2>29 December, 2 pm: where things stand</h2>
-<div class="defile"><table><thead><tr><th>Measure, at 2 pm</th><th class="n">Value</th></tr></thead><tbody><tr><td>Steps proved unconditionally</td><td class="n">34 of 48</td></tr><tr><td>Steps closed with the +3 cut</td><td class="n">1: the 35th</td></tr><tr><td>Positions proved and verified</td><td class="n">103,285,582</td></tr><tr><td>F leaves still to be proved for step 35</td><td class="n">1</td></tr></tbody></table></div>
+<h3>29 December, 3:12 pm: step 35 is proved unconditionally</h3>
+<p><strong>35 of the 48 steps are now proved.</strong> The final check covers 104,619,986 positions and 422,012,253 Black moves, with 0 errors and no F leaf.</p>
+<p>The last leaf hung on a single Black move, Nd3. The answer is Rb1. If the knight then goes back to e5, the rook goes back to d1: the position repeats, so it is a draw. Two of the other lines lead to one and the same position. Once these returns were seen, the leaf was proved in 48 seconds. The first check had found eight missing answers in won endgames; they were proved at once.</p>
+<p>The oracle of step 35 has about 37.7 million positions, without optimisation: only 3% more than that of step 34.</p>
+<p>In step 36, the Black reply Nxb4 is settled with the +3 cut. It was stuck because the program did not allow itself a whole endgame, rook, knight and two pawns against rook, knight and two pawns. Once the ban was lifted, it closed in 5 minutes. Five Black replies remain open.</p>
+<h2>29 December, 3:15 pm: where things stand</h2>
+<div class="defile"><table><thead><tr><th>Measure, at 3:15 pm</th><th class="n">Value</th></tr></thead><tbody><tr><td>Steps proved unconditionally</td><td class="n">35 of 48</td></tr><tr><td>Positions proved and verified</td><td class="n">104,619,986</td></tr><tr><td>Black replies still open in step 36</td><td class="n">5</td></tr></tbody></table></div>
 <p>The number of open positions rises and falls in waves: opening a large position brings up endgames, which then close. The number of Black moves settled is a better measure of progress. The computer was off on the 25th from 12:20 to 6:25 pm: no result lost, but six hours of computing missed.</p>
 <h2>Next</h2>
 <ol><li>Climb to the first move of the model game.</li><li>Prove the F leaves that were set aside.</li><li>Do the same work for Black, against each of White’s 10 first moves.</li></ol>

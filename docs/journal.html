@@ -4,9 +4,9 @@
 <header><nav><span class="titre">Résoudre Los Alamos chess</span><a href="index.html">Accueil</a><a href="methode.html">Méthode</a><a href="tailles.html">Tailles</a><a href="essais.html">Essais et erreurs</a><a href="calcul.html">Calcul</a><a href="baby.html">Baby 5x5</a><a href="gardner.html">Gardner 5x5</a><a href="journal.html" aria-current=page>Journal</a><a href="en/log.html" lang="en">English</a></nav></header>
 <main>
 <h1>Journal</h1>
-<p class="chapeau">Ce qui a été fait, dans l’ordre, avec les échecs. Dernière mise à jour : 29 décembre 2026, 14 h.</p>
-<div class="etat"><p><strong>34 positions prouvées sur 48.</strong> L’étape 35 est fermée sous condition, à +3 près.</p>
-<p>Il reste 53 feuilles F à prouver pour elles : 44 pour la 34 et 9 de plus pour la 35.</p></div>
+<p class="chapeau">Ce qui a été fait, dans l’ordre, avec les échecs. Dernière mise à jour : 29 décembre 2026, 15 h 15.</p>
+<div class="etat"><p><strong>35 positions prouvées sur 48.</strong> L’étape 36 est en cours.</p>
+<p>Les preuves des 35 premières ne contiennent aucune feuille F.</p></div>
 <h2>22 et 23 décembre : la première méthode</h2>
 <p>Vingt-deux essais sur la position finale de la partie modèle, sans en fermer un seul. Le moteur y décidait quelles branches abandonner. Le détail est sur la page <a href="essais.html">Essais et erreurs</a>.</p>
 <h2>24 décembre : un nouveau prouveur</h2>
@@ -278,10 +278,15 @@
 <p>Les oracles des étapes 31 à 33 ont été mesurés : 29,7, 25,0 et 33,2 millions de positions, sans optimisation. Les graphiques sont sur la page <a href="calcul.html">Calcul</a>.</p>
 <h3>29 décembre, 13 h 49 : l’étape 34 est prouvée sans condition</h3>
 <p><strong>34 étapes sur 48 sont maintenant prouvées.</strong> Le contrôle final compte 103 285 582 positions et 417 688 641 coups noirs, avec 0 erreur et aucune feuille F.</p>
-<p>La seconde session a prouvé 51 des 53 feuilles F des étapes 34 et 35. Celle qui restait pour l’étape 34 est évitée : un coup plus tôt, les Blancs prennent en b4 et arrivent à une position déjà prouvée. Un premier contrôle a trouvé quatre réponses manquantes, toutes dans des finales gagnées ; elles ont été prouvées en moins d’une seconde.</p>
+<p>La seconde session a prouvé 51 des 53 feuilles F des étapes 34 et 35. Celle qui restait pour l’étape 34 est évitée : un coup plus tôt, les Blancs prennent en e4 et arrivent à une position déjà prouvée. Un premier contrôle a trouvé quatre réponses manquantes, toutes dans des finales gagnées ; elles ont été prouvées en moins d’une seconde.</p>
 <p>L’oracle de l’étape 34 a environ 36,7 millions de positions, sans optimisation. Il ne manque plus qu’une feuille à l’étape 35. L’étape 36 résiste encore : six réponses noires restent ouvertes, à +3 près.</p>
-<h2>29 décembre à 14 h : où on en est</h2>
-<div class="defile"><table><thead><tr><th>Mesure, à 14 h</th><th class="n">Valeur</th></tr></thead><tbody><tr><td>Étapes prouvées sans condition</td><td class="n">34 sur 48</td></tr><tr><td>Étapes fermées à +3 près</td><td class="n">1 : la 35</td></tr><tr><td>Positions prouvées et vérifiées</td><td class="n">103 285 582</td></tr><tr><td>Feuilles F encore à prouver pour l’étape 35</td><td class="n">1</td></tr></tbody></table></div>
+<h3>29 décembre, 15 h 12 : l’étape 35 est prouvée sans condition</h3>
+<p><strong>35 étapes sur 48 sont maintenant prouvées.</strong> Le contrôle final compte 104 619 986 positions et 422 012 253 coups noirs, avec 0 erreur et aucune feuille F.</p>
+<p>La dernière feuille ne tenait plus qu’à un coup noir, Cd3. La réponse est Tb1. Si le cavalier revient alors en e5, la tour revient en d1 : la position se répète, donc nulle. Deux des autres suites mènent à une même position. Une fois ces retours vus, la feuille s’est prouvée en 48 secondes. Le premier contrôle avait trouvé huit réponses manquantes dans des finales gagnées ; elles ont été prouvées aussitôt.</p>
+<p>L’oracle de l’étape 35 a environ 37,7 millions de positions, sans optimisation : seulement 3 % de plus que celui de l’étape 34.</p>
+<p>Dans l’étape 36, la réponse noire Cxb4 est réglée à +3 près. Elle bloquait parce que le programme s’interdisait toute une finale, celle de tour, cavalier et deux pions contre tour, cavalier et deux pions. L’interdiction levée, elle s’est fermée en 5 minutes. Cinq réponses noires restent ouvertes.</p>
+<h2>29 décembre à 15 h 15 : où on en est</h2>
+<div class="defile"><table><thead><tr><th>Mesure, à 15 h 15</th><th class="n">Valeur</th></tr></thead><tbody><tr><td>Étapes prouvées sans condition</td><td class="n">35 sur 48</td></tr><tr><td>Positions prouvées et vérifiées</td><td class="n">104 619 986</td></tr><tr><td>Réponses noires encore ouvertes à l’étape 36</td><td class="n">5</td></tr></tbody></table></div>
 <p>Le nombre de positions ouvertes monte et descend par vagues : ouvrir une grosse position fait apparaître des finales, qui se ferment ensuite. Le nombre de coups noirs réglés dit mieux le chemin parcouru. L’ordinateur s’est arrêté le 25 de 12 h 20 à 18 h 25 : aucun résultat perdu, mais six heures de calcul en moins.</p>
 <h2>Ensuite</h2>
 <ol><li>Remonter jusqu’au premier coup de la partie modèle.</li><li>Prouver les feuilles F mises de côté.</li><li>Faire le même travail pour les Noirs, contre chacun des 10 premiers coups blancs.</li></ol>
