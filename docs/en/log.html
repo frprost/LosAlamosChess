@@ -4,9 +4,9 @@
 <header><nav><span class="titre">Solving Los Alamos chess</span><a href="index.html">Home</a><a href="method.html">Method</a><a href="sizes.html">Sizes</a><a href="trials.html">Trials and errors</a><a href="compute.html">Compute</a><a href="baby.html">Baby 5x5</a><a href="gardner.html">Gardner 5x5</a><a href="log.html" aria-current=page>Log</a><a href="../journal.html" lang="fr">Français</a></nav></header>
 <main>
 <h1>Log</h1>
-<p class="chapeau">What was done, in order, failures included. Last update: 28 December 2026, 11:15 pm.</p>
+<p class="chapeau">What was done, in order, failures included. Last update: 29 December 2026, 5:15 am.</p>
 <div class="etat"><p><strong>32 of 48 positions proved.</strong> Steps 33, 34 and 35 are closed conditionally, with the +3 cut.</p>
-<p>They still need 83 F leaves to be proved: 22 for step 33, 53 for step 34 and 8 for step 35.</p></div>
+<p>They still need 62 F leaves to be proved: 1 for step 33, 53 for step 34 and 8 for step 35.</p></div>
 <h2>22 and 23 December: the first method</h2>
 <p>Twenty-two trials on the final position of the model game, and none of them closed. The engine decided which branches to drop. Details are on the <a href="trials.html">Trials and errors</a> page.</p>
 <h2>24 December: a new prover</h2>
@@ -266,11 +266,16 @@
 <p>The last leaf held out against 15 minutes of computing in one block. It fell in 4 minutes once the replies to the move suggested by the engine were proved one by one. The engine only chose the order of the work: the proof does not rely on its scores.</p>
 <p>Step 35 closed with the +3 cut at 10:41 pm, in 16 minutes, with 0 errors in the check. Step 36 is under way and resists more.</p>
 <p>The oracle of step 33 has been measured: about 27 million positions, before any optimisation, against 2 million at step 30.</p>
-<h2>28 December, 11:15 pm: where things stand</h2>
-<div class="defile"><table><thead><tr><th>Measure, at 11:15 pm</th><th class="n">Value</th></tr></thead><tbody><tr><td>Steps proved unconditionally</td><td class="n">32 of 48</td></tr><tr><td>Steps closed with the +3 cut</td><td class="n">3: the 33rd, 34th and 35th</td></tr><tr><td>Positions proved and verified</td><td class="n">86,257,049</td></tr><tr><td>F leaves still to be proved for steps 33 to 35</td><td class="n">83</td></tr></tbody></table></div>
+<h3>29 December, 4:19 am: step 33 lacks a single leaf</h3>
+<p>36 of the 37 F leaves of step 33 are proved and checked, with 0 errors. The last one may not be winning: against one Black reply, the engine gives only +0.56 to White’s best move. White does not need to win it, only to avoid it. Of the three paths that lead there, the engine sees an immediate win on two; the third needs another White move, whose proof is under way.</p>
+<h3>29 December: step 36 resists</h3>
+<p>Two full rounds, 1 h 30 in all, did not close step 36. Taken one by one, two of the four remaining Black replies fell in less than two minutes. 14 of the 16 replies are settled with the +3 cut; Na4 and f4 remain.</p>
+<p>A program now goes down the open lines by itself. At each position it picks, among the White moves the engine rates as good, the one that reaches the most known positions, then closes the small branches it finds: 2 of 6 in the first round, 4 of 6 in the second. The step is not closed for all that.</p>
+<h2>29 December, 5:15 am: where things stand</h2>
+<div class="defile"><table><thead><tr><th>Measure, at 5:15 am</th><th class="n">Value</th></tr></thead><tbody><tr><td>Steps proved unconditionally</td><td class="n">32 of 48</td></tr><tr><td>Steps closed with the +3 cut</td><td class="n">3: the 33rd, 34th and 35th</td></tr><tr><td>Positions proved and verified</td><td class="n">86,257,049</td></tr><tr><td>F leaves still to be proved for steps 33 to 35</td><td class="n">62</td></tr></tbody></table></div>
 <p>The number of open positions rises and falls in waves: opening a large position brings up endgames, which then close. The number of Black moves settled is a better measure of progress. The computer was off on the 25th from 12:20 to 6:25 pm: no result lost, but six hours of computing missed.</p>
 <h2>Next</h2>
 <ol><li>Climb to the first move of the model game.</li><li>Prove the F leaves that were set aside.</li><li>Do the same work for Black, against each of White’s 10 first moves.</li></ol>
 </main>
-<footer>Status on 28 December 2026. Engine derived from Stockfish, GPL v3 licence. Sources and data: <a href="https://github.com/frprost/LosAlamosChess">project repository</a>.</footer>
+<footer>Status on 29 December 2026. Engine derived from Stockfish, GPL v3 licence. Sources and data: <a href="https://github.com/frprost/LosAlamosChess">project repository</a>.</footer>
 <script src="../plateau.js"></script></body></html>

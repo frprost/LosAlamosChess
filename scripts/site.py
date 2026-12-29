@@ -13,7 +13,7 @@ def page(f,titre,corps):
 <title>{titre} · Los Alamos chess</title><link rel="stylesheet" href="style.css"><link rel="alternate" hreflang="en" href="en/{EN[f]}"></head><body>
 <header><nav><span class="titre">Résoudre Los Alamos chess</span>{n}<a href="en/{EN[f]}" lang="en">English</a></nav></header>
 <main>{lier(corps)}</main>
-<footer>État au 28 décembre 2026. Moteur dérivé de Stockfish, licence GPL v3. Sources et données : <a href="https://github.com/frprost/LosAlamosChess">dépôt du projet</a>.</footer>
+<footer>État au 29 décembre 2026. Moteur dérivé de Stockfish, licence GPL v3. Sources et données : <a href="https://github.com/frprost/LosAlamosChess">dépôt du projet</a>.</footer>
 <script src="plateau.js"></script></body></html>''')
 def tab(h,rows,num=()):
     c=lambda i:' class="n"' if i in num else ''
