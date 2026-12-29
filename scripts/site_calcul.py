@@ -1,6 +1,7 @@
 # Page « Calcul » (français) et « Compute » (anglais), à partir de docs/data/etapes.tsv. Appelée par site.py et site_en.py.
 import csv,math
 E=[{k:(v if k in('coup_blanc','fen') else float(v) if k=='secondes' else int(v)) for k,v in r.items()} for r in csv.DictReader(open('docs/data/etapes.tsv'),delimiter='\t')]
+SUITE=[{k:(v if k=='fen' else int(v)) for k,v in r.items()} for r in csv.DictReader(open('docs/data/tailles-suite.tsv'),delimiter='\t')]
 TEMPS=sum(e['secondes'] for e in E); NOEUDS=sum(e['noeuds'] for e in E); DER=E[-1]; COUPS_NOIRS=10439594
 def san_fr(s): return ''.join({'R':'T','Q':'D','K':'R','N':'C'}.get(c,c) for c in s)
 def graphe(vals,fmt,unite,titre,etape,ticks,lab):
@@ -27,19 +28,26 @@ def corps(fr,nb,tab):
     fil=TEMPS*6/3600; vit=NOEUDS/TEMPS/6; crois=(DER['oracle_reduit']/E[0]['oracle_reduit'])**(1/(len(E)-1))-1; e21=E[20]
     g1=graphe([e['oracle_reduit'] for e in E],nb,'positions',q('Taille de l’oracle réduit à chaque étape, en positions','Size of the reduced oracle at each step, in positions'),q('Étape','Step'),[0,500000,1000000,1500000,2000000],lambda t:V(f'{t/1e6:.1f} M') if t else '0')
     g2=graphe([e['secondes']/60 for e in E],lambda v:V(f'{v:.2f}'),'min',q('Temps de recherche à chaque étape, en minutes, sur 6 fils','Search time at each step, in minutes, on 6 threads'),q('Étape','Step'),[0,10,20,30],lambda t:str(t))
+    g3=graphe([e['oracle_reduit'] for e in E]+[e['oracle'] for e in SUITE],nb,'positions',q('Taille de l’oracle à toutes les étapes prouvées, en positions','Size of the oracle at every proved step, in positions'),q('Étape','Step'),[0,10000000,20000000,30000000,40000000],lambda t:f'{t//1000000} M' if t else '0')
+    suite=[[str(e['etape']),str(e['pieces']),f"<strong>{nb(e['oracle'])}</strong>",nb(round(e['octets_fichier']/1e6))] for e in SUITE]
     part=100*e21['secondes']/TEMPS
     if fr: return CSS+f'''
 <h1>Puissance de calcul</h1>
 <p class="chapeau">Ce qu’a coûté chaque coup blanc de la partie modèle: temps, positions étudiées et taille de l’oracle.</p>
-<div class="etat"><p><strong>32 étapes prouvées sur 48, pour un seul camp.</strong> La nulle de Los Alamos chess n’est pas prouvée.</p>
-<p>Oracle de l’étape {DER['etape']} : {nb(DER['oracle_reduit'])} positions, sans aucune évaluation admise comme preuve.</p>
-<p>Recherche des étapes fermées : {V(f'{TEMPS/60:.0f}')} minutes sur un ordinateur portable, soit {V(f'{fil:.1f}')} heures de fil. Ce chiffre ne compte pas les essais guidés de l’étape 28, environ 4 heures d’ordinateur. Les essais de la première méthode, qui ont échoué, ont demandé environ 290 heures de fil.</p></div>
+<div class="etat"><p><strong>33 étapes prouvées sur 48, pour un seul camp.</strong> La nulle de Los Alamos chess n’est pas prouvée.</p>
+<p>Oracle de l’étape {SUITE[-1]['etape']} : {nb(SUITE[-1]['oracle'])} positions, sans aucune évaluation admise comme preuve.</p>
+<p>Recherche des étapes 1 à 30 : {V(f'{TEMPS/60:.0f}')} minutes sur un ordinateur portable, soit {V(f'{fil:.1f}')} heures de fil. Ce chiffre ne compte pas les essais guidés de l’étape 28, environ 4 heures d’ordinateur. Les essais de la première méthode, qui ont échoué, ont demandé environ 290 heures de fil.</p></div>
 <h2>Une étape par position</h2>
 <p>La partie modèle est remontée de la fin vers le début. L’étape 1 est la position après 56. Txc2, l’étape 48 celle après 1. c3. Fermer une étape, c’est donner aux Blancs une réponse sûre à <em>tous</em> les coups noirs légaux, jusqu’au bout. Chaque étape profite de tout ce qui est déjà prouvé.</p>
 <h3>Pourquoi 48 étapes pour 56 coups</h3>
 <p>La partie modèle a 56 coups blancs, mais les deux camps y reviennent parfois sur leurs pas. Huit fois, le coup blanc redonne exactement une position déjà vue. Il reste donc 56 − 8 = <strong>48 positions différentes</strong>, et une étape par position. Une position prouvée l’est pour toute la partie : la prouver deux fois n’apporterait rien.</p>
 {tab(['Coup blanc','Même position qu’après','Étape'],[['16. Tb1','14. Tb1','34'],['20. Cd4 et 22. Cd4','18. Tb1','31'],['21. Cc2','19. Cc2','32'],['28. Cb3+','26. Cxb3+','27'],['29. Cd4+','27. Cd4+','26'],['44. Ta3','42. Ta3','12'],['48. Ta4','46. Ta4','9']],(2,))}
 <p class="note">Sept lignes pour huit coups : la position de l’étape 31 apparaît trois fois. On ne compte que les positions après un coup blanc, avec le trait aux Noirs, car ce sont elles que l’oracle des Blancs doit couvrir. L’étape porte le numéro de la première apparition, d’où l’ordre inhabituel de quelques lignes du tableau. Ce tableau décrit la partie d’origine : depuis le 28 décembre, l’étape 32 de la chaîne est la position après Cxc6, et non après Cc2.</p>
+{g3}
+<p>Les étapes 31 à 33 changent d’échelle : de 13 à 17 fois l’oracle de l’étape 30. À côté d’elles, les premières se voient à peine. Le graphique suivant les montre seules.</p>
+{tab(['Étape','Pièces','Positions de l’oracle','Fichier (Mo)'],suite,(1,2,3))}
+<p class="note">Ces trois tailles ont été mesurées le 29 décembre sur la preuve sans condition. Le programme garde un seul coup blanc par réponse noire, sans chercher le plus économe : elles ne sont pas optimisées, et la méthode diffère de celle des étapes 1 à 30. La taille peut baisser d’une étape à la suivante, comme de la 31 à la 32. Une mesure faite le 28 donnait environ 27 millions pour l’étape 33, quand des feuilles F y remplaçaient encore des preuves. Les étapes 34 et 35 s’ajouteront quand elles seront prouvées. Les données sont dans <a href="data/tailles-suite.tsv">tailles-suite.tsv</a>.</p>
+<h3>Les étapes 1 à 30</h3>
 {g1}{g2}
 <p>L’étape 21 prend à elle seule {part:.0f} % du temps et triple l’oracle : c’est là que deux pions reviennent sur l’échiquier. À l’inverse, les étapes 17 à 20 étaient déjà contenues dans ce qui précède.</p>
 {tab(['Étape','Coup blanc','Pièces','Recherche','Positions étudiées','Prouvées en tout','Oracle réduit','Fichier (Mo)'],lignes,(0,2,3,4,5,6,7))}
@@ -61,15 +69,20 @@ def corps(fr,nb,tab):
     return CSS+f'''
 <h1>Computing power</h1>
 <p class="chapeau">What each White move of the model game cost: time, positions studied and oracle size.</p>
-<div class="etat"><p><strong>32 steps proved out of 48, for one side only.</strong> Los Alamos chess is not proved to be a draw.</p>
+<div class="etat"><p><strong>33 steps proved out of 48, for one side only.</strong> Los Alamos chess is not proved to be a draw.</p>
 <p>Oracle at step {DER['etape']}: {nb(DER['oracle_reduit'])} positions, with no engine evaluation accepted as proof.</p>
-<p>Search for the closed steps: {TEMPS/60:.0f} minutes on a laptop, or {fil:.1f} thread-hours. This leaves out the guided trials of step 28, about 4 hours of computer time. The trials of the first method, which failed, took about 290 thread-hours.</p></div>
+<p>Search for steps 1 to 30: {TEMPS/60:.0f} minutes on a laptop, or {fil:.1f} thread-hours. This leaves out the guided trials of step 28, about 4 hours of computer time. The trials of the first method, which failed, took about 290 thread-hours.</p></div>
 <h2>One step per position</h2>
 <p>The model game is climbed from the end to the beginning. Step 1 is the position after 56. Rxc2, step 48 the one after 1. c3. Closing a step means giving White a safe answer to <em>every</em> legal Black move, all the way down. Each step builds on everything already proved.</p>
 <h3>Why 48 steps for 56 moves</h3>
 <p>The model game has 56 White moves, but both sides sometimes retrace their steps. Eight times, White’s move gives back exactly a position already seen. That leaves 56 − 8 = <strong>48 different positions</strong>, and one step per position. A position proved once is proved for the whole game: proving it twice would add nothing.</p>
 {tab(['White move','Same position as after','Step'],[['16. Rb1','14. Rb1','34'],['20. Nd4 and 22. Nd4','18. Rb1','31'],['21. Nc2','19. Nc2','32'],['28. Nb3+','26. Nxb3+','27'],['29. Nd4+','27. Nd4+','26'],['44. Ra3','42. Ra3','12'],['48. Ra4','46. Ra4','9']],(2,))}
 <p class="note">Seven rows for eight moves: the position of step 31 occurs three times. Only positions after a White move, with Black to move, are counted, because those are the ones White’s oracle must cover. A step is labelled by its first appearance, hence the unusual order of a few rows in the table. This table describes the original game: since 28 December, step 32 of the chain is the position after Nxc6, not after Nc2.</p>
+{g3}
+<p>Steps 31 to 33 are on another scale: 13 to 17 times the oracle of step 30. Next to them the first steps can hardly be seen. The next chart shows those alone.</p>
+{tab(['Step','Pieces','Oracle positions','File (MB)'],suite,(1,2,3))}
+<p class="note">These three sizes were measured on 29 December on the unconditional proof. The program keeps one White move per Black reply without looking for the cheapest one: they are not optimised, and the method differs from that of steps 1 to 30. The size can go down from one step to the next, as from step 31 to step 32. A measurement on the 28th gave about 27 million for step 33, when F leaves still stood in for proofs. Steps 34 and 35 will be added once they are proved. The data are in <a href="../data/tailles-suite.tsv">tailles-suite.tsv</a>.</p>
+<h3>Steps 1 to 30</h3>
 {g1}{g2}
 <p>Step 21 alone takes {part:.0f}% of the time and triples the oracle: this is where two pawns come back on the board. Steps 17 to 20, on the other hand, were already contained in the earlier work.</p>
 {tab(['Step','White move','Pieces','Search','Positions studied','Proved in total','Reduced oracle','File (MB)'],lignes,(0,2,3,4,5,6,7))}

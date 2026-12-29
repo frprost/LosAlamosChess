@@ -4,7 +4,7 @@
 <header><nav><span class="titre">Solving Los Alamos chess</span><a href="index.html">Home</a><a href="method.html">Method</a><a href="sizes.html">Sizes</a><a href="trials.html">Trials and errors</a><a href="compute.html">Compute</a><a href="baby.html">Baby 5x5</a><a href="gardner.html">Gardner 5x5</a><a href="log.html" aria-current=page>Log</a><a href="../journal.html" lang="fr">Français</a></nav></header>
 <main>
 <h1>Log</h1>
-<p class="chapeau">What was done, in order, failures included. Last update: 29 December 2026, 8:30 am.</p>
+<p class="chapeau">What was done, in order, failures included. Last update: 29 December 2026, 11 am.</p>
 <div class="etat"><p><strong>33 of 48 positions proved.</strong> Steps 34 and 35 are closed conditionally, with the +3 cut.</p>
 <p>They still need 53 F leaves to be proved: 44 for step 34 and 9 more for step 35.</p></div>
 <h2>22 and 23 December: the first method</h2>
@@ -275,6 +275,7 @@
 <p><strong>33 of the 48 steps are now proved.</strong> The final check covers 87,625,464 positions and 370,107,954 Black moves, with 0 errors and no F leaf.</p>
 <p>The last leaf was not proved winning: it is no longer needed. In the line that led to it, the white rook goes back, the position repeats and the game is drawn. That is enough for White.</p>
 <p>Two checks had failed before this one, with about 40,900 Black moves left without an answer. Most of it came from an incomplete delivery between the two sessions: 19 batches of proofs were missing. Only 926 of the uncovered positions mattered for step 33; they were proved again one by one.</p>
+<p>The oracles of steps 31 to 33 have been measured: 29.7, 25.0 and 33.2 million positions, without optimisation. The charts are on the <a href="compute.html">Compute</a> page.</p>
 <h2>29 December, 8:30 am: where things stand</h2>
 <div class="defile"><table><thead><tr><th>Measure, at 8:30 am</th><th class="n">Value</th></tr></thead><tbody><tr><td>Steps proved unconditionally</td><td class="n">33 of 48</td></tr><tr><td>Steps closed with the +3 cut</td><td class="n">2: the 34th and 35th</td></tr><tr><td>Positions proved and verified</td><td class="n">87,625,464</td></tr><tr><td>F leaves still to be proved for steps 34 and 35</td><td class="n">53</td></tr></tbody></table></div>
 <p>The number of open positions rises and falls in waves: opening a large position brings up endgames, which then close. The number of Black moves settled is a better measure of progress. The computer was off on the 25th from 12:20 to 6:25 pm: no result lost, but six hours of computing missed.</p>

@@ -3,7 +3,7 @@ def corps(fr, nb, tab, fig):
     PORTE = '3r2/3n2/P3R1/1P2k1/1K3N/6'
     if fr: return f'''
 <h1>Journal</h1>
-<p class="chapeau">Ce qui a été fait, dans l’ordre, avec les échecs. Dernière mise à jour : 29 décembre 2026, 8 h 30.</p>
+<p class="chapeau">Ce qui a été fait, dans l’ordre, avec les échecs. Dernière mise à jour : 29 décembre 2026, 11 h.</p>
 <div class="etat"><p><strong>33 positions prouvées sur 48.</strong> Les étapes 34 et 35 sont fermées sous condition, à +3 près.</p>
 <p>Il reste 53 feuilles F à prouver pour elles : 44 pour la 34 et 9 de plus pour la 35.</p></div>
 <h2>22 et 23 décembre : la première méthode</h2>
@@ -279,6 +279,7 @@ def corps(fr, nb, tab, fig):
 <p><strong>33 étapes sur 48 sont maintenant prouvées.</strong> Le contrôle final compte 87 625 464 positions et 370 107 954 coups noirs, avec 0 erreur et aucune feuille F.</p>
 <p>La dernière feuille n’a pas été prouvée gagnante : elle est devenue inutile. Dans la ligne qui y menait, la tour blanche revient en arrière, la position se répète et la partie est nulle. Cela suffit aux Blancs.</p>
 <p>Deux contrôles avaient échoué avant celui-là, avec environ 40 900 coups noirs sans réponse. L’essentiel venait d’une livraison incomplète entre les deux sessions : 19 lots de preuves manquaient. Seules 926 des positions trouées servaient à l’étape 33 ; elles ont été reprouvées une par une.</p>
+<p>Les oracles des étapes 31 à 33 ont été mesurés : 29,7, 25,0 et 33,2 millions de positions, sans optimisation. Les graphiques sont sur la page <a href="calcul.html">Calcul</a>.</p>
 <h2>29 décembre à 8 h 30 : où on en est</h2>
 {tab(['Mesure, à 8 h 30','Valeur'],[
 ['Étapes prouvées sans condition','33 sur 48'],
@@ -291,7 +292,7 @@ def corps(fr, nb, tab, fig):
 '''
     return f'''
 <h1>Log</h1>
-<p class="chapeau">What was done, in order, failures included. Last update: 29 December 2026, 8:30 am.</p>
+<p class="chapeau">What was done, in order, failures included. Last update: 29 December 2026, 11 am.</p>
 <div class="etat"><p><strong>33 of 48 positions proved.</strong> Steps 34 and 35 are closed conditionally, with the +3 cut.</p>
 <p>They still need 53 F leaves to be proved: 44 for step 34 and 9 more for step 35.</p></div>
 <h2>22 and 23 December: the first method</h2>
@@ -567,6 +568,7 @@ def corps(fr, nb, tab, fig):
 <p><strong>33 of the 48 steps are now proved.</strong> The final check covers 87,625,464 positions and 370,107,954 Black moves, with 0 errors and no F leaf.</p>
 <p>The last leaf was not proved winning: it is no longer needed. In the line that led to it, the white rook goes back, the position repeats and the game is drawn. That is enough for White.</p>
 <p>Two checks had failed before this one, with about 40,900 Black moves left without an answer. Most of it came from an incomplete delivery between the two sessions: 19 batches of proofs were missing. Only 926 of the uncovered positions mattered for step 33; they were proved again one by one.</p>
+<p>The oracles of steps 31 to 33 have been measured: 29.7, 25.0 and 33.2 million positions, without optimisation. The charts are on the <a href="compute.html">Compute</a> page.</p>
 <h2>29 December, 8:30 am: where things stand</h2>
 {tab(['Measure, at 8:30 am','Value'],[
 ['Steps proved unconditionally','33 of 48'],

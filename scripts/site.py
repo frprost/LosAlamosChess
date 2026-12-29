@@ -25,7 +25,7 @@ page('index.html','Accueil',f'''
 <h1>Peut-on prouver que Los Alamos chess est nul ?</h1>
 <p class="chapeau">Los Alamos chess se joue sur un échiquier de 6 cases sur 6, sans fous. Ce projet cherche à prouver que la partie est nulle si les deux camps jouent bien, avec la méthode qui a résolu les échecs 5x5 de Gardner.</p>
 <div class="etat"><p><strong>La nulle n’est pas prouvée.</strong></p>
-<p>Prouvées : 33 des 48 positions d’une partie modèle, pour les Blancs. L’oracle de l’étape 30 a {nb(1986700)} positions, celui de l’étape 33 environ 27 millions avant optimisation.</p>
+<p>Prouvées : 33 des 48 positions d’une partie modèle, pour les Blancs. L’oracle de l’étape 30 a {nb(1986700)} positions, celui de l’étape 33 environ 33 millions avant optimisation.</p>
 <p>Les étapes 34 et 35 sont fermées à +3 près : des positions restent à prouver. Le <a href="journal.html">journal</a> raconte la suite. Il restera ensuite les oracles des Noirs.</p></div>
 <div class="plateaux">{fig('rnqknr/pppppp/6/6/PPPPPP/RNQKNR','Position de départ. Pas de roque, pas de double pas, pas de prise en passant.')}{fig('n5/r5/4p1/k3P1/2RKN1/6','Position finale de la partie modèle, trait aux Noirs. La preuve part d’ici et remonte vers le début.')}</div>
 <h2>L’idée en bref</h2>
