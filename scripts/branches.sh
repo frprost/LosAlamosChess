@@ -4,6 +4,7 @@ cd "$(dirname "$0")/../oracle/exploration" || exit 1; export LC_ALL=C; n=$1; s=$
 [ "$REPRISE" ] || for x in acquis coupes bannies finales gains; do cp $p.$x pot.$x; done  # REPRISE=1 : garder les acquis des branches précédentes
 for r in "$@"; do k=$((k+1)); b=${p}b$k
   for x in acquis coupes bannies finales gains; do cp pot.$x $b.$x; done; rm -f $b.front
+  grep -v "^F $r " $b.coupes > $b.t; mv $b.t $b.coupes  # la branche elle-même ne doit pas figurer parmi les hypothèses
   ../../scripts/tour_front.sh $b $r base-$p.set $s; c=$?
   { cat $b.acquis; [ $c = 0 ] && awk '$1=="P"' $b.front; } | awk 'NF>=3 && !v[$2]++' > pot.t; mv pot.t pot.acquis
   awk '!v[$2]++' pot.coupes $b.coupes > pot.t; mv pot.t pot.coupes

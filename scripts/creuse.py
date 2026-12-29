@@ -4,7 +4,7 @@ import sys,os,subprocess,threading,queue
 D='../'; sys.path.insert(0,D+'scripts'); os.chdir(D+'scripts')
 from la import P
 from uci import Eng
-os.sched_setaffinity(0,{0,1,2,3,8,9,10,11})  # chaleur : quatre coeurs
+os.sched_setaffinity(0,{0,1,2,8,9,10})  # chaleur : trois coeurs
 X=D+'oracle/exploration/'; n=int(sys.argv[1]); ms=sys.argv[2]
 root=open(D+'oracle/chain.txt').read().split('\n')[n-1].split()[0]
 mi=lambda f:'/'.join(r[::-1] for r in f.split('/'))
@@ -18,7 +18,7 @@ def cherche(w):
     w={q for q in w if q not in H}; w2=w|{mi(q) for q in w}
     out=subprocess.run(['taskset','-c','0-4','awk','NR==FNR{w[$1]=1;next} ($1=="P"||$1=="F")&&($2 in w){print $2}','-',X+'base-e%d.set'%n,X+'pot.acquis',X+'pot.coupes'],input='\n'.join(w2)+'\n',capture_output=True,text=True,env={'LC_ALL':'C','PATH':'/usr/bin:/bin'},check=True).stdout.split()
     s=set(out)
-    for q in w: H[q]=q in s or mi(q) in s
+    for q in w: H[q]=q in s or mi(q) in s or not P(q+' b - - 0 1').legal()  # mat ou pat : rien à répondre
 def notes(W):
     Q=queue.Queue(); R={}; [Q.put(x) for x in W]
     def t():
@@ -32,7 +32,7 @@ def notes(W):
     return R
 E=X+'essais-e%d.txt'%n; tries=open(E).read().split() if os.path.exists(E) else []
 # Positions déjà reconnues sans issue pour les Blancs : bannies du front, et branches rendues avec le code 2.
-MAUV={l.split()[0] for l in open(X+'pot.bannies') if l.strip()}|{l.split()[-1] for l in open(X+'un-par-un.log') if 'pas fermee, code 2' in l}; MAUV|={mi(q) for q in MAUV}
+MAUV={l.split()[0] for l in open(X+'pot.bannies') if l.strip()}|{l.split()[-1] for l in open(X+'un-par-un.log') if 'pas fermee, code 2' in l}; MAUV|=set(open(X+'pot-ecartes.txt').read().split()) if os.path.exists(X+'pot-ecartes.txt') else set(); MAUV|={mi(q) for q in MAUV}
 A={}   # x (Noirs) -> {y ouvert: x fils choisi}
 OP={}  # x -> nombre d'ouvertes
 def ouvertes(xs):
@@ -72,7 +72,7 @@ while ch:
 with open(X+'pot.acquis','a') as f:
     for x in ok: f.write('P %s b - - 0 1\n'%x)
 F=[z for z in dict.fromkeys(F) if z not in ok]; F.sort(key=lambda z:(z in tries,NI[z][0] if NI[z][1]<100 else 0,len(no[z])))  # d'abord les branches jamais essayées, près de la ligne principale ou bien notées
-open(sys.argv[3],'w').write(''.join(z+'\n' for z in F)); open(E,'a').write(''.join(z+'\n' for z in F[:6]))
+open(sys.argv[3],'w').write(''.join(z+'\n' for z in F)); open(E,'a').write(''.join(z+'\n' for z in F[:12]))
 fini=all(x in ok for x in HY)
 print('racine :',sum(x not in ok for x in HY),'noeuds supposes a couvrir ;',len(ok),'noeuds couverts ;',len(F),'branches ;', 'RACINE COUVERTE' if fini else '')
 sys.exit(0 if fini else 1)

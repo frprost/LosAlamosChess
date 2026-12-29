@@ -17,7 +17,7 @@ out=subprocess.run(['awk','NR==FNR{w[$1]=1;next} ($1=="P"||$1=="F")&&($2 in w){p
 h={}
 for l in out:
     if l: t,q=l.split(); h[q]='P' if h.get(q)=='P' else t
-g=lambda q:h.get(q) or h.get(mi(q))
+g=lambda q:h.get(q) or h.get(mi(q)) or ('' if P(q+' b - - 0 1').legal() else 'mat')
 for y in dict.fromkeys(t[0] for t in T):
     print('##',y); a=[]
     for y2,w,x,r in T:

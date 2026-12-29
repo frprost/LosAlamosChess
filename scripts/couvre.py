@@ -12,5 +12,7 @@ out=subprocess.run(['awk','NR==FNR{w[$1]=1;next} ($1=="P"||$1=="F")&&($2 in w){p
 h={}
 for l in out:
     if l: t,q=l.split(); h[q]='P' if h.get(q)=='P' else t
+for q in want:
+    if not P(q+' b - - 0 1').legal(): h[q]='P'
 for u,(y,vs) in r.items():
     c=[v+('(F)' if (h.get(q) or h.get(mi(q)))=='F' else '') for v,q in vs if h.get(q) or h.get(mi(q))]; print(u,'OK '+' '.join(c) if c else 'OUVERT '+y)
