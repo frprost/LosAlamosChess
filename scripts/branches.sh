@@ -1,27 +1,16 @@
 #!/bin/bash
-# Ferme une suite de branches de la position 32, l'une après l'autre. Usage : branches.sh "secondes:coup,coup,..." ...
-# Les suites « a|b » sont des réponses de rechange : on passe à la suivante si la première ne ferme pas. Départ sans supposition ancienne.
-cd "$(dirname "$0")/../oracle/exploration" || exit 1
-export DOSSIER=exploration COUPE="coupe 300" PROUVEUR=${PROUVEUR:-prouveur38}
-ROOT='1kn2r/1p1n1p/p3p1/P3P1/1PNNKP/1R4 b - - 0 1'
-for groupe in "$@"; do
-  IFS='|' read -ra choix <<< "$groupe"
-  for c in "${choix[@]}"; do
-    budget=${c%%:*}; suite=${c#*:}
-    fen=$(python3 -c "
-import sys; sys.path.insert(0,'../../scripts'); from la import P
-p=P('$ROOT')
-for u in '$suite'.split(','): p.push(p.legal()[u])
-print(p.fen().split()[0]+' b - - 0 1')") || exit 1
-    n=e32-${suite//,/-}
-    for x in acquis coupes bannies finales gains; do ln -sfn e32.$x $n.$x; done
-    ln -sfn /dev/shm/laf-e32.tt /dev/shm/laf-$n.tt
-    echo "$(date +%H:%M:%S) $suite : debut"
-    [ -s front-e32.log ] && cat front-e32.log >> front-e32-un-par-un.txt
-    taskset -c 0-4,8-12 ../../prouveur/front.sh $n base3.set "$fen" 12 $budget > front-e32.log 2>&1; r=$?
-    echo "$(date +%H:%M:%S) $suite : code $r | $(grep -aE 'FRONT FERME|racine sans|ERREUR|^arret' front-e32.log | tail -1 | cut -c1-120)"
-    [ $r -gt 2 ] && { echo "arret inattendu $r"; exit $r; }
-    [ $r = 0 ] && break
-  done
+# branches.sh N secondes FEN_court... : ferme une par une des branches de l'étape N (Noirs au trait), chacune profitant des précédentes, puis relance etape_auto.sh N 48.
+cd "$(dirname "$0")/../oracle/exploration" || exit 1; export LC_ALL=C; n=$1; s=$2; shift 2; J=un-par-un.log; p=e$n; k=0; ok=0
+[ "$REPRISE" ] || for x in acquis coupes bannies finales gains; do cp $p.$x pot.$x; done  # REPRISE=1 : garder les acquis des branches précédentes
+for r in "$@"; do k=$((k+1)); b=${p}b$k
+  for x in acquis coupes bannies finales gains; do cp pot.$x $b.$x; done; rm -f $b.front
+  ../../scripts/tour_front.sh $b $r base-$p.set $s; c=$?
+  { cat $b.acquis; [ $c = 0 ] && awk '$1=="P"' $b.front; } | awk 'NF>=3 && !v[$2]++' > pot.t; mv pot.t pot.acquis
+  awk '!v[$2]++' pot.coupes $b.coupes > pot.t; mv pot.t pot.coupes
+  sort -u pot.bannies $b.bannies > pot.t; mv pot.t pot.bannies
+  [ $c = 0 ] && { ok=$((ok+1)); echo "$(date +%T) BRANCHE $k de l'etape $n FERMEE : $r" | tee -a $J; } || echo "$(date +%T) branche $k de l'etape $n : pas fermee, code $c : $r" | tee -a $J
 done
-echo "$(date +%H:%M:%S) BRANCHES FINIES"
+echo "$(date +%T) branches de l'etape $n : $ok fermees sur $k" | tee -a $J
+awk '$1=="P"{print $1,$2,$3}' pot.acquis > ../aide/a-ajouter/$p-branches.set
+awk '$1=="F" && $NF>=300' pot.coupes > $p.plus
+[ "$SANSCALCUL" ] && exit 0; exec ../../scripts/etape_auto.sh $n 48

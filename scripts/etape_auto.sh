@@ -13,7 +13,7 @@ for n in $(seq $1 $2); do
     { cat $X/sure.set; awk '$1=="P"{print $1,$2,$3}' g$n.preuves; } > sure.t; nice taskset -c 0-5,8-13 $V verifie sure.t > sure.verif 2>&1; tail -1 sure.verif; grep -q " 0 erreurs" sure.verif || { echo "$(date +%T) etape $n : ECHEC verification des gains" | tee -a $J; exit 2; }
     mv sure.t $X/sure.set
   fi
-  for x in bannies finales gains; do cp $X/e33.$x $X/e$n.$x; done; cp hyp.set $X/e$n.coupes; : > $X/e$n.acquis
+  for x in bannies finales gains; do cp $X/e33.$x $X/e$n.$x; done; cp hyp.set $X/e$n.coupes; [ -s $X/e$n.plus ] && cat $X/e$n.plus >> $X/e$n.coupes; : > $X/e$n.acquis
   cat $X/sure.set $X/cond.set > $X/base-e$n.set
   for essai in 1 2; do ../../scripts/tour_front.sh e$n $r base-e$n.set 2700; k=$?; [ $k = 1 ] || break; done
   [ $k = 0 ] || { echo "$(date +%T) etape $n : ECHEC ou pas fermee, code $k" | tee -a $J; exit 3; }

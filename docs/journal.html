@@ -4,9 +4,9 @@
 <header><nav><span class="titre">Résoudre Los Alamos chess</span><a href="index.html">Accueil</a><a href="methode.html">Méthode</a><a href="tailles.html">Tailles</a><a href="essais.html">Essais et erreurs</a><a href="calcul.html">Calcul</a><a href="baby.html">Baby 5x5</a><a href="gardner.html">Gardner 5x5</a><a href="journal.html" aria-current=page>Journal</a><a href="en/log.html" lang="en">English</a></nav></header>
 <main>
 <h1>Journal</h1>
-<p class="chapeau">Ce qui a été fait, dans l’ordre, avec les échecs. Dernière mise à jour : 29 décembre 2026, 5 h 15.</p>
-<div class="etat"><p><strong>32 positions prouvées sur 48.</strong> Les étapes 33, 34 et 35 sont fermées sous condition, à +3 près.</p>
-<p>Il reste 62 feuilles F à prouver pour elles : 1 pour la 33, 53 pour la 34 et 8 pour la 35.</p></div>
+<p class="chapeau">Ce qui a été fait, dans l’ordre, avec les échecs. Dernière mise à jour : 29 décembre 2026, 8 h 30.</p>
+<div class="etat"><p><strong>33 positions prouvées sur 48.</strong> Les étapes 34 et 35 sont fermées sous condition, à +3 près.</p>
+<p>Il reste 53 feuilles F à prouver pour elles : 44 pour la 34 et 9 de plus pour la 35.</p></div>
 <h2>22 et 23 décembre : la première méthode</h2>
 <p>Vingt-deux essais sur la position finale de la partie modèle, sans en fermer un seul. Le moteur y décidait quelles branches abandonner. Le détail est sur la page <a href="essais.html">Essais et erreurs</a>.</p>
 <h2>24 décembre : un nouveau prouveur</h2>
@@ -271,8 +271,12 @@
 <h3>29 décembre : l’étape 36 résiste</h3>
 <p>Deux tours complets, 1 h 30 en tout, n’ont pas fermé l’étape 36. Prises une par une, deux des quatre réponses noires qui restaient sont tombées en moins de deux minutes. 14 réponses sur 16 sont réglées à +3 près ; restent Ca4 et f4.</p>
 <p>Un programme descend maintenant seul dans les lignes ouvertes. À chaque position, il choisit, parmi les coups blancs que le moteur juge bons, celui qui rejoint le plus de positions connues, puis il ferme les petites branches trouvées : 2 sur 6 au premier tour, 4 sur 6 au deuxième. L’étape n’est pas fermée pour autant.</p>
-<h2>29 décembre à 5 h 15 : où on en est</h2>
-<div class="defile"><table><thead><tr><th>Mesure, à 5 h 15</th><th class="n">Valeur</th></tr></thead><tbody><tr><td>Étapes prouvées sans condition</td><td class="n">32 sur 48</td></tr><tr><td>Étapes fermées à +3 près</td><td class="n">3 : les 33, 34 et 35</td></tr><tr><td>Positions prouvées et vérifiées</td><td class="n">86 257 049</td></tr><tr><td>Feuilles F encore à prouver pour les étapes 33 à 35</td><td class="n">62</td></tr></tbody></table></div>
+<h3>29 décembre, 8 h 28 : l’étape 33 est prouvée sans condition</h3>
+<p><strong>33 étapes sur 48 sont maintenant prouvées.</strong> Le contrôle final compte 87 625 464 positions et 370 107 954 coups noirs, avec 0 erreur et aucune feuille F.</p>
+<p>La dernière feuille n’a pas été prouvée gagnante : elle est devenue inutile. Dans la ligne qui y menait, la tour blanche revient en arrière, la position se répète et la partie est nulle. Cela suffit aux Blancs.</p>
+<p>Deux contrôles avaient échoué avant celui-là, avec environ 40 900 coups noirs sans réponse. L’essentiel venait d’une livraison incomplète entre les deux sessions : 19 lots de preuves manquaient. Seules 926 des positions trouées servaient à l’étape 33 ; elles ont été reprouvées une par une.</p>
+<h2>29 décembre à 8 h 30 : où on en est</h2>
+<div class="defile"><table><thead><tr><th>Mesure, à 8 h 30</th><th class="n">Valeur</th></tr></thead><tbody><tr><td>Étapes prouvées sans condition</td><td class="n">33 sur 48</td></tr><tr><td>Étapes fermées à +3 près</td><td class="n">2 : les 34 et 35</td></tr><tr><td>Positions prouvées et vérifiées</td><td class="n">87 625 464</td></tr><tr><td>Feuilles F encore à prouver pour les étapes 34 et 35</td><td class="n">53</td></tr></tbody></table></div>
 <p>Le nombre de positions ouvertes monte et descend par vagues : ouvrir une grosse position fait apparaître des finales, qui se ferment ensuite. Le nombre de coups noirs réglés dit mieux le chemin parcouru. L’ordinateur s’est arrêté le 25 de 12 h 20 à 18 h 25 : aucun résultat perdu, mais six heures de calcul en moins.</p>
 <h2>Ensuite</h2>
 <ol><li>Remonter jusqu’au premier coup de la partie modèle.</li><li>Prouver les feuilles F mises de côté.</li><li>Faire le même travail pour les Noirs, contre chacun des 10 premiers coups blancs.</li></ol>

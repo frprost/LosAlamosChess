@@ -57,7 +57,7 @@ def corps(fr,nb,tab):
 <h2>Et la suite ?</h2>
 <p>Entre l’étape 1 et l’étape {DER['etape']}, l’oracle a été multiplié par {V(f"{DER['oracle_reduit']/E[0]['oracle_reduit']:.1f}")}, soit {V(f'{crois*100:.1f}')} % par étape en moyenne. Cette moyenne cache des sauts, et rien ne dit qu’elle tiendra quand les pièces reviendront. L’étape 28 l’a montré : elle a demandé plus de calcul que toutes les précédentes réunies. L’étape 31, avec 16 pièces, a demandé plus de quatre jours, du 24 décembre à 15 h 29 au 28 à 23 h 08. La suite est dans le <a href="journal.html">journal</a>.</p>
 <h2>Vérification</h2>
-<p>Les 30 premiers oracles et la preuve des étapes 31 et 32 ont été relus par le vérificateur du prouveur : aucun coup noir sans réponse. Un programme séparé, avec son propre générateur de coups, a confirmé la position finale (183 411 positions, 1 469 502 coups noirs, 0 erreur). Ce contrôle indépendant reste à faire pour les étapes 2 à 30.</p>'''
+<p>Les 30 premiers oracles et la preuve des étapes 31 à 33 ont été relus par le vérificateur du prouveur : aucun coup noir sans réponse. Un programme séparé, avec son propre générateur de coups, a confirmé la position finale (183 411 positions, 1 469 502 coups noirs, 0 erreur). Ce contrôle indépendant reste à faire pour les étapes 2 à 30.</p>'''
     return CSS+f'''
 <h1>Computing power</h1>
 <p class="chapeau">What each White move of the model game cost: time, positions studied and oracle size.</p>
@@ -87,4 +87,4 @@ def corps(fr,nb,tab):
 <h2>What comes next?</h2>
 <p>Between step 1 and step {DER['etape']}, the oracle was multiplied by {DER['oracle_reduit']/E[0]['oracle_reduit']:.1f}, or {crois*100:.1f}% per step on average. This average hides jumps, and nothing says it will hold when more pieces come back. Step 28 showed it: it took more computing than all the earlier ones together. Step 31, with 16 pieces, took more than four days, from 24 December, 3:29 pm to 28 December, 11:08 pm. The <a href="log.html">log</a> has the rest.</p>
 <h2>Verification</h2>
-<p>The first 30 oracles and the proof of steps 31 and 32 were read back by the prover’s own verifier: no Black move is left without an answer. A separate program, with its own move generator, confirmed the final position (183,411 positions, 1,469,502 Black moves, 0 errors). This independent check is still to be done for steps 2 to 30.</p>'''
+<p>The first 30 oracles and the proof of steps 31 to 33 were read back by the prover’s own verifier: no Black move is left without an answer. A separate program, with its own move generator, confirmed the final position (183,411 positions, 1,469,502 Black moves, 0 errors). This independent check is still to be done for steps 2 to 30.</p>'''
