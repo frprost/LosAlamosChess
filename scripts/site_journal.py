@@ -3,7 +3,7 @@ def corps(fr, nb, tab, fig):
     PORTE = '3r2/3n2/P3R1/1P2k1/1K3N/6'
     if fr: return f'''
 <h1>Journal</h1>
-<p class="chapeau">Ce qui a été fait, dans l’ordre, avec les échecs. Dernière mise à jour : 29 décembre 2026, 21 h 20.</p>
+<p class="chapeau">Ce qui a été fait, dans l’ordre, avec les échecs. Dernière mise à jour : 29 décembre 2026, 23 h 20.</p>
 <div class="etat"><p><strong>35 positions prouvées sur 48.</strong> L’étape 36 est en cours.</p>
 <p>Les preuves des 35 premières ne contiennent aucune feuille F.</p></div>
 <h2>22 et 23 décembre : la première méthode</h2>
@@ -295,18 +295,21 @@ def corps(fr, nb, tab, fig):
 <h3>29 décembre, 21 h 20 : une interdiction de trop</h3>
 <p><strong>La ligne Cxb4 de l’étape 36 est fermée à +3 près.</strong> Elle butait sur une finale où les Blancs ont une tour, un cavalier et un pion contre une tour, un cavalier et deux pions. Le moteur y voit l’égalité, mais une de nos règles interdisait d’avance ce type de finale. Une fois deux de ces interdictions levées, la position s’est fermée en 7 secondes.</p>
 <p>Les lignes déjà réglées demandaient 320 feuilles F. 244 sont prouvées <strong>sans aucune condition</strong> et vérifiées : 431 718 512 coups noirs contrôlés, 0 erreur. Mais 21 autres sont retombées sous +3 quand le moteur a réfléchi plus longtemps. Elles ne sont plus mises de côté : les Blancs jouent autre chose, ou la position doit être calculée.</p>
-<h2>29 décembre à 21 h 20 : où on en est</h2>
-{tab(['Mesure, à 21 h 20','Valeur'],[
+<h3>29 décembre, 23 h 20 : une seule réponse noire ouverte à l’étape 36</h3>
+<p>Deux autres lignes se sont fermées à +3 près : Cac5 à 21 h 40 et bxa4 à 22 h 30. Dans les deux cas, insister sur un premier coup blanc n’avait rien donné. Un autre coup, choisi un peu plus tôt dans la ligne ou juste après, a suffi en quelques minutes.</p>
+<p>Il reste Txf4, suivi de Tf6. L’étape 36 ne sera pas prouvée pour autant : il faudra encore calculer les positions retombées sous +3, prouver les feuilles F et tout vérifier.</p>
+<h2>29 décembre à 23 h 20 : où on en est</h2>
+{tab(['Mesure, à 23 h 20','Valeur'],[
 ['Étapes prouvées sans condition','35 sur 48'],
 ['Positions prouvées et vérifiées',nb(104619986)],
-['Réponses noires encore ouvertes à l’étape 36','3']],(1,))}
+['Réponses noires encore ouvertes à l’étape 36','1']],(1,))}
 <p>Le nombre de positions ouvertes monte et descend par vagues : ouvrir une grosse position fait apparaître des finales, qui se ferment ensuite. Le nombre de coups noirs réglés dit mieux le chemin parcouru. L’ordinateur s’est arrêté le 25 de 12 h 20 à 18 h 25 : aucun résultat perdu, mais six heures de calcul en moins.</p>
 <h2>Ensuite</h2>
 <ol><li>Remonter jusqu’au premier coup de la partie modèle.</li><li>Prouver les feuilles F mises de côté.</li><li>Faire le même travail pour les Noirs, contre chacun des 10 premiers coups blancs.</li></ol>
 '''
     return f'''
 <h1>Log</h1>
-<p class="chapeau">What was done, in order, failures included. Last update: 29 December 2026, 9:20 pm.</p>
+<p class="chapeau">What was done, in order, failures included. Last update: 29 December 2026, 11:20 pm.</p>
 <div class="etat"><p><strong>35 of 48 positions proved.</strong> Step 36 is in progress.</p>
 <p>The proofs of the first 35 contain no F leaf.</p></div>
 <h2>22 and 23 December: the first method</h2>
@@ -598,11 +601,14 @@ def corps(fr, nb, tab, fig):
 <h3>29 December, 9:20 pm: one ban too many</h3>
 <p><strong>The Nxb4 line of step 36 is closed with the +3 cut.</strong> It was stuck on an ending where White has a rook, a knight and a pawn against a rook, a knight and two pawns. The engine sees equality there, but one of our rules banned this type of ending in advance. Once two of these bans were lifted, the position closed in 7 seconds.</p>
 <p>The lines already settled needed 320 F leaves. 244 are proved <strong>with no condition at all</strong> and checked: 431,718,512 Black moves checked, 0 errors. But 21 others fell below +3 when the engine thought longer. They are no longer set aside: either White plays something else, or the position has to be calculated.</p>
-<h2>29 December, 9:20 pm: where things stand</h2>
-{tab(['Measure, at 9:20 pm','Value'],[
+<h3>29 December, 11:20 pm: a single Black reply left open in step 36</h3>
+<p>Two more lines closed with the +3 cut: Nac5 at 9:40 pm and bxa4 at 10:30 pm. In both cases, insisting on a first White move had led nowhere. Another move, chosen a little earlier in the line or just after, was enough within minutes.</p>
+<p>What remains is Rxf4, followed by Rf6. That will not make step 36 proved: the positions that fell below +3 still have to be calculated, the F leaves proved, and everything checked.</p>
+<h2>29 December, 11:20 pm: where things stand</h2>
+{tab(['Measure, at 11:20 pm','Value'],[
 ['Steps proved unconditionally','35 of 48'],
 ['Positions proved and verified',nb(104619986)],
-['Black replies still open in step 36','3']],(1,))}
+['Black replies still open in step 36','1']],(1,))}
 <p>The number of open positions rises and falls in waves: opening a large position brings up endgames, which then close. The number of Black moves settled is a better measure of progress. The computer was off on the 25th from 12:20 to 6:25 pm: no result lost, but six hours of computing missed.</p>
 <h2>Next</h2>
 <ol><li>Climb to the first move of the model game.</li><li>Prove the F leaves that were set aside.</li><li>Do the same work for Black, against each of White’s 10 first moves.</li></ol>

@@ -4,7 +4,7 @@
 <header><nav><span class="titre">Solving Los Alamos chess</span><a href="index.html">Home</a><a href="method.html">Method</a><a href="sizes.html">Sizes</a><a href="trials.html">Trials and errors</a><a href="compute.html">Compute</a><a href="baby.html">Baby 5x5</a><a href="gardner.html">Gardner 5x5</a><a href="log.html" aria-current=page>Log</a><a href="../journal.html" lang="fr">Français</a></nav></header>
 <main>
 <h1>Log</h1>
-<p class="chapeau">What was done, in order, failures included. Last update: 29 December 2026, 9:20 pm.</p>
+<p class="chapeau">What was done, in order, failures included. Last update: 29 December 2026, 11:20 pm.</p>
 <div class="etat"><p><strong>35 of 48 positions proved.</strong> Step 36 is in progress.</p>
 <p>The proofs of the first 35 contain no F leaf.</p></div>
 <h2>22 and 23 December: the first method</h2>
@@ -291,8 +291,11 @@
 <h3>29 December, 9:20 pm: one ban too many</h3>
 <p><strong>The Nxb4 line of step 36 is closed with the +3 cut.</strong> It was stuck on an ending where White has a rook, a knight and a pawn against a rook, a knight and two pawns. The engine sees equality there, but one of our rules banned this type of ending in advance. Once two of these bans were lifted, the position closed in 7 seconds.</p>
 <p>The lines already settled needed 320 F leaves. 244 are proved <strong>with no condition at all</strong> and checked: 431,718,512 Black moves checked, 0 errors. But 21 others fell below +3 when the engine thought longer. They are no longer set aside: either White plays something else, or the position has to be calculated.</p>
-<h2>29 December, 9:20 pm: where things stand</h2>
-<div class="defile"><table><thead><tr><th>Measure, at 9:20 pm</th><th class="n">Value</th></tr></thead><tbody><tr><td>Steps proved unconditionally</td><td class="n">35 of 48</td></tr><tr><td>Positions proved and verified</td><td class="n">104,619,986</td></tr><tr><td>Black replies still open in step 36</td><td class="n">3</td></tr></tbody></table></div>
+<h3>29 December, 11:20 pm: a single Black reply left open in step 36</h3>
+<p>Two more lines closed with the +3 cut: Nac5 at 9:40 pm and bxa4 at 10:30 pm. In both cases, insisting on a first White move had led nowhere. Another move, chosen a little earlier in the line or just after, was enough within minutes.</p>
+<p>What remains is Rxf4, followed by Rf6. That will not make step 36 proved: the positions that fell below +3 still have to be calculated, the F leaves proved, and everything checked.</p>
+<h2>29 December, 11:20 pm: where things stand</h2>
+<div class="defile"><table><thead><tr><th>Measure, at 11:20 pm</th><th class="n">Value</th></tr></thead><tbody><tr><td>Steps proved unconditionally</td><td class="n">35 of 48</td></tr><tr><td>Positions proved and verified</td><td class="n">104,619,986</td></tr><tr><td>Black replies still open in step 36</td><td class="n">1</td></tr></tbody></table></div>
 <p>The number of open positions rises and falls in waves: opening a large position brings up endgames, which then close. The number of Black moves settled is a better measure of progress. The computer was off on the 25th from 12:20 to 6:25 pm: no result lost, but six hours of computing missed.</p>
 <h2>Next</h2>
 <ol><li>Climb to the first move of the model game.</li><li>Prove the F leaves that were set aside.</li><li>Do the same work for Black, against each of White’s 10 first moves.</li></ol>
