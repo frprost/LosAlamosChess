@@ -13,7 +13,7 @@ def page(f,titre,corps):
 <title>{titre} · Los Alamos chess</title><link rel="stylesheet" href="style.css"><link rel="alternate" hreflang="en" href="en/{EN[f]}"></head><body>
 <header><nav><span class="titre">Résoudre Los Alamos chess</span>{n}<a href="en/{EN[f]}" lang="en">English</a></nav></header>
 <main>{lier(corps)}</main>
-<footer>État au 29 décembre 2026. Moteur dérivé de Stockfish, licence GPL v3. Sources et données : <a href="https://github.com/frprost/LosAlamosChess">dépôt du projet</a>.</footer>
+<footer>État au 30 décembre 2026. Moteur dérivé de Stockfish, licence GPL v3. Sources et données : <a href="https://github.com/frprost/LosAlamosChess">dépôt du projet</a>.</footer>
 <script src="plateau.js"></script></body></html>''')
 def tab(h,rows,num=()):
     c=lambda i:' class="n"' if i in num else ''
@@ -40,7 +40,7 @@ page('index.html','Accueil',f'''
 
 page('methode.html','Méthode',f'''
 <h1>Méthode</h1>
-<p class="note">Mise à jour le 29 décembre 2026. Le principe n’a pas changé depuis le début, mais les règles, si : les anciennes sont gardées en bas de page, avec ce qu’il en reste. Les résultats sont sur la page <a href="calcul.html">Calcul</a>.</p>
+<p class="note">Mise à jour le 30 décembre 2026. Le principe n’a pas changé depuis le début, mais les règles, si : les anciennes sont gardées en bas de page, avec ce qu’il en reste. Les résultats sont sur la page <a href="calcul.html">Calcul</a>.</p>
 <p class="chapeau">On ne cherche pas le meilleur coup. On cherche celui qui termine la preuve le plus vite.</p>
 <h2>Résoudre sans tout parcourir</h2>
 <p>Une résolution <em>forte</em> donnerait la valeur de toutes les positions. Une résolution <em>faible</em> ne donne que celle de la position de départ, avec une stratégie pour chaque camp. C’est ce second but qui est visé, comme dans l’article de Mehdi Mhalla et Frédéric Prost, <a href="https://arxiv.org/abs/1307.7118">Gardner’s Minichess Variant is solved</a> (2013).</p>

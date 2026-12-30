@@ -4,7 +4,7 @@
 <header><nav><span class="titre">Solving Los Alamos chess</span><a href="index.html">Home</a><a href="method.html">Method</a><a href="sizes.html">Sizes</a><a href="trials.html">Trials and errors</a><a href="compute.html">Compute</a><a href="baby.html">Baby 5x5</a><a href="gardner.html">Gardner 5x5</a><a href="log.html" aria-current=page>Log</a><a href="../journal.html" lang="fr">Français</a></nav></header>
 <main>
 <h1>Log</h1>
-<p class="chapeau">What was done, in order, failures included. Last update: 29 December 2026, 11:20 pm.</p>
+<p class="chapeau">What was done, in order, failures included. Last update: 30 December 2026, 9:30 am.</p>
 <div class="etat"><p><strong>35 of 48 positions proved.</strong> Step 36 is in progress.</p>
 <p>The proofs of the first 35 contain no F leaf.</p></div>
 <h2>22 and 23 December: the first method</h2>
@@ -294,11 +294,15 @@
 <h3>29 December, 11:20 pm: a single Black reply left open in step 36</h3>
 <p>Two more lines closed with the +3 cut: Nac5 at 9:40 pm and bxa4 at 10:30 pm. In both cases, insisting on a first White move had led nowhere. Another move, chosen a little earlier in the line or just after, was enough within minutes.</p>
 <p>What remains is Rxf4, followed by Rf6. That will not make step 36 proved: the positions that fell below +3 still have to be calculated, the F leaves proved, and everything checked.</p>
-<h2>29 December, 11:20 pm: where things stand</h2>
-<div class="defile"><table><thead><tr><th>Measure, at 11:20 pm</th><th class="n">Value</th></tr></thead><tbody><tr><td>Steps proved unconditionally</td><td class="n">35 of 48</td></tr><tr><td>Positions proved and verified</td><td class="n">104,619,986</td></tr><tr><td>Black replies still open in step 36</td><td class="n">1</td></tr></tbody></table></div>
+<h3>30 December, 9:30 am: going back to the right choice</h3>
+<p>Rf6 is still the only open line of step 36. Overnight, almost all its difficult positions came from a single Black move, Nd3. Extending them one by one kept bringing up new ones.</p>
+<p>Going back up the line, we looked for the last place where White really had a choice. White was playing Rc1 there. <strong>With Rd1, Nd3 no longer works</strong>: White captures on e4 and the engine gives White an advantage of almost five points. After Rd1, 14 Black moves had no answer yet. A fifteen-minute trial left 4, which are now being calculated.</p>
+<p>As for the F leaves, 63 of the 68 on the latest list are proved with no condition. The check, run together with the step 35 oracle, covered 470,931,646 Black moves: 0 errors.</p>
+<h2>30 December, 9:30 am: where things stand</h2>
+<div class="defile"><table><thead><tr><th>Measure, at 9:30 am</th><th class="n">Value</th></tr></thead><tbody><tr><td>Steps proved unconditionally</td><td class="n">35 of 48</td></tr><tr><td>Positions proved and verified</td><td class="n">104,619,986</td></tr><tr><td>Black replies still open in step 36</td><td class="n">1</td></tr></tbody></table></div>
 <p>The number of open positions rises and falls in waves: opening a large position brings up endgames, which then close. The number of Black moves settled is a better measure of progress. The computer was off on the 25th from 12:20 to 6:25 pm: no result lost, but six hours of computing missed.</p>
 <h2>Next</h2>
 <ol><li>Climb to the first move of the model game.</li><li>Prove the F leaves that were set aside.</li><li>Do the same work for Black, against each of White’s 10 first moves.</li></ol>
 </main>
-<footer>Status on 29 December 2026. Engine derived from Stockfish, GPL v3 licence. Sources and data: <a href="https://github.com/frprost/LosAlamosChess">project repository</a>.</footer>
+<footer>Status on 30 December 2026. Engine derived from Stockfish, GPL v3 licence. Sources and data: <a href="https://github.com/frprost/LosAlamosChess">project repository</a>.</footer>
 <script src="../plateau.js"></script></body></html>

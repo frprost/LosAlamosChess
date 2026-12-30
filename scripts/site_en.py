@@ -12,7 +12,7 @@ def page(f,title,body):
 <title>{title} · Los Alamos chess</title><link rel="stylesheet" href="../style.css"><link rel="alternate" hreflang="fr" href="../{FR[f]}"></head><body>
 <header><nav><span class="titre">Solving Los Alamos chess</span>{n}<a href="../{FR[f]}" lang="fr">Français</a></nav></header>
 <main>{body}</main>
-<footer>Status on 29 December 2026. Engine derived from Stockfish, GPL v3 licence. Sources and data: <a href="https://github.com/frprost/LosAlamosChess">project repository</a>.</footer>
+<footer>Status on 30 December 2026. Engine derived from Stockfish, GPL v3 licence. Sources and data: <a href="https://github.com/frprost/LosAlamosChess">project repository</a>.</footer>
 <script src="../plateau.js"></script></body></html>''')
 def tab(h,rows,num=()):
     c=lambda i:' class="n"' if i in num else ''
@@ -39,7 +39,7 @@ page('index.html','Home',f'''
 
 page('method.html','Method',f'''
 <h1>Method</h1>
-<p class="note">Updated on 29 December 2026. The principle has not changed since the start, but the rules have: the old ones are kept at the bottom of the page, with what remains of them. The results are on the <a href="compute.html">Compute</a> page.</p>
+<p class="note">Updated on 30 December 2026. The principle has not changed since the start, but the rules have: the old ones are kept at the bottom of the page, with what remains of them. The results are on the <a href="compute.html">Compute</a> page.</p>
 <p class="chapeau">We do not look for the best move. We look for the one that finishes the proof soonest.</p>
 <h2>Solving without searching everything</h2>
 <p>A <em>strong</em> solution would give the value of every position. A <em>weak</em> solution gives only that of the starting position, with a strategy for each side. The second is the goal here, as in the paper by Mehdi Mhalla and Frédéric Prost, <a href="https://arxiv.org/abs/1307.7118">Gardner’s Minichess Variant is solved</a> (2013).</p>

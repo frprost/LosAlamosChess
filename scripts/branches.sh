@@ -6,7 +6,7 @@ for r in "$@"; do k=$((k+1)); b=${p}b$k
   for x in acquis coupes bannies finales gains; do cp pot.$x $b.$x; done; rm -f $b.front
   grep -v "^F $r " $b.coupes > $b.t; mv $b.t $b.coupes  # la branche elle-même ne doit pas figurer parmi les hypothèses
   ../../scripts/tour_front.sh $b $r base-$p.set $s; c=$?
-  { cat $b.acquis; [ $c = 0 ] && awk '$1=="P"' $b.front; } | awk 'NF>=3 && !v[$2]++' > pot.t; mv pot.t pot.acquis
+  { cat $b.acquis; [ $c = 0 ] && awk '$1=="P"' $b.front; } | awk 'NF>=3' | sort -s -u -k2,2 -S 2G --parallel=2 -T . > pot.t && mv pot.t pot.acquis  # tri plutôt que table awk : 2 Go au lieu de 8 à 10
   awk '!v[$2]++' pot.coupes $b.coupes > pot.t; mv pot.t pot.coupes
   sort -u pot.bannies $b.bannies > pot.t; mv pot.t pot.bannies
   [ $c = 0 ] && { ok=$((ok+1)); echo "$(date +%T) BRANCHE $k de l'etape $n FERMEE : $r" | tee -a $J; } || echo "$(date +%T) branche $k de l'etape $n : pas fermee, code $c : $r" | tee -a $J

@@ -3,7 +3,7 @@ def corps(fr, nb, tab, fig):
     PORTE = '3r2/3n2/P3R1/1P2k1/1K3N/6'
     if fr: return f'''
 <h1>Journal</h1>
-<p class="chapeau">Ce qui a été fait, dans l’ordre, avec les échecs. Dernière mise à jour : 29 décembre 2026, 23 h 20.</p>
+<p class="chapeau">Ce qui a été fait, dans l’ordre, avec les échecs. Dernière mise à jour : 30 décembre 2026, 9 h 30.</p>
 <div class="etat"><p><strong>35 positions prouvées sur 48.</strong> L’étape 36 est en cours.</p>
 <p>Les preuves des 35 premières ne contiennent aucune feuille F.</p></div>
 <h2>22 et 23 décembre : la première méthode</h2>
@@ -298,8 +298,12 @@ def corps(fr, nb, tab, fig):
 <h3>29 décembre, 23 h 20 : une seule réponse noire ouverte à l’étape 36</h3>
 <p>Deux autres lignes se sont fermées à +3 près : Cac5 à 21 h 40 et bxa4 à 22 h 30. Dans les deux cas, insister sur un premier coup blanc n’avait rien donné. Un autre coup, choisi un peu plus tôt dans la ligne ou juste après, a suffi en quelques minutes.</p>
 <p>Il reste Txf4, suivi de Tf6. L’étape 36 ne sera pas prouvée pour autant : il faudra encore calculer les positions retombées sous +3, prouver les feuilles F et tout vérifier.</p>
-<h2>29 décembre à 23 h 20 : où on en est</h2>
-{tab(['Mesure, à 23 h 20','Valeur'],[
+<h3>30 décembre, 9 h 30 : revenir au bon choix</h3>
+<p>Tf6 reste la seule ligne ouverte de l’étape 36. Pendant la nuit, presque toutes ses positions difficiles venaient d’un même coup noir, Cd3. Les prolonger une par une en faisait apparaître d’autres.</p>
+<p>En remontant la ligne, nous avons cherché le dernier endroit où les Blancs avaient vraiment le choix. Ils y jouaient Tc1. <strong>Avec Td1, Cd3 ne marche plus</strong> : les Blancs prennent en e4 et le moteur leur donne près de cinq points d’avance. Il manquait une réponse à 14 coups noirs après Td1. Un essai d’un quart d’heure en a laissé 4, que nous calculons maintenant.</p>
+<p>Côté feuilles F, 63 des 68 de la dernière liste sont prouvées sans condition. Le contrôle, fait avec l’oracle de l’étape 35, a porté sur 470 931 646 coups noirs : 0 erreur.</p>
+<h2>30 décembre à 9 h 30 : où on en est</h2>
+{tab(['Mesure, à 9 h 30','Valeur'],[
 ['Étapes prouvées sans condition','35 sur 48'],
 ['Positions prouvées et vérifiées',nb(104619986)],
 ['Réponses noires encore ouvertes à l’étape 36','1']],(1,))}
@@ -309,7 +313,7 @@ def corps(fr, nb, tab, fig):
 '''
     return f'''
 <h1>Log</h1>
-<p class="chapeau">What was done, in order, failures included. Last update: 29 December 2026, 11:20 pm.</p>
+<p class="chapeau">What was done, in order, failures included. Last update: 30 December 2026, 9:30 am.</p>
 <div class="etat"><p><strong>35 of 48 positions proved.</strong> Step 36 is in progress.</p>
 <p>The proofs of the first 35 contain no F leaf.</p></div>
 <h2>22 and 23 December: the first method</h2>
@@ -604,8 +608,12 @@ def corps(fr, nb, tab, fig):
 <h3>29 December, 11:20 pm: a single Black reply left open in step 36</h3>
 <p>Two more lines closed with the +3 cut: Nac5 at 9:40 pm and bxa4 at 10:30 pm. In both cases, insisting on a first White move had led nowhere. Another move, chosen a little earlier in the line or just after, was enough within minutes.</p>
 <p>What remains is Rxf4, followed by Rf6. That will not make step 36 proved: the positions that fell below +3 still have to be calculated, the F leaves proved, and everything checked.</p>
-<h2>29 December, 11:20 pm: where things stand</h2>
-{tab(['Measure, at 11:20 pm','Value'],[
+<h3>30 December, 9:30 am: going back to the right choice</h3>
+<p>Rf6 is still the only open line of step 36. Overnight, almost all its difficult positions came from a single Black move, Nd3. Extending them one by one kept bringing up new ones.</p>
+<p>Going back up the line, we looked for the last place where White really had a choice. White was playing Rc1 there. <strong>With Rd1, Nd3 no longer works</strong>: White captures on e4 and the engine gives White an advantage of almost five points. After Rd1, 14 Black moves had no answer yet. A fifteen-minute trial left 4, which are now being calculated.</p>
+<p>As for the F leaves, 63 of the 68 on the latest list are proved with no condition. The check, run together with the step 35 oracle, covered 470,931,646 Black moves: 0 errors.</p>
+<h2>30 December, 9:30 am: where things stand</h2>
+{tab(['Measure, at 9:30 am','Value'],[
 ['Steps proved unconditionally','35 of 48'],
 ['Positions proved and verified',nb(104619986)],
 ['Black replies still open in step 36','1']],(1,))}
