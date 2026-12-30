@@ -3,8 +3,8 @@ def corps(fr, nb, tab, fig):
     PORTE = '3r2/3n2/P3R1/1P2k1/1K3N/6'
     if fr: return f'''
 <h1>Journal</h1>
-<p class="chapeau">Ce qui a été fait, dans l’ordre, avec les échecs. Dernière mise à jour : 30 décembre 2026, 9 h 30.</p>
-<div class="etat"><p><strong>35 positions prouvées sur 48.</strong> L’étape 36 est en cours.</p>
+<p class="chapeau">Ce qui a été fait, dans l’ordre, avec les échecs. Dernière mise à jour : 30 décembre 2026, 15 h 30.</p>
+<div class="etat"><p><strong>35 positions prouvées sur 48.</strong> Les étapes 36 et 37 sont fermées sous condition, l’étape 38 est en cours.</p>
 <p>Les preuves des 35 premières ne contiennent aucune feuille F.</p></div>
 <h2>22 et 23 décembre : la première méthode</h2>
 <p>Vingt-deux essais sur la position finale de la partie modèle, sans en fermer un seul. Le moteur y décidait quelles branches abandonner. Le détail est sur la page <a href="essais.html">Essais et erreurs</a>.</p>
@@ -302,19 +302,24 @@ def corps(fr, nb, tab, fig):
 <p>Tf6 reste la seule ligne ouverte de l’étape 36. Pendant la nuit, presque toutes ses positions difficiles venaient d’un même coup noir, Cd3. Les prolonger une par une en faisait apparaître d’autres.</p>
 <p>En remontant la ligne, nous avons cherché le dernier endroit où les Blancs avaient vraiment le choix. Ils y jouaient Tc1. <strong>Avec Td1, Cd3 ne marche plus</strong> : les Blancs prennent en e4 et le moteur leur donne près de cinq points d’avance. Il manquait une réponse à 14 coups noirs après Td1. Un essai d’un quart d’heure en a laissé 4, que nous calculons maintenant.</p>
 <p>Côté feuilles F, 63 des 68 de la dernière liste sont prouvées sans condition. Le contrôle, fait avec l’oracle de l’étape 35, a porté sur 470 931 646 coups noirs : 0 erreur.</p>
-<h2>30 décembre à 9 h 30 : où on en est</h2>
-{tab(['Mesure, à 9 h 30','Valeur'],[
+<h3>30 décembre, 15 h 30 : l’étape 36 se ferme à +3 près, la 37 suit</h3>
+<p>Les dernières réponses noires de Tf6 ont cédé une à une. Beaucoup menaient à la même finale, après un échange de cavaliers en b4. La dernière a demandé 40 minutes de calcul, puis 4 secondes une fois le bon coup de roi trouvé.</p>
+<p><strong>Une fausse fermeture.</strong> À 13 h 52, tout semblait couvert. Un contrôle de la route entière, depuis la position de départ de l’étape, a montré qu’à un endroit elle s’appuyait encore sur l’ancienne route, abandonnée sans avoir été fermée. Une prise en e4 y donne aux Blancs plus de cinq points d’avance selon le moteur : la route tient maintenant sans l’ancienne. Ce contrôle sera refait à chaque étape.</p>
+<p>L’étape 37 s’est ensuite fermée à +3 près en 6 minutes et demie, en supposant la 36 tenue. <strong>Ni l’une ni l’autre n’est encore prouvée.</strong> La liste qui restait à 14 h 40 comptait 91 feuilles F et 105 petites positions, dont 103 gagnantes pour les Blancs selon le moteur. Il faudra ensuite tout vérifier. Les 19 positions retombées sous +3, elles, sont prouvées et vérifiées.</p>
+<h2>30 décembre à 15 h 30 : où on en est</h2>
+{tab(['Mesure, à 15 h 30','Valeur'],[
 ['Étapes prouvées sans condition','35 sur 48'],
 ['Positions prouvées et vérifiées',nb(104619986)],
-['Réponses noires encore ouvertes à l’étape 36','1']],(1,))}
+['Étapes fermées à +3 près, à prouver','2 (36 et 37)'],
+['Étape en cours','38']],(1,))}
 <p>Le nombre de positions ouvertes monte et descend par vagues : ouvrir une grosse position fait apparaître des finales, qui se ferment ensuite. Le nombre de coups noirs réglés dit mieux le chemin parcouru. L’ordinateur s’est arrêté le 25 de 12 h 20 à 18 h 25 : aucun résultat perdu, mais six heures de calcul en moins.</p>
 <h2>Ensuite</h2>
 <ol><li>Remonter jusqu’au premier coup de la partie modèle.</li><li>Prouver les feuilles F mises de côté.</li><li>Faire le même travail pour les Noirs, contre chacun des 10 premiers coups blancs.</li></ol>
 '''
     return f'''
 <h1>Log</h1>
-<p class="chapeau">What was done, in order, failures included. Last update: 30 December 2026, 9:30 am.</p>
-<div class="etat"><p><strong>35 of 48 positions proved.</strong> Step 36 is in progress.</p>
+<p class="chapeau">What was done, in order, failures included. Last update: 30 December 2026, 3:30 pm.</p>
+<div class="etat"><p><strong>35 of 48 positions proved.</strong> Steps 36 and 37 are closed under conditions, step 38 is in progress.</p>
 <p>The proofs of the first 35 contain no F leaf.</p></div>
 <h2>22 and 23 December: the first method</h2>
 <p>Twenty-two trials on the final position of the model game, and none of them closed. The engine decided which branches to drop. Details are on the <a href="trials.html">Trials and errors</a> page.</p>
@@ -612,11 +617,16 @@ def corps(fr, nb, tab, fig):
 <p>Rf6 is still the only open line of step 36. Overnight, almost all its difficult positions came from a single Black move, Nd3. Extending them one by one kept bringing up new ones.</p>
 <p>Going back up the line, we looked for the last place where White really had a choice. White was playing Rc1 there. <strong>With Rd1, Nd3 no longer works</strong>: White captures on e4 and the engine gives White an advantage of almost five points. After Rd1, 14 Black moves had no answer yet. A fifteen-minute trial left 4, which are now being calculated.</p>
 <p>As for the F leaves, 63 of the 68 on the latest list are proved with no condition. The check, run together with the step 35 oracle, covered 470,931,646 Black moves: 0 errors.</p>
-<h2>30 December, 9:30 am: where things stand</h2>
-{tab(['Measure, at 9:30 am','Value'],[
+<h3>30 December, 3:30 pm: step 36 closes with the +3 cut, step 37 follows</h3>
+<p>The last Black replies in the Rf6 line gave way one by one. Many led to the same ending, after an exchange of knights on b4. The last one took 40 minutes of computing, then 4 seconds once the right king move had been found.</p>
+<p><strong>A false closure.</strong> At 1:52 pm, everything seemed covered. A check of the whole route, from the starting position of the step, showed that in one place it still relied on the old route, which had been dropped without being closed. A capture on e4 there gives White more than five points of advantage according to the engine: the route now holds without the old one. This check will be repeated at every step.</p>
+<p>Step 37 then closed with the +3 cut in six and a half minutes, assuming that step 36 holds. <strong>Neither is proved yet.</strong> At 2:40 pm, the remaining list had 91 F leaves and 105 small positions, 103 of them winning for White according to the engine. Everything will then have to be checked. The 19 positions that had fallen below +3 are proved and checked.</p>
+<h2>30 December, 3:30 pm: where things stand</h2>
+{tab(['Measure, at 3:30 pm','Value'],[
 ['Steps proved unconditionally','35 of 48'],
 ['Positions proved and verified',nb(104619986)],
-['Black replies still open in step 36','1']],(1,))}
+['Steps closed with the +3 cut, to be proved','2 (36 and 37)'],
+['Step in progress','38']],(1,))}
 <p>The number of open positions rises and falls in waves: opening a large position brings up endgames, which then close. The number of Black moves settled is a better measure of progress. The computer was off on the 25th from 12:20 to 6:25 pm: no result lost, but six hours of computing missed.</p>
 <h2>Next</h2>
 <ol><li>Climb to the first move of the model game.</li><li>Prove the F leaves that were set aside.</li><li>Do the same work for Black, against each of White’s 10 first moves.</li></ol>
