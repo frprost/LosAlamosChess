@@ -4,8 +4,8 @@
 <header><nav><span class="titre">Résoudre Los Alamos chess</span><a href="index.html">Accueil</a><a href="methode.html">Méthode</a><a href="tailles.html">Tailles</a><a href="essais.html">Essais et erreurs</a><a href="calcul.html">Calcul</a><a href="baby.html">Baby 5x5</a><a href="gardner.html">Gardner 5x5</a><a href="journal.html" aria-current=page>Journal</a><a href="en/log.html" lang="en">English</a></nav></header>
 <main>
 <h1>Journal</h1>
-<p class="chapeau">Ce qui a été fait, dans l’ordre, avec les échecs. Dernière mise à jour : 30 décembre 2026, 15 h 30.</p>
-<div class="etat"><p><strong>35 positions prouvées sur 48.</strong> Les étapes 36 et 37 sont fermées sous condition, l’étape 38 est en cours.</p>
+<p class="chapeau">Ce qui a été fait, dans l’ordre, avec les échecs. Dernière mise à jour : 31 décembre 2026, 3 h 45.</p>
+<div class="etat"><p><strong>37 positions prouvées sur 48.</strong> L’étape 38 est en cours.</p>
 <p>Les preuves des 35 premières ne contiennent aucune feuille F.</p></div>
 <h2>22 et 23 décembre : la première méthode</h2>
 <p>Vingt-deux essais sur la position finale de la partie modèle, sans en fermer un seul. Le moteur y décidait quelles branches abandonner. Le détail est sur la page <a href="essais.html">Essais et erreurs</a>.</p>
@@ -302,8 +302,16 @@
 <p>Les dernières réponses noires de Tf6 ont cédé une à une. Beaucoup menaient à la même finale, après un échange de cavaliers en b4. La dernière a demandé 40 minutes de calcul, puis 4 secondes une fois le bon coup de roi trouvé.</p>
 <p><strong>Une fausse fermeture.</strong> À 13 h 52, tout semblait couvert. Un contrôle de la route entière, depuis la position de départ de l’étape, a montré qu’à un endroit elle s’appuyait encore sur l’ancienne route, abandonnée sans avoir été fermée. Une prise en e4 y donne aux Blancs plus de cinq points d’avance selon le moteur : la route tient maintenant sans l’ancienne. Ce contrôle sera refait à chaque étape.</p>
 <p>L’étape 37 s’est ensuite fermée à +3 près en 6 minutes et demie, en supposant la 36 tenue. <strong>Ni l’une ni l’autre n’est encore prouvée.</strong> La liste qui restait à 14 h 40 comptait 91 feuilles F et 105 petites positions, dont 103 gagnantes pour les Blancs selon le moteur. Il faudra ensuite tout vérifier. Les 19 positions retombées sous +3, elles, sont prouvées et vérifiées.</p>
-<h2>30 décembre à 15 h 30 : où on en est</h2>
-<div class="defile"><table><thead><tr><th>Mesure, à 15 h 30</th><th class="n">Valeur</th></tr></thead><tbody><tr><td>Étapes prouvées sans condition</td><td class="n">35 sur 48</td></tr><tr><td>Positions prouvées et vérifiées</td><td class="n">104 619 986</td></tr><tr><td>Étapes fermées à +3 près, à prouver</td><td class="n">2 (36 et 37)</td></tr><tr><td>Étape en cours</td><td class="n">38</td></tr></tbody></table></div>
+<h3>31 décembre, 2 h 41 : les étapes 36 et 37 sont prouvées sans condition</h3>
+<p><strong>37 étapes sur 48 sont maintenant prouvées.</strong> Le contrôle final compte 150 110 123 positions et 592 951 456 coups noirs, avec 0 erreur et aucune feuille F.</p>
+<p>La seconde session a prouvé 89 des 91 feuilles F. Les deux autres sont évitées : un coup plus tôt, les Blancs jouent autre chose et arrivent à une position prouvée. Il restait 81 petites positions, prouvées en moins de deux minutes et demie.</p>
+<p><strong>Un premier contrôle a échoué, avec 4 erreurs.</strong> Une position de 12 pièces avait été retirée, car une de ses réponses n’était pas couverte. Nous pensions qu’elle ne servait plus nulle part, mais trois autres s’appuyaient encore dessus. Les nouvelles preuves l’ont finalement couverte elle aussi.</p>
+<p>L’oracle de l’étape 36 a environ 63,4 millions de positions, sans optimisation : 68 % de plus que celui de l’étape 35. Celui de l’étape 37 est un peu plus petit, 62,9 millions. Le graphique est sur la page <a href="calcul.html">Calcul</a>.</p>
+<h3>31 décembre : l’étape 38 ne tient plus qu’à b4</h3>
+<p>13 des 14 réponses noires sont réglées à +3 près. Il reste b4 : les Blancs prennent, le cavalier noir reprend, et les Blancs jouent Cc4. Les Noirs ont alors 13 réponses, dont 8 encore ouvertes.</p>
+<p>Une leçon sur le moteur : deux feuilles F de cette étape semblaient fausses, avec environ +1 et +0,4 après une minute. Avec cinq à sept minutes, elles montent à plus de +5. Une note courte peut donc être très en dessous de la vérité, et un coup écarté trop vite mérite parfois un second regard.</p>
+<h2>31 décembre à 3 h 45 : où on en est</h2>
+<div class="defile"><table><thead><tr><th>Mesure, à 3 h 45</th><th class="n">Valeur</th></tr></thead><tbody><tr><td>Étapes prouvées sans condition</td><td class="n">37 sur 48</td></tr><tr><td>Positions prouvées et vérifiées</td><td class="n">150 110 123</td></tr><tr><td>Étape en cours</td><td class="n">38</td></tr></tbody></table></div>
 <p>Le nombre de positions ouvertes monte et descend par vagues : ouvrir une grosse position fait apparaître des finales, qui se ferment ensuite. Le nombre de coups noirs réglés dit mieux le chemin parcouru. L’ordinateur s’est arrêté le 25 de 12 h 20 à 18 h 25 : aucun résultat perdu, mais six heures de calcul en moins.</p>
 <h2>Ensuite</h2>
 <ol><li>Remonter jusqu’au premier coup de la partie modèle.</li><li>Prouver les feuilles F mises de côté.</li><li>Faire le même travail pour les Noirs, contre chacun des 10 premiers coups blancs.</li></ol>
