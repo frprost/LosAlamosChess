@@ -4,7 +4,7 @@
 <header><nav><span class="titre">Résoudre Los Alamos chess</span><a href="index.html">Accueil</a><a href="methode.html">Méthode</a><a href="tailles.html">Tailles</a><a href="essais.html">Essais et erreurs</a><a href="calcul.html">Calcul</a><a href="baby.html">Baby 5x5</a><a href="gardner.html">Gardner 5x5</a><a href="journal.html" aria-current=page>Journal</a><a href="en/log.html" lang="en">English</a></nav></header>
 <main>
 <h1>Journal</h1>
-<p class="chapeau">Ce qui a été fait, dans l’ordre, avec les échecs. Dernière mise à jour : 31 décembre 2026, 3 h 45.</p>
+<p class="chapeau">Ce qui a été fait, dans l’ordre, avec les échecs. Dernière mise à jour : 1er janvier 2027, 0 h 50.</p>
 <div class="etat"><p><strong>37 positions prouvées sur 48.</strong> L’étape 38 est en cours.</p>
 <p>Les preuves des 35 premières ne contiennent aucune feuille F.</p></div>
 <h2>22 et 23 décembre : la première méthode</h2>
@@ -310,11 +310,14 @@
 <h3>31 décembre : l’étape 38 ne tient plus qu’à b4</h3>
 <p>13 des 14 réponses noires sont réglées à +3 près. Il reste b4 : les Blancs prennent, le cavalier noir reprend, et les Blancs jouent Cc4. Les Noirs ont alors 13 réponses, dont 8 encore ouvertes.</p>
 <p>Une leçon sur le moteur : deux feuilles F de cette étape semblaient fausses, avec environ +1 et +0,4 après une minute. Avec cinq à sept minutes, elles montent à plus de +5. Une note courte peut donc être très en dessous de la vérité, et un coup écarté trop vite mérite parfois un second regard.</p>
-<h2>31 décembre à 3 h 45 : où on en est</h2>
-<div class="defile"><table><thead><tr><th>Mesure, à 3 h 45</th><th class="n">Valeur</th></tr></thead><tbody><tr><td>Étapes prouvées sans condition</td><td class="n">37 sur 48</td></tr><tr><td>Positions prouvées et vérifiées</td><td class="n">150 110 123</td></tr><tr><td>Étape en cours</td><td class="n">38</td></tr></tbody></table></div>
+<h3>1er janvier, 0 h 40 : l’étape 39 n’attend plus que la 38</h3>
+<p>Dans la position de l’étape 39, les Noirs sont en échec et n’ont que deux coups. Rxc6 ramène à l’étape 38. Rxe5 laisse aux Blancs une tour de plus : après a4, la preuve a pris 15 secondes et compte 7 556 positions, sans feuille F, avec 0 erreur au contrôle. <strong>L’étape 39 sera donc prouvée dès que la 38 le sera, mais pas avant.</strong></p>
+<p>Dans l’étape 38, b4 résiste encore. Après Cc4, 8 des 13 réponses noires sont réglées à +3 près, 5 restent ouvertes : f4, Cc5, Rd5, Rb5 et Cd5. Un premier travail sur l’étape 40 a commencé en parallèle.</p>
+<h2>1er janvier à 0 h 50 : où on en est</h2>
+<div class="defile"><table><thead><tr><th>Mesure, à 0 h 50</th><th class="n">Valeur</th></tr></thead><tbody><tr><td>Étapes prouvées sans condition</td><td class="n">37 sur 48</td></tr><tr><td>Positions prouvées et vérifiées</td><td class="n">150 110 123</td></tr><tr><td>Étape en cours</td><td class="n">38</td></tr><tr><td>Étape fermée, si la 38 tient</td><td class="n">39</td></tr></tbody></table></div>
 <p>Le nombre de positions ouvertes monte et descend par vagues : ouvrir une grosse position fait apparaître des finales, qui se ferment ensuite. Le nombre de coups noirs réglés dit mieux le chemin parcouru. L’ordinateur s’est arrêté le 25 de 12 h 20 à 18 h 25 : aucun résultat perdu, mais six heures de calcul en moins.</p>
 <h2>Ensuite</h2>
 <ol><li>Remonter jusqu’au premier coup de la partie modèle.</li><li>Prouver les feuilles F mises de côté.</li><li>Faire le même travail pour les Noirs, contre chacun des 10 premiers coups blancs.</li></ol>
 </main>
-<footer>État au 30 décembre 2026. Moteur dérivé de Stockfish, licence GPL v3. Sources et données : <a href="https://github.com/frprost/LosAlamosChess">dépôt du projet</a>.</footer>
+<footer>État au 1er janvier 2027. Moteur dérivé de Stockfish, licence GPL v3. Sources et données : <a href="https://github.com/frprost/LosAlamosChess">dépôt du projet</a>.</footer>
 <script src="plateau.js"></script></body></html>
