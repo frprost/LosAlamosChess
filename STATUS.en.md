@@ -1,13 +1,13 @@
-# Status on 24 December 2026
+# Status on 31 December 2026
 
 *[Version française](ETAT.md)*
 
 ## Goal
 
 Prove that Los Alamos chess (6x6) is a draw with oracles, as was done for Gardner's 5x5 chess.
-**30 of the 48 steps of the model game are closed for White, without any `W` leaf, using a new prover** (24 December, 7:30 pm).
-The latest reduced oracle has 1,986,700 positions. Step 31 is in progress: 11 of 16 Black moves closed. Details: `docs/en/compute.html`, `docs/data/etapes.tsv`.
-The rest of this file describes the first method, none of whose trials closed.
+**37 of the 48 steps of the model game are proved for White, without any `W` or `F` leaf, using a new prover** (31 December, 2:41 am).
+The oracle of step 37 has 62,876,787 positions, not optimised. Step 38 is in progress. Details: `docs/en/compute.html`, `docs/en/log.html`, `docs/data/tailles-suite.tsv`.
+The rest of this file, from 24 December, describes the first method, since abandoned: none of its trials closed.
 
 ## Done
 
@@ -42,7 +42,7 @@ None is closed. `W` leaves are not proofs; a lone Black knight is also stored as
 ## Next steps
 
 1. Close the final position with the lone rook lemma (`./lancer.sh NAME`).
-2. Climb the 48 positions of `oracle/chain.txt` and measure the growth per step.
+2. Climb the 48 positions of `oracle/chain.txt` and measure the growth per step (37 done).
 3. Replace `W` leaves by real proofs, including a lone knight lemma.
 4. Build the Black oracles, one for each first White move.
 5. Have the closed sets checked by an independent program.

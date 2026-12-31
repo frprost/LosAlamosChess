@@ -1,13 +1,13 @@
-# État du projet au 24 décembre 2026
+# État du projet au 31 décembre 2026
 
 *[English version](STATUS.en.md)*
 
 ## But
 
 Prouver la nulle à Los Alamos chess (6x6) par des oracles, comme pour les échecs de Gardner 5x5.
-**30 des 48 étapes de la partie modèle sont fermées pour les Blancs, sans aucune feuille `W`, avec un nouveau prouveur** (24 décembre, 19 h 30).
-Le dernier oracle réduit a 1 986 700 positions. L'étape 31 est en cours : 11 coups noirs fermés sur 16. Détails : `docs/calcul.html`, `docs/data/etapes.tsv`.
-La suite de ce fichier décrit la première méthode, dont aucun essai ne s'est fermé.
+**37 des 48 étapes de la partie modèle sont prouvées pour les Blancs, sans aucune feuille `W` ni `F`, avec un nouveau prouveur** (31 décembre, 2 h 41).
+L'oracle de l'étape 37 a 62 876 787 positions, sans optimisation. L'étape 38 est en cours. Détails : `docs/calcul.html`, `docs/journal.html`, `docs/data/tailles-suite.tsv`.
+La suite de ce fichier, du 24 décembre, décrit la première méthode, abandonnée depuis : aucun de ses essais ne s'est fermé.
 
 ## Acquis
 
@@ -42,7 +42,7 @@ Les journaux de tous les essais sont dans `oracle/journaux/`, leur histoire dans
 ## Suite prévue
 
 1. Fermer la position finale avec le lemme « tour seule » (`./lancer.sh NOM`).
-2. Remonter les 48 positions de `oracle/chain.txt` et mesurer la croissance par étape.
+2. Remonter les 48 positions de `oracle/chain.txt` et mesurer la croissance par étape (37 faites).
 3. Remplacer les feuilles `W` par de vraies preuves, dont un lemme « cavalier seul ».
 4. Construire les oracles noirs, un par premier coup blanc.
 5. Faire vérifier les ensembles fermés par un programme indépendant.
