@@ -4,7 +4,7 @@
 <header><nav><span class="titre">Solving Los Alamos chess</span><a href="index.html">Home</a><a href="method.html">Method</a><a href="sizes.html">Sizes</a><a href="trials.html">Trials and errors</a><a href="compute.html">Compute</a><a href="baby.html">Baby 5x5</a><a href="gardner.html">Gardner 5x5</a><a href="log.html" aria-current=page>Log</a><a href="../journal.html" lang="fr">Français</a></nav></header>
 <main>
 <h1>Log</h1>
-<p class="chapeau">What was done, in order, failures included. Last update: 1 January 2027, 12:50 am.</p>
+<p class="chapeau">What was done, in order, failures included. Last update: 1 January 2027, 8:15 am.</p>
 <div class="etat"><p><strong>37 of 48 positions proved.</strong> Step 38 is in progress.</p>
 <p>The proofs of the first 35 contain no F leaf.</p></div>
 <h2>22 and 23 December: the first method</h2>
@@ -313,8 +313,12 @@
 <h3>1 January, 12:40 am: step 39 now only waits for step 38</h3>
 <p>In the position of step 39, Black is in check and has only two moves. Kxc6 leads back to step 38. Kxe5 leaves White a rook up: after a4, the proof took 15 seconds and has 7,556 positions, with no F leaf and 0 errors in the check. <strong>Step 39 will therefore be proved as soon as step 38 is, but not before.</strong></p>
 <p>In step 38, b4 still resists. After Nc4, 8 of the 13 Black replies are settled with the +3 cut and 5 are still open: f4, Nc5, Kd5, Kb5 and Nd5. Early work on step 40 has started in parallel.</p>
-<h2>1 January, 12:50 am: where things stand</h2>
-<div class="defile"><table><thead><tr><th>Measure, at 12:50 am</th><th class="n">Value</th></tr></thead><tbody><tr><td>Steps proved unconditionally</td><td class="n">37 of 48</td></tr><tr><td>Positions proved and verified</td><td class="n">150,110,123</td></tr><tr><td>Step in progress</td><td class="n">38</td></tr><tr><td>Step closed, if step 38 holds</td><td class="n">39</td></tr></tbody></table></div>
+<h3>1 January, 8:08 am: steps 38 and 39 are closed with the +3 cut</h3>
+<p>b4 gave way overnight. The last open position had the black king on d5. The planned move, Nb6, could not be proved. We went back one move and tried Na5, which was proved in 50 seconds.</p>
+<p>The check of the route then found 12 small holes, all filled since. Its first runs had wrongly reported thousands of them, because they did not read all the proof files. The final check covers 178,775,868 positions and 753,767,654 Black moves, with 0 errors.</p>
+<p><strong>This is not a proof yet.</strong> The result depends on 312 F leaves, positions that the engine rates at +3 or more for White. The second session now has to prove them. Step 39 adds none. The main computation has moved on to step 40.</p>
+<h2>1 January, 8:15 am: where things stand</h2>
+<div class="defile"><table><thead><tr><th>Measure, at 8:15 am</th><th class="n">Value</th></tr></thead><tbody><tr><td>Steps proved unconditionally</td><td class="n">37 of 48</td></tr><tr><td>Positions proved and verified</td><td class="n">150,110,123</td></tr><tr><td>Steps closed with the +3 cut, still to be proved</td><td class="n">38 and 39</td></tr><tr><td>Step in progress</td><td class="n">40</td></tr></tbody></table></div>
 <p>The number of open positions rises and falls in waves: opening a large position brings up endgames, which then close. The number of Black moves settled is a better measure of progress. The computer was off on the 25th from 12:20 to 6:25 pm: no result lost, but six hours of computing missed.</p>
 <h2>Next</h2>
 <ol><li>Climb to the first move of the model game.</li><li>Prove the F leaves that were set aside.</li><li>Do the same work for Black, against each of White’s 10 first moves.</li></ol>
